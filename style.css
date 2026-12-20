@@ -116,3 +116,4 @@ figcaption{font-size:13px;color:var(--sub);margin-top:10px;letter-spacing:.08em}
 .foot a:hover{color:var(--green)}
 .foot .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:720px){.foot{grid-template-columns:1fr}}
+.nwl{border-bottom:1px solid var(--line)}.nwl:hover{color:var(--green);border-color:currentColor}
