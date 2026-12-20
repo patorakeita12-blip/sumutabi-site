@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プロジェクト｜すむたび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="logo min" href="index.html">すむたび</a>
+<nav class="pc">
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<details class="dd"><summary aria-current="page">プロジェクト</summary><div class="menu">
+<a href="yaoya.html"><small>宿</small><b>やおやのつづき</b><i>STAY</i></a>
+<span><small>体験</small><b>Coming soon</b><i>EXPERIENCE</i></span>
+<a href="projects.html#community"><small>つながり</small><b>Coming soon</b><i>COMMUNITY</i></a>
+<a href="projects.html"><small></small><b>プロジェクト一覧</b><i>ALL</i></a>
+</div></details>
+<a href="contact.html">お問い合わせ</a>
+</nav>
+<details class="sp"><summary aria-label="メニュー"><span></span></summary><div class="spm">
+<a href="index.html">ホーム</a>
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<a href="projects.html">プロジェクト</a>
+<a href="yaoya.html">　宿　やおやのつづき</a>
+<a href="contact.html">お問い合わせ</a>
+</div></details>
+</header>
+<section class="ph-head"><div class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a>　/　プロジェクト</p>
+<p class="en">PROJECTS</p>
+<h1>プロジェクト</h1>
+
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="pj">
+<article>
+<p class="k"><b>宿</b><i>STAY</i></p>
+<a href="yaoya.html"><img class="ph" src="img/facade_sky.jpg" alt="元八百屋の外観" style="aspect-ratio:4/3"></a>
+<h3><a href="yaoya.html">やおやのつづき</a></h3>
+<p>近所の人が毎日立ち寄っていた八百屋を、学生が運営する「暮らすように泊まれる宿」にします。移住を考える人が、住む前に松本の暮らしを試せる場所です。</p>
+<p style="margin-top:auto"><a class="more" href="yaoya.html">くわしく見る</a></p>
+</article>
+<article>
+<p class="k"><b>体験</b><i>EXPERIENCE</i></p>
+<div class="blank">Coming soon</div>
+<h3>準備中</h3>
+<p>学生が案内する、松本の暮らしを楽しむ体験を準備しています。くわしい内容は、決まりしだいお知らせします。</p>
+</article>
+<article>
+<p class="k"><b>つながり</b><i>COMMUNITY</i></p>
+<div class="blank">Coming soon</div>
+<h3>準備中</h3>
+<p>泊まった人、移住してきた人、関わった学生が、長野で暮らす人どうしでつながっていける場を準備しています。</p>
+<p style="margin-top:auto"><a class="more" href="#community">くわしく見る</a></p>
+</article>
+</div>
+</div></section>
+
+<section class="sec pale" id="community"><div class="wrap sec2">
+<p class="lab v">つながり</p>
+<div style="max-width:900px">
+<h2 class="h2">宿で、暮らしがつづく。<br>そこから、人がつながる。</h2>
+<p>泊まった人、移住してきた人、関わった学生。やおやのつづきで出会った人が、松本や長野で暮らす人どうしでつながっていける場をつくっていきます。</p>
+<div class="flow">
+<div><b>泊まる</b><span>やおやのつづきで、松本の暮らしを試す。</span></div>
+<div><b>出会う</b><span>学生や町の人、先に移住した人と知り合う。</span></div>
+<div><b>つながる</b><span>移り住んだあとも、長野で暮らす仲間とつながり続ける。</span></div>
+</div>
+<p style="margin-top:28px"><span class="soon">Coming soon</span></p>
+</div>
+</div></section>
+<footer class="foot">
+<div><span class="min">すむたび</span>長野県松本市<br>info@sumutabi.jp<br><a href="https://www.instagram.com/yaoyanotsuduki/" target="_blank" rel="noopener">Instagram　@yaoyanotsuduki</a><br>協力　ココソライエ</div>
+<ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">すむたびとは</a></li><li><a href="omoi.html">わたしたちの思い</a></li></ul>
+<ul><li><a href="projects.html">プロジェクト</a></li><li><a href="yaoya.html">　宿　やおやのつづき</a></li><li>　体験　Coming soon</li><li><a href="projects.html#community">　つながり　Coming soon</a></li></ul>
+<ul><li><a href="contact.html">お問い合わせ</a></li></ul>
+<p class="c">© すむたび</p>
+</footer>
+<script>
+{
+const mq=matchMedia('(hover:hover)');
+for(const d of document.querySelectorAll('.dd')){
+  d.addEventListener('mouseenter',()=>{if(mq.matches)d.open=true});
+  d.addEventListener('mouseleave',()=>{if(mq.matches)d.open=false});
+}
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.dd,.sp'))if(!d.contains(e.target))d.open=false});
+}
+</script>
+</body>
+</html>

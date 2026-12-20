@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>すむたび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="logo min" href="index.html">すむたび</a>
+<nav class="pc">
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<details class="dd"><summary>プロジェクト</summary><div class="menu">
+<a href="yaoya.html"><small>宿</small><b>やおやのつづき</b><i>STAY</i></a>
+<span><small>体験</small><b>Coming soon</b><i>EXPERIENCE</i></span>
+<a href="projects.html#community"><small>つながり</small><b>Coming soon</b><i>COMMUNITY</i></a>
+<a href="projects.html"><small></small><b>プロジェクト一覧</b><i>ALL</i></a>
+</div></details>
+<a href="contact.html">お問い合わせ</a>
+</nav>
+<details class="sp"><summary aria-label="メニュー"><span></span></summary><div class="spm">
+<a href="index.html">ホーム</a>
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<a href="projects.html">プロジェクト</a>
+<a href="yaoya.html">　宿　やおやのつづき</a>
+<a href="contact.html">お問い合わせ</a>
+</div></details>
+</header>
+
+<section class="hero home">
+<h1 class="v">人は、どうしたら<br>その町を「自分の町」だと<br>思えるのか。</h1>
+<figure class="art"><img class="ph" src="img/diy.jpg" alt="開け放した店先から見た、元八百屋の壁に漆喰を塗る人たちの後ろ姿" style="aspect-ratio:3/2"><figcaption>やおやのつづき　改修のようす</figcaption></figure>
+</section>
+
+<section class="sec"><div class="wrap">
+<div class="gate">
+<a href="about.html"><p class="en">ABOUT</p><h2>すむたびとは</h2><p>松本で学ぶ学生が、地域の企業と組んで、空き家などの町の資源を生かしていくプロジェクトです。</p><span class="more">くわしく見る</span></a>
+<a href="omoi.html"><p class="en">PHILOSOPHY</p><h2>わたしたちの思い</h2><p>なぜ松本で、なぜ学生がやるのか。私たちが持ち続けたい問いと、大切にしていることです。</p><span class="more">くわしく見る</span></a>
+</div>
+</div></section>
+
+<section class="sec pale"><div class="wrap sec2">
+<p class="lab v">プロジェクト</p>
+<div>
+<div class="pj">
+<article>
+<p class="k"><b>宿</b><i>STAY</i></p>
+<a href="yaoya.html"><img class="ph" src="img/facade_sky.jpg" alt="元八百屋の外観" style="aspect-ratio:4/3"></a>
+<h3><a href="yaoya.html">やおやのつづき</a></h3>
+<p>元八百屋を、学生が運営する「暮らすように泊まれる宿」にします。</p>
+</article>
+<article>
+<p class="k"><b>体験</b><i>EXPERIENCE</i></p>
+<div class="blank">Coming soon</div>
+<h3>準備中</h3>
+</article>
+<article>
+<p class="k"><b>つながり</b><i>COMMUNITY</i></p>
+<div class="blank">Coming soon</div>
+<h3>準備中</h3>
+</article>
+</div>
+<p style="margin-top:40px"><a class="more" href="projects.html">プロジェクト一覧へ</a></p>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap sec2">
+<p class="lab v">お知らせ</p>
+<ul class="nw">
+<li><time>2026.12</time><span>すむたびのサイトを公開しました。</span></li>
+<li><time>2026.12</time><span>宿「やおやのつづき」の準備をはじめました。</span></li>
+</ul>
+</div></section>
+
+<section class="sec pale cta"><div class="wrap">
+<p class="en">CONTACT</p>
+<h2>一緒に取り組みたい方、取材のご相談など</h2>
+<p><a class="more" href="contact.html">お問い合わせへ</a></p>
+</div></section>
+<footer class="foot">
+<div><span class="min">すむたび</span>長野県松本市<br>info@sumutabi.jp<br><a href="https://www.instagram.com/yaoyanotsuduki/" target="_blank" rel="noopener">Instagram　@yaoyanotsuduki</a><br>協力　ココソライエ</div>
+<ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">すむたびとは</a></li><li><a href="omoi.html">わたしたちの思い</a></li></ul>
+<ul><li><a href="projects.html">プロジェクト</a></li><li><a href="yaoya.html">　宿　やおやのつづき</a></li><li>　体験　Coming soon</li><li><a href="projects.html#community">　つながり　Coming soon</a></li></ul>
+<ul><li><a href="contact.html">お問い合わせ</a></li></ul>
+<p class="c">© すむたび</p>
+</footer>
+<script>
+{
+const mq=matchMedia('(hover:hover)');
+for(const d of document.querySelectorAll('.dd')){
+  d.addEventListener('mouseenter',()=>{if(mq.matches)d.open=true});
+  d.addEventListener('mouseleave',()=>{if(mq.matches)d.open=false});
+}
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.dd,.sp'))if(!d.contains(e.target))d.open=false});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>すむたびとは｜すむたび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="logo min" href="index.html">すむたび</a>
+<nav class="pc">
+<a href="about.html" aria-current="page">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<details class="dd"><summary>プロジェクト</summary><div class="menu">
+<a href="yaoya.html"><small>宿</small><b>やおやのつづき</b><i>STAY</i></a>
+<span><small>体験</small><b>Coming soon</b><i>EXPERIENCE</i></span>
+<a href="projects.html#community"><small>つながり</small><b>Coming soon</b><i>COMMUNITY</i></a>
+<a href="projects.html"><small></small><b>プロジェクト一覧</b><i>ALL</i></a>
+</div></details>
+<a href="contact.html">お問い合わせ</a>
+</nav>
+<details class="sp"><summary aria-label="メニュー"><span></span></summary><div class="spm">
+<a href="index.html">ホーム</a>
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<a href="projects.html">プロジェクト</a>
+<a href="yaoya.html">　宿　やおやのつづき</a>
+<a href="contact.html">お問い合わせ</a>
+</div></details>
+</header>
+<section class="ph-head"><div class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a>　/　すむたびとは</p>
+<p class="en">ABOUT</p>
+<h1>すむたびとは</h1>
+
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap sec2">
+<p class="lab v">目的</p>
+<div class="ab">
+<h2>住んでいる地域の未来を、<br>自分で考えて行動したことがある<br>学生を増やす。</h2>
+<p>すむたびは、松本で学ぶ学生が、地域の企業とタイアップしながら、空き家などの町の資源を生かしていくプロジェクトです。</p>
+<p>企画から改修、オープン、運営まで、学生がチームを組んで担います。</p>
+</div>
+</div></section>
+
+<section class="sec pale"><div class="wrap sec2">
+<p class="lab v">進め方</p>
+<div>
+<div class="flow">
+<div><b>町の資源を借りる</b><span>地域の企業が持つ空き家や建物をお借りします。</span></div>
+<div><b>学生が担う</b><span>学生がチームをつくり、場の企画から運営までを担います。</span></div>
+<div><b>町とつなぐ</b><span>近所の人、お店、移住してきた人と、場を通してつながります。</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap sec2">
+<p class="lab v">はじまり</p>
+<div class="two">
+<div>
+<h2>最初のプロジェクトは、<br>元八百屋の宿です。</h2>
+<p>松本市清水で長く町の人に親しまれた八百屋を、学生が運営する宿「やおやのつづき」にします。移住を考える人が、住む前に松本の暮らしを試せる場所です。建物は、ココソライエからお借りしています。</p>
+<p><a class="more" href="yaoya.html">やおやのつづきを見る</a></p>
+</div>
+<img class="ph" src="img/facade_sky.jpg" alt="元八百屋の外観" style="aspect-ratio:4/3">
+</div>
+</div></section>
+
+<section class="sec pale"><div class="wrap sec2">
+<p class="lab v">概要</p>
+<dl class="dl">
+<dt>名称</dt><dd>すむたび</dd>
+<dt>拠点</dt><dd>長野県松本市</dd>
+<dt>メンバー</dt><dd>松本で学ぶ大学生・大学院生</dd>
+<dt>協力</dt><dd>ココソライエ</dd>
+<dt>連絡先</dt><dd><a href="mailto:info@sumutabi.jp">info@sumutabi.jp</a></dd>
+</dl>
+</div></section>
+<footer class="foot">
+<div><span class="min">すむたび</span>長野県松本市<br>info@sumutabi.jp<br><a href="https://www.instagram.com/yaoyanotsuduki/" target="_blank" rel="noopener">Instagram　@yaoyanotsuduki</a><br>協力　ココソライエ</div>
+<ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">すむたびとは</a></li><li><a href="omoi.html">わたしたちの思い</a></li></ul>
+<ul><li><a href="projects.html">プロジェクト</a></li><li><a href="yaoya.html">　宿　やおやのつづき</a></li><li>　体験　Coming soon</li><li><a href="projects.html#community">　つながり　Coming soon</a></li></ul>
+<ul><li><a href="contact.html">お問い合わせ</a></li></ul>
+<p class="c">© すむたび</p>
+</footer>
+<script>
+{
+const mq=matchMedia('(hover:hover)');
+for(const d of document.querySelectorAll('.dd')){
+  d.addEventListener('mouseenter',()=>{if(mq.matches)d.open=true});
+  d.addEventListener('mouseleave',()=>{if(mq.matches)d.open=false});
+}
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.dd,.sp'))if(!d.contains(e.target))d.open=false});
+}
+</script>
+</body>
+</html>

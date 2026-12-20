@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>お問い合わせ｜すむたび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="logo min" href="index.html">すむたび</a>
+<nav class="pc">
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<details class="dd"><summary>プロジェクト</summary><div class="menu">
+<a href="yaoya.html"><small>宿</small><b>やおやのつづき</b><i>STAY</i></a>
+<span><small>体験</small><b>Coming soon</b><i>EXPERIENCE</i></span>
+<a href="projects.html#community"><small>つながり</small><b>Coming soon</b><i>COMMUNITY</i></a>
+<a href="projects.html"><small></small><b>プロジェクト一覧</b><i>ALL</i></a>
+</div></details>
+<a href="contact.html" aria-current="page">お問い合わせ</a>
+</nav>
+<details class="sp"><summary aria-label="メニュー"><span></span></summary><div class="spm">
+<a href="index.html">ホーム</a>
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<a href="projects.html">プロジェクト</a>
+<a href="yaoya.html">　宿　やおやのつづき</a>
+<a href="contact.html">お問い合わせ</a>
+</div></details>
+</header>
+<section class="ph-head"><div class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a>　/　お問い合わせ</p>
+<p class="en">CONTACT</p>
+<h1>お問い合わせ</h1>
+<p class="lead">取材、プレ宿泊、一緒に取り組みたい企業や学生の方からのご連絡をお待ちしています。</p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="ctg">
+<div><h3>メール</h3><p>内容を書いて、こちらまでお送りください。</p><a class="mail" href="mailto:info@sumutabi.jp">info@sumutabi.jp</a></div>
+<div><h3>Instagram</h3><p>やおやのつづきの改修のようすや、お知らせを発信しています。</p><a class="mail" href="https://www.instagram.com/yaoyanotsuduki/" target="_blank" rel="noopener">@yaoyanotsuduki</a></div>
+<div><h3>宿についてのご質問</h3><p>やおやのつづきの予約や設備については、宿のページもご覧ください。</p><a class="more" href="yaoya.html">やおやのつづき</a></div>
+</div>
+</div></section>
+<footer class="foot">
+<div><span class="min">すむたび</span>長野県松本市<br>info@sumutabi.jp<br><a href="https://www.instagram.com/yaoyanotsuduki/" target="_blank" rel="noopener">Instagram　@yaoyanotsuduki</a><br>協力　ココソライエ</div>
+<ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">すむたびとは</a></li><li><a href="omoi.html">わたしたちの思い</a></li></ul>
+<ul><li><a href="projects.html">プロジェクト</a></li><li><a href="yaoya.html">　宿　やおやのつづき</a></li><li>　体験　Coming soon</li><li><a href="projects.html#community">　つながり　Coming soon</a></li></ul>
+<ul><li><a href="contact.html">お問い合わせ</a></li></ul>
+<p class="c">© すむたび</p>
+</footer>
+<script>
+{
+const mq=matchMedia('(hover:hover)');
+for(const d of document.querySelectorAll('.dd')){
+  d.addEventListener('mouseenter',()=>{if(mq.matches)d.open=true});
+  d.addEventListener('mouseleave',()=>{if(mq.matches)d.open=false});
+}
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.dd,.sp'))if(!d.contains(e.target))d.open=false});
+}
+</script>
+</body>
+</html>

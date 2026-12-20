@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>わたしたちの思い｜すむたび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="logo min" href="index.html">すむたび</a>
+<nav class="pc">
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html" aria-current="page">わたしたちの思い</a>
+<details class="dd"><summary>プロジェクト</summary><div class="menu">
+<a href="yaoya.html"><small>宿</small><b>やおやのつづき</b><i>STAY</i></a>
+<span><small>体験</small><b>Coming soon</b><i>EXPERIENCE</i></span>
+<a href="projects.html#community"><small>つながり</small><b>Coming soon</b><i>COMMUNITY</i></a>
+<a href="projects.html"><small></small><b>プロジェクト一覧</b><i>ALL</i></a>
+</div></details>
+<a href="contact.html">お問い合わせ</a>
+</nav>
+<details class="sp"><summary aria-label="メニュー"><span></span></summary><div class="spm">
+<a href="index.html">ホーム</a>
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<a href="projects.html">プロジェクト</a>
+<a href="yaoya.html">　宿　やおやのつづき</a>
+<a href="contact.html">お問い合わせ</a>
+</div></details>
+</header>
+<section class="ph-head"><div class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a>　/　わたしたちの思い</p>
+<p class="en">PHILOSOPHY</p>
+<h1>わたしたちの思い</h1>
+
+</div></section>
+
+<section class="sec q" style="padding-top:0"><div class="wrap">
+<p class="lab2">私たちが持ち続けたい問い</p>
+<h2 class="v big">人は、どうしたら<br>その町を「自分の町」だと<br>思えるのか。</h2>
+</div></section>
+
+<section class="sec pale"><div class="wrap sec2">
+<p class="lab v">なぜ学生か</p>
+<div class="ab">
+<h2>初めて一人暮らしをした町を、<br>知らないまま離れていく。</h2>
+<p>大学の町は、多くの学生にとって初めて一人暮らしをした町です。それでも多くの学生は、町の暮らしに触れないまま卒業して離れていきます。</p>
+<p>人は、町に関わり、町の何かを自分で担ったときに、その町を自分の町だと思えるようになる。私たちはそう考えています。だから、学生が担い手になれる場をつくります。</p>
+</div>
+</div></section>
+
+<section class="sec"><div class="wrap sec2">
+<p class="lab v">大切にしていること</p>
+<ul class="vl">
+<li><b>暮らしの目線で考える</b><span>観光ではなく、日常に触れられるかどうかで決めます。</span></li>
+<li><b>まず自分たちが町に関わる</b><span>自分が知らない町は、人に伝えられないからです。</span></li>
+<li><b>町の人と一緒につくる</b><span>近所の人、お店、企業を巻き込みます。</span></li>
+<li><b>小さく早く試す</b><span>学生だからこそ、完璧より先に試します。</span></li>
+<li><b>場を守ることを優先する</b><span>学生がやれない部分は、外の力を借りて場を続けます。</span></li>
+</ul>
+</div></section>
+<footer class="foot">
+<div><span class="min">すむたび</span>長野県松本市<br>info@sumutabi.jp<br><a href="https://www.instagram.com/yaoyanotsuduki/" target="_blank" rel="noopener">Instagram　@yaoyanotsuduki</a><br>協力　ココソライエ</div>
+<ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">すむたびとは</a></li><li><a href="omoi.html">わたしたちの思い</a></li></ul>
+<ul><li><a href="projects.html">プロジェクト</a></li><li><a href="yaoya.html">　宿　やおやのつづき</a></li><li>　体験　Coming soon</li><li><a href="projects.html#community">　つながり　Coming soon</a></li></ul>
+<ul><li><a href="contact.html">お問い合わせ</a></li></ul>
+<p class="c">© すむたび</p>
+</footer>
+<script>
+{
+const mq=matchMedia('(hover:hover)');
+for(const d of document.querySelectorAll('.dd')){
+  d.addEventListener('mouseenter',()=>{if(mq.matches)d.open=true});
+  d.addEventListener('mouseleave',()=>{if(mq.matches)d.open=false});
+}
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.dd,.sp'))if(!d.contains(e.target))d.open=false});
+}
+</script>
+</body>
+</html>

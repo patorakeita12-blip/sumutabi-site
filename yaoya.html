@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>やおやのつづき</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+<a class="logo min" href="yaoya.html" style="letter-spacing:.12em;display:flex;align-items:center;gap:8px"><img src="img/icon.png" alt="" style="height:34px;width:auto;border-radius:4px">やおやのつづき</a>
+<nav>
+<a href="#about">この宿のこと</a>
+<a href="#room">お部屋・設備</a>
+<a href="#price">料金・ご予約</a>
+<a href="#access">アクセス</a>
+<details class="dd"><summary>プロジェクト</summary><div class="menu">
+<a href="yaoya.html"><small>宿</small><b>やおやのつづき</b><i>STAY</i></a>
+<span><small>体験</small><b>Coming soon</b><i>EXPERIENCE</i></span>
+<a href="projects.html#community"><small>つながり</small><b>Coming soon</b><i>COMMUNITY</i></a>
+<a href="about.html"><small></small><b>すむたびについて</b><i>ABOUT</i></a>
+<a href="index.html"><small></small><b>すむたび ホーム</b><i>HOME</i></a>
+</div></details>
+</nav>
+</header>
+
+<style>
+.hero{min-height:100svh;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,72px);padding:100px max(5vw,20px) 56px;max-width:1300px;margin-inline:auto}
+.hero h1{font-size:clamp(30px,4.4vw,52px);height:max-content}
+.hero .art{justify-self:center;height:min(80svh,860px);aspect-ratio:2/3;max-width:100%}.hero .art img{height:100%}
+@media(max-width:720px){.hero{grid-template-columns:1fr;min-height:auto}.hero h1{justify-self:center}.hero .art{height:auto;width:100%}}
+</style>
+<section class="hero">
+<h1 class="v">暮らすように、泊まる。</h1>
+<figure class="art"><img class="ph" src="img/facade.jpg" alt="松本市清水の元八百屋の外観。2階建ての白い壁に瓦屋根、1階は店先のガラス戸"></figure>
+</section>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.intro h2{font-size:clamp(22px,2.8vw,30px);margin-bottom:1.4em}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="about"><div class="wrap sec2">
+<p class="lab v">この宿のこと</p>
+<div class="intro">
+<div>
+<h2>八百屋だったころと同じように、<br>ここは町の暮らしと人が<br>出会う場所であり続ける。</h2>
+<p>松本の住宅街で、近所の人が毎日野菜を買いに来て、立ち話をしていった八百屋。その建物を、松本で学ぶ学生が運営する宿にしています。建物は、ココソライエからお借りしています。</p>
+<p>観光地をめぐる旅ではなく、近所の店で買い物をして、台所でごはんをつくって、町を歩く。松本の日常に入りこむように過ごしてください。</p>
+</div>
+<figure><img class="ph" src="img/doma.jpg" alt="改修前の店の土間。正面のガラス戸から通りの光が入る" style="aspect-ratio:4/3"><figcaption>改修前の店の土間。ガラス戸の向こうが通りです。</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+.time{background:var(--pale)}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.tl .ph{height:auto}
+.tl h3{font-size:22px;margin:1em 0 .5em}
+.tl p{color:var(--sub);margin:0}
+@media(max-width:720px){.tl{grid-template-columns:1fr}}
+</style>
+<section class="sec time"><div class="wrap sec2">
+<p class="lab v">つづき</p>
+<div class="tl">
+<div><img class="ph" src="img/facade_sky.jpg" alt="改修前の元八百屋の外観" style="aspect-ratio:4/3"><h3>これまで</h3><p>町の人どうしが、毎日顔を合わせる八百屋だった。</p></div>
+<div><img class="ph" src="img/diy.jpg" alt="店先から見た、壁に漆喰を塗る人たちの後ろ姿" style="aspect-ratio:4/3"><h3>いま</h3><p>外から来た人が、松本の日常に触れる宿になる。</p></div>
+<div><img class="ph" src="img/lunch.jpg" alt="改修中の室内で、丸椅子に座ってお弁当を食べる人たち" style="aspect-ratio:4/3;object-position:50% 40%"><h3>これから</h3><p>泊まった人や関わった学生が、この町で暮らしを続けていく。ここから、長野で暮らす人どうしがつながっていく。</p></div>
+</div>
+</div></section>
+
+<style>
+.band2{position:relative}.band2 img{aspect-ratio:4/3;height:auto;max-height:none}
+.band2 p{position:absolute;left:max(5vw,20px);bottom:28px;margin:0;color:#fff;font-family:"Shippori Mincho",serif;font-size:clamp(18px,2.2vw,24px);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+</style>
+<section class="band2"><img class="ph" src="img/team.jpg" alt="ブルーシートを敷いた室内で、何人かが並んで壁に漆喰を塗っている後ろ姿"><p>壁の漆喰は、みんなで塗りました。</p></section>
+
+<style>
+.who{display:grid;gap:0}
+.who div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
+.who div:first-child{border-top:1px solid var(--line)}
+.who h3{font-size:19px}
+.who p{margin:0;color:var(--sub)}
+@media(max-width:720px){.who div{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="stay"><div class="wrap sec2">
+<p class="lab v">こんな方に</p>
+<div class="who">
+<div><h3>移住を考えている人へ</h3><p>駅前でも観光地でもない、住宅街の家に泊まれます。買い物、銭湯、朝の散歩。住んだらどうなるかを、数日の暮らしで確かめられます。</p></div>
+<div><h3>ひとり、ふたりの滞在に</h3><p>移住や二拠点暮らしを考えている人にも。仕事をしながら、松本の日常を過ごしてみてください。</p></div>
+<div><h3>旅で訪れる人へ</h3><p>運営する学生が、近所のおすすめの店や場所を案内します。地元の人が通う松本を味わえます。</p></div>
+</div>
+</div></section>
+
+<style>
+.room{background:var(--pale)}
+.sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.sp div{padding:22px 18px 22px 0;border-bottom:1px solid var(--line)}
+.sp dt{color:var(--sub);font-size:13px;margin-bottom:6px}
+.sp dd{margin:0;font-family:"Shippori Mincho",serif;font-size:18px}
+.room .note{margin-top:24px;color:var(--sub);font-size:14px}
+@media(max-width:860px){.sp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec room" id="room"><div class="wrap sec2">
+<p class="lab v">お部屋・設備</p>
+<div>
+<h2 style="font-size:clamp(22px,2.6vw,28px);margin-bottom:1.2em">一棟まるごと、貸し切りで。</h2>
+<dl class="sp" style="margin:0">
+<div><dt>泊まり方</dt><dd>一棟貸し（予定）</dd></div>
+<div><dt>建物提供</dt><dd>ココソライエ</dd></div>
+<div><dt>定員</dt><dd>準備中</dd></div>
+<div><dt>間取り</dt><dd>準備中</dd></div>
+<div><dt>チェックイン／アウト</dt><dd>準備中</dd></div>
+<div><dt>キッチン</dt><dd>準備中</dd></div>
+<div><dt>お風呂</dt><dd>準備中</dd></div>
+<div><dt>Wi-Fi</dt><dd>準備中</dd></div>
+<div><dt>駐車場</dt><dd>準備中</dd></div>
+</dl>
+<p class="note">改修が終わりしだい、お部屋の写真とくわしい設備をお知らせします。</p>
+</div>
+</div></section>
+
+<style>
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.pr .box{border-top:1px solid var(--ink);padding-top:22px}
+.pr h3{font-size:19px;margin-bottom:.6em}
+.pr .big{font-family:"Shippori Mincho",serif;font-size:clamp(26px,3vw,34px);margin:.2em 0 .4em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--line);color:var(--sub);letter-spacing:.12em}
+@media(max-width:720px){.pr{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="price"><div class="wrap sec2">
+<p class="lab v">料金・ご予約</p>
+<div class="pr">
+<div class="box"><h3>料金</h3><p class="big">Coming soon</p><p style="color:var(--sub)">1泊あたりの料金、連泊の料金は準備中です。</p></div>
+<div class="box"><h3>ご予約</h3><p class="big">Coming soon</p><p style="color:var(--sub)">オープンの時期とご予約の受付方法は、決まりしだいこのページでお知らせします。</p><span class="btn" aria-disabled="true">予約受付は準備中です</span></div>
+</div>
+</div></section>
+
+<style>
+.near{background:var(--pale)}
+.nr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.nr div{border-top:1px solid var(--line);padding-top:18px}
+.nr h3{font-size:18px;margin-bottom:.4em}
+.nr p{color:var(--sub);margin:0 0 .8em}
+@media(max-width:720px){.nr{grid-template-columns:1fr}}
+</style>
+<section class="sec near"><div class="wrap sec2">
+<p class="lab v">清水のまわり</p>
+<div>
+<p style="max-width:40em">泊まる人に紹介したい、近所の店や場所の案内を、学生と町の人でつくっています。</p>
+<div class="nr">
+<div><h3>買う</h3><p>近所の食料品店や、地元の人が通う店。</p><span class="soon">Coming soon</span></div>
+<div><h3>食べる</h3><p>朝ごはんや、ふらっと入れるお店。</p><span class="soon">Coming soon</span></div>
+<div><h3>歩く</h3><p>湧き水や、朝の散歩にいい道。</p><span class="soon">Coming soon</span></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.ac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.ac h3{font-size:19px;margin-bottom:.8em}
+.ac dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr)}
+.ac dt,.ac dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.ac dt{color:var(--sub)}
+.ac .mail{font-family:"Shippori Mincho",serif;font-size:clamp(20px,2.4vw,26px);border-bottom:1px solid var(--ink)}
+@media(max-width:720px){.ac{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="access"><div class="wrap sec2">
+<p class="lab v">アクセス</p>
+<div class="ac">
+<div><h3>場所</h3>
+<dl>
+<dt>住所</dt><dd>長野県松本市清水（くわしい住所はご予約の方にお知らせします）</dd>
+<dt>電車</dt><dd>準備中</dd>
+<dt>車</dt><dd>準備中</dd>
+</dl>
+</div>
+<div id="contact"><h3>お問い合わせ</h3><p>取材、プレ宿泊、協力のご相談など、お気軽にご連絡ください。</p><a class="mail" href="mailto:info@sumutabi.jp">info@sumutabi.jp</a><p style="margin-top:1.4em"><a class="more" href="https://www.instagram.com/yaoyanotsuduki/" target="_blank" rel="noopener">Instagram　@yaoyanotsuduki</a></p></div>
+</div>
+</div></section>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:48px max(5vw,20px) 32px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px 56px;font-size:13px;color:var(--sub)}
+.foot .min{font-size:20px;color:var(--ink);letter-spacing:.12em;display:block;margin-bottom:6px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:720px){.foot{grid-template-columns:1fr}}
+</style>
+<footer class="foot">
+<div><img src="img/logo.png" alt="やおやのつづき" style="width:120px;height:auto;margin-bottom:12px;border-radius:6px">長野県松本市清水<br>運営　すむたび<br>建物提供　ココソライエ<br><a href="https://www.instagram.com/yaoyanotsuduki/" target="_blank" rel="noopener">Instagram　@yaoyanotsuduki</a></div>
+<ul><li><a href="#about">この宿のこと</a></li><li><a href="#room">お部屋・設備</a></li><li><a href="#price">料金・ご予約</a></li></ul>
+<ul><li><a href="#access">アクセス</a></li><li><a href="#contact">お問い合わせ</a></li><li><a href="about.html">すむたびについて</a></li><li><a href="index.html">すむたび ホーム</a></li></ul>
+<p class="c">© すむたび</p>
+</footer>
+
+<script>
+{
+for(const d of document.querySelectorAll('.dd')){
+  const mq=matchMedia('(hover:hover)');
+  d.addEventListener('mouseenter',()=>{if(mq.matches)d.open=true});
+  d.addEventListener('mouseleave',()=>{if(mq.matches)d.open=false});
+  document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
+}
+}
+</script>
+</body>
+</html>
