@@ -115,6 +115,21 @@ h1 small{font-size:.56em;display:inline-block;transform:translateY(-.2em) rotate
 .card b{display:block;font-size:15px;line-height:1.4;padding:8px 10px 2px}
 .card span{display:block;padding:0 10px 10px}
 h2.ttl{font-size:28px;margin:6px 0 0}
+#map{height:300px;border:3px solid var(--k);border-radius:14px;box-shadow:5px 5px 0 var(--k);background:#e9eef2;margin-top:14px;z-index:0;font:inherit}
+.pin{display:grid;place-items:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--p);border:3px solid var(--k);box-shadow:2px 2px 0 rgba(20,20,20,.4)}
+.pin.off{background:#bdbdbd}
+.pin b{transform:rotate(45deg);color:#fff;font-size:13px;line-height:1}
+.pin.off b{color:var(--k)}
+.legend{display:flex;gap:14px;font-size:12px;margin:10px 2px 0;align-items:center;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--k);margin-right:5px;vertical-align:-1px}
+.card b em{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--k);color:var(--y);font-size:12px;margin-right:6px;vertical-align:1px}
+.form{display:grid;gap:16px;margin-top:18px}
+.form label{display:grid;gap:6px;font-size:14px}
+.form label span i{font-style:normal;background:var(--p);color:#fff;font-size:11px;padding:0 7px;border-radius:5px;margin-left:6px}
+.form input,.form textarea{font:inherit;font-weight:500;border:3px solid var(--k);border-radius:12px;padding:12px 14px;background:#fff;color:var(--k);width:100%;min-height:50px}
+.form textarea{min-height:96px;resize:vertical}
+.form input:focus-visible,.form textarea:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.err{color:#c4001f;font-size:13px;min-height:1.4em;margin:0}
 dialog{border:0;padding:0;background:transparent;max-width:min(92vw,440px);width:100%;overflow:visible}
 dialog::backdrop{background:rgba(20,20,20,.7)}
 .x{position:absolute;right:-8px;top:-18px;width:44px;height:44px;border-radius:50%;border:3px solid var(--k);background:var(--p);color:#fff;font-size:20px;line-height:1;z-index:2}
@@ -130,7 +145,7 @@ footer a{font-weight:900}
 </head>
 <body>
 
-<div class="bar"><a href="experience.html">← 体験いちらん</a><a href="index.html">すむたび</a></div>
+<div class="bar"><a href="index.html">← すむたび ホーム</a><span class="dela" style="color:#fff;letter-spacing:.04em">松本ランチガチャ</span></div>
 
 <main class="col" id="app">
 
@@ -204,8 +219,28 @@ footer a{font-weight:900}
 <span class="tag">SHOP LIST</span>
 <h2 class="ttl dela">お店いちらん</h2>
 <div class="filters" id="filters"></div>
-<div class="grid" id="grid"></div>
+<div id="map" role="application" aria-label="お店の地図"></div>
+<p class="legend"><span><i style="background:var(--p)"></i>いま営業中</span><span><i style="background:#bdbdbd"></i>時間外</span><span>ピンを押すとお店が出ます</span></p>
+<div class="grid" id="grid" style="margin-top:20px"></div>
 <div class="btns" style="margin-top:26px"><button class="btn sm" data-nav="top">トップへもどる</button></div>
+</section>
+
+<!-- 追加 -->
+<section class="view" id="v-add" hidden>
+<span class="tag">TELL US</span>
+<h2 class="ttl dela">お店、おしえて。</h2>
+<p class="pop" style="font-size:17px;margin:8px 0 0">「ここも入れてほしい！」というお店を教えてください。<br>学生が実際に食べに行って、よかったらガチャに入ります。</p>
+<form class="form" id="addForm" novalidate>
+<label><span>お店の名前<i>必須</i></span><input name="name" required autocomplete="off" placeholder="例）〇〇食堂"></label>
+<label><span>おすすめの理由<i>必須</i></span><textarea name="why" required placeholder="例）おばちゃんが元気。量が多い。"></textarea></label>
+<label><span>おすすめメニューと値段</span><input name="menu" autocomplete="off" placeholder="例）日替わり定食 850円"></label>
+<label><span>場所（Googleマップのリンクなど）</span><input name="map" autocomplete="off" placeholder="例）松本駅から歩いて5分 / リンク"></label>
+<label><span>あなたのこと（ニックネームでOK）</span><input name="who" autocomplete="off" placeholder="例）信大3年・ラーメン好き"></label>
+<p class="err" id="addErr" role="alert"></p>
+<button class="btn main dela" type="submit">メールで送る</button>
+<button class="btn sm" type="button" id="addCopy">文章をコピーする</button>
+</form>
+<p class="note">「メールで送る」を押すと、メールアプリが開きます。そのまま送信してください。<br>メールアプリが開かないときは「文章をコピーする」を押して、info@sumutabi.jp か Instagram（@yaoyanotsuduki）のDMに貼って送ってください。<br>載せるかどうかは、学生が食べに行ってから決めます。</p>
 </section>
 
 </main>
@@ -216,12 +251,14 @@ footer a{font-weight:900}
 
 <nav class="tabs" aria-label="ガチャのメニュー">
 <button data-nav="top" data-tab="top" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M6.5 15.5h11V21h-11zM5.5 9h13"/></svg>ガチャ</button>
-<button data-nav="list" data-tab="list"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg>お店いちらん</button>
+<button data-nav="list" data-tab="list"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>一覧・地図</button>
+<button data-nav="add" data-tab="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M7.5 12h9"/></svg>追加はこちら</button>
 <a href="experience.html"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>ほかの体験</a>
-<a href="index.html"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg>すむたび</a>
 </nav>
 <footer>松本ランチガチャは、<a href="index.html">すむたび</a>の<a href="experience.html">「まちの体験」</a>のひとつです。</footer>
 
+<link rel="stylesheet" href="gacha/leaflet/leaflet.css">
+<script src="gacha/leaflet/leaflet.js"></script>
 <script src="gacha/shops.js"></script>
 <script>
 {
@@ -243,10 +280,10 @@ function weekText(s){return ['mon','tue','wed','thu','fri','sat','sun'].map(d=>{
 // ---- 画面の切りかえ ----
 let watchId=null;
 function show(v){for(const e of document.querySelectorAll('.view'))e.hidden=e.id!=='v-'+v;
-  for(const b of document.querySelectorAll('.tabs [data-tab]')){const on=b.dataset.tab===(v==='list'?'list':'top');on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
+  for(const b of document.querySelectorAll('.tabs [data-tab]')){const on=b.dataset.tab===(v==='list'||v==='add'?v:'top');on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
   if(v!=='hard'&&watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
   window.scrollTo({top:0})}
-document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(!n)return;if(n.dataset.nav==='list')renderList();show(n.dataset.nav)});
+document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(!n)return;show(n.dataset.nav);if(n.dataset.nav==='list')renderList()});
 
 // ---- カード ----
 function cardHTML(s,full){
@@ -327,13 +364,34 @@ function renderList(){
   const tags=[...new Set(SHOPS.flatMap(s=>s.tags))];
   $('#filters').innerHTML=[['all','ぜんぶ'],['open','今やってる'],...tags.map(t=>['t:'+t,t])].map(([k,l])=>`<button class="chip" data-f="${esc(k)}" aria-pressed="${k===filt}">${esc(l)}</button>`).join('');
   const list=SHOPS.filter(s=>filt==='all'||(filt==='open'?isOpen(s):s.tags.includes(filt.slice(2))));
-  $('#grid').innerHTML=list.length?list.map(s=>`<button class="card" data-id="${s.id}"><img src="${esc(s.img)}" alt="" loading="lazy"><b>${esc(s.name)}</b><span><i class="badge ${isOpen(s)?'on':'off'}" style="font-style:normal">${isOpen(s)?'営業中':'時間外'}</i></span></button>`).join(''):'<p class="pop" style="grid-column:1/-1">あてはまるお店がありません。</p>'}
+  drawMap(list);
+  $('#grid').innerHTML=list.length?list.map(s=>`<button class="card" data-id="${s.id}"><img src="${esc(s.img)}" alt="" loading="lazy"><b><em>${SHOPS.indexOf(s)+1}</em>${esc(s.name)}</b><span><i class="badge ${isOpen(s)?'on':'off'}" style="font-style:normal">${isOpen(s)?'営業中':'時間外'}</i></span></button>`).join(''):'<p class="pop" style="grid-column:1/-1">あてはまるお店がありません。</p>'}
 $('#filters').onclick=e=>{const c=e.target.closest('.chip');if(c){filt=c.dataset.f;renderList()}};
-$('#grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const s=SHOPS.find(x=>x.id==c.dataset.id);
-  $('#dlgBox').innerHTML=`<div class="res"><button class="x" aria-label="とじる">×</button>${cardHTML(s,true)}</div>`;$('#dlg').showModal()};
+function openShop(s){$('#dlgBox').innerHTML=`<div class="res"><button class="x" aria-label="とじる">×</button>${cardHTML(s,true)}</div>`;$('#dlg').showModal()}
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;openShop(SHOPS.find(x=>x.id==c.dataset.id))};
+// ---- 地図 ----
+let map=null,layer=null;
+function drawMap(list){
+  if(!window.L){$('#map').textContent='';return}
+  if(!map){map=L.map('map',{scrollWheelZoom:false,attributionControl:true}).setView([36.2345,137.969],15);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+    layer=L.layerGroup().addTo(map)}
+  layer.clearLayers();
+  for(const s of list){const on=isOpen(s);
+    L.marker([s.lat,s.lng],{title:s.name,alt:s.name,icon:L.divIcon({className:'',html:`<div class="pin${on?'':' off'}"><b>${SHOPS.indexOf(s)+1}</b></div>`,iconSize:[34,34],iconAnchor:[17,34]})}).on('click',()=>openShop(s)).addTo(layer)}
+  setTimeout(()=>{map.invalidateSize();if(list.length)map.fitBounds(L.latLngBounds(list.map(s=>[s.lat,s.lng])).pad(.18),{maxZoom:17})},60)}
+// ---- お店の追加申請 ----
+function addText(f){const d=new FormData(f),v=k=>(d.get(k)||'').toString().trim();
+  return ['【松本ランチガチャ】お店の追加リクエスト','','■ お店の名前',v('name'),'','■ おすすめの理由',v('why'),'','■ おすすめメニューと値段',v('menu')||'（なし）','','■ 場所',v('map')||'（なし）','','■ 送った人',v('who')||'（なし）'].join('\n')}
+function addCheck(f){const ok=f.name.value.trim()&&f.why.value.trim();$('#addErr').textContent=ok?'':'お店の名前と、おすすめの理由を書いてください。';if(!ok)(f.name.value.trim()?f.why:f.name).focus();return ok}
+$('#addForm').onsubmit=e=>{e.preventDefault();const f=e.target;if(!addCheck(f))return;
+  location.href='mailto:info@sumutabi.jp?subject='+encodeURIComponent('ランチガチャ お店の追加リクエスト：'+f.name.value.trim())+'&body='+encodeURIComponent(addText(f))};
+$('#addCopy').onclick=async()=>{const f=$('#addForm');if(!addCheck(f))return;
+  try{await navigator.clipboard.writeText(addText(f));$('#addErr').textContent='コピーしました。メールかInstagramのDMに貼って送ってください。'}catch(e){$('#addErr').textContent='コピーできませんでした。お手数ですが info@sumutabi.jp へ直接お送りください。'}};
 $('#dlg').onclick=e=>{if(e.target===$('#dlg')||e.target.closest('.x'))$('#dlg').close()};
-$('#goList').onclick=()=>{renderList();show('list')};
-if(location.hash==='#list'){renderList();show('list')}
+$('#goList').onclick=()=>{show('list');renderList()};
+if(location.hash==='#list'){show('list');renderList()}
+if(location.hash==='#add')show('add');
 }
 </script>
 </body>
