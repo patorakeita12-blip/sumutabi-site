@@ -126,3 +126,4 @@ figcaption{font-size:13px;color:var(--sub);margin-top:10px;letter-spacing:.08em}
 .ex h2{font-size:clamp(24px,3vw,34px);margin-bottom:.7em}
 .ex .blank{background:var(--pale);display:grid;place-items:center;color:var(--sub);font-family:"Shippori Mincho",serif;letter-spacing:.2em}
 @media(max-width:760px){.ex{grid-template-columns:1fr}.ex:nth-child(even) .exi{order:0}}
+.dd .menu a.sub{padding:0 18px 12px;margin-top:-4px}.dd .menu a.sub b{font-size:13px;color:var(--sub);border-left:1px solid var(--line);padding-left:12px}.dd .menu a.sub:hover b{color:var(--green)}
