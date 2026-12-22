@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>まちの体験｜すむたび</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+<a class="logo min" href="index.html">すむたび</a>
+<nav class="pc">
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<details class="dd"><summary aria-current="page">プロジェクト</summary><div class="menu">
+<a href="yaoya.html"><small>宿</small><b>やおやのつづき</b><i>STAY</i></a>
+<a href="experience.html"><small>体験</small><b>まちの体験</b><i>EXPERIENCE</i></a>
+<a href="gacha.html"><small></small><b>松本ランチガチャ</b><i>LUNCH GACHA</i></a>
+<a href="projects.html#community"><small>つながり</small><b>Coming soon</b><i>COMMUNITY</i></a>
+<a href="projects.html"><small></small><b>プロジェクト一覧</b><i>ALL</i></a>
+</div></details>
+<a href="contact.html">お問い合わせ</a>
+</nav>
+<details class="sp"><summary aria-label="メニュー"><span></span></summary><div class="spm">
+<a href="index.html">ホーム</a>
+<a href="about.html">すむたびとは</a>
+<a href="omoi.html">わたしたちの思い</a>
+<a href="projects.html">プロジェクト</a>
+<a href="yaoya.html">　宿　やおやのつづき</a>
+<a href="experience.html">　体験　まちの体験</a>
+<a href="gacha.html">　　松本ランチガチャ</a>
+<a href="contact.html">お問い合わせ</a>
+</div></details>
+</header>
+<section class="ph-head"><div class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a>　/　まちの体験</p>
+<p class="en">EXPERIENCE</p>
+<h1>まちの体験</h1>
+<p class="lead">観光地をまわるのではなく、町のふだんの暮らしに入っていくための体験を、学生がつくっています。少しずつ増やしていきます。</p>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+<div class="exl">
+<article class="ex">
+<a class="exi" href="gacha.html"><img class="ph" src="gacha/kv.svg" alt="カプセルの入ったガチャガチャの機械のイラスト" style="aspect-ratio:4/3"></a>
+<div>
+<p class="k"><b>01</b><i>たべる</i></p>
+<h2><a href="gacha.html">松本ランチガチャ</a></h2>
+<p>松本の学生が実際に通って選んだお店から、今やっている（だいたい）1000円のランチを、ガチャで1軒決めます。店名を隠して、方角と距離だけで歩く上級者モードもあります。</p>
+<p><a class="more" href="gacha.html">やってみる</a></p>
+</div>
+</article>
+<article class="ex">
+<div class="exi blank" style="aspect-ratio:4/3">Coming soon</div>
+<div>
+<p class="k"><b>02</b><i>準備中</i></p>
+<h2>準備中</h2>
+<p>次の体験を準備しています。決まりしだい、ここでお知らせします。</p>
+</div>
+</article>
+<article class="ex">
+<div class="exi blank" style="aspect-ratio:4/3">Coming soon</div>
+<div>
+<p class="k"><b>03</b><i>準備中</i></p>
+<h2>準備中</h2>
+<p>「こんな体験をつくりたい」という学生やお店の方からのご相談もお待ちしています。</p>
+<p><a class="more" href="contact.html">お問い合わせ</a></p>
+</div>
+</article>
+</div>
+</div></section>
+<footer class="foot">
+<div><span class="min">すむたび</span>長野県松本市<br>info@sumutabi.jp<br><a href="https://www.instagram.com/yaoyanotsuduki/" target="_blank" rel="noopener">Instagram　@yaoyanotsuduki</a><br>協力　ココソライエ</div>
+<ul><li><a href="index.html">ホーム</a></li><li><a href="about.html">すむたびとは</a></li><li><a href="omoi.html">わたしたちの思い</a></li></ul>
+<ul><li><a href="projects.html">プロジェクト</a></li><li><a href="yaoya.html">　宿　やおやのつづき</a></li><li><a href="experience.html">　体験　まちの体験</a></li><li><a href="projects.html#community">　つながり　Coming soon</a></li></ul>
+<ul><li><a href="contact.html">お問い合わせ</a></li></ul>
+<p class="c">© すむたび</p>
+</footer>
+<script>
+{
+const mq=matchMedia('(hover:hover)');
+for(const d of document.querySelectorAll('.dd')){
+  d.addEventListener('mouseenter',()=>{if(mq.matches)d.open=true});
+  d.addEventListener('mouseleave',()=>{if(mq.matches)d.open=false});
+}
+document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.dd,.sp'))if(!d.contains(e.target))d.open=false});
+}
+</script>
+</body>
+</html>

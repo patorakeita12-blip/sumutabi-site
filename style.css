@@ -30,7 +30,7 @@ figcaption{font-size:13px;color:var(--sub);margin-top:10px;letter-spacing:.08em}
 .dd summary::-webkit-details-marker{display:none}
 .dd summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px)}
 .dd .menu{position:absolute;right:0;top:100%;min-width:250px;background:var(--bg);border:1px solid var(--line);padding:8px 0;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.dd .menu a,.dd .menu span{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 10px;padding:12px 18px;line-height:1.5}
+.dd .menu a,.dd .menu span{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:4px 10px;padding:12px 18px;line-height:1.5}
 .dd .menu a:hover{background:var(--pale)}
 .dd .menu b{font-family:"Shippori Mincho",serif;font-weight:500;font-size:15px}
 .dd .menu i{font-style:normal;font-size:12px;color:var(--sub);grid-column:2}
@@ -117,3 +117,12 @@ figcaption{font-size:13px;color:var(--sub);margin-top:10px;letter-spacing:.08em}
 .foot .c{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:720px){.foot{grid-template-columns:1fr}}
 .nwl{border-bottom:1px solid var(--line)}.nwl:hover{color:var(--green);border-color:currentColor}
+.exl{display:grid;gap:clamp(40px,6vw,80px)}
+.ex{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ex:nth-child(even) .exi{order:2}
+.ex .k{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:18px}
+.ex .k b{font-family:"Shippori Mincho",serif;font-weight:500;font-size:18px}
+.ex .k i{font-style:normal;font-size:12px;color:var(--sub);letter-spacing:.12em}
+.ex h2{font-size:clamp(24px,3vw,34px);margin-bottom:.7em}
+.ex .blank{background:var(--pale);display:grid;place-items:center;color:var(--sub);font-family:"Shippori Mincho",serif;letter-spacing:.2em}
+@media(max-width:760px){.ex{grid-template-columns:1fr}.ex:nth-child(even) .exi{order:0}}

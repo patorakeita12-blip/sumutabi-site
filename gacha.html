@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>松本ランチガチャ｜すむたび</title>
+<meta name="description" content="「今」いける、松本の（だいたい）1000円ごはんを、ガチャで決める。松本の学生が通って選んだお店だけ。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFE600;--k:#141414;--p:#FF2D7A;--b:#1E5BFF;--r:#FF3B1F;--g:#00A862;--w:#fff;--paper:#FFFBE0}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--y)}
+body{margin:0;color:var(--k);font:700 15px/1.8 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;background:
+ radial-gradient(circle at 12px 12px,rgba(20,20,20,.13) 2.2px,transparent 2.6px) 0 0/24px 24px,var(--y);min-height:100dvh;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+.dela{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;letter-spacing:.02em}
+.pop{font-family:"Yusei Magic","Zen Maru Gothic",sans-serif;font-weight:400}
+.bar{background:var(--k);color:var(--y);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;font-size:12px;letter-spacing:.08em;position:sticky;top:0;z-index:20}
+.bar a{text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
+.bar b{color:var(--w);font-weight:700}
+.col{max-width:480px;margin-inline:auto;padding:22px 18px 60px}
+.view[hidden]{display:none}
+
+/* ---- トップ ---- */
+.tag{display:inline-block;background:var(--k);color:var(--y);font-size:11px;letter-spacing:.3em;padding:3px 12px;transform:rotate(-2deg)}
+h1{font-size:clamp(30px,9.4vw,44px);line-height:1.28;margin:14px 0 0}
+h1 .hl{background:var(--p);color:var(--w);padding:0 .18em;display:inline-block;transform:rotate(-1.5deg)}
+h1 small{font-size:.56em;display:inline-block;transform:translateY(-.2em) rotate(-4deg);color:var(--b)}
+.lead{font-size:17px;line-height:1.7;margin:14px 0 0}
+.lead u{text-decoration:none;background:linear-gradient(transparent 58%,#fff 58%)}
+.btns{display:grid;gap:14px;margin-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:10px 18px;border:3px solid var(--k);border-radius:14px;background:var(--w);box-shadow:5px 5px 0 var(--k);font-size:18px;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--k)}
+.btn:focus-visible,.chip:focus-visible,.card:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.btn.main{background:var(--p);color:var(--w);font-size:22px;min-height:72px}
+.btn.hard{background:var(--k);color:var(--y)}
+.btn.sm{min-height:48px;font-size:15px;box-shadow:3px 3px 0 var(--k)}
+.btn small{font-size:12px;opacity:.85}
+.note{font-size:12px;line-height:1.7;margin-top:26px;opacity:.8}
+.sw{display:flex;align-items:center;gap:10px;justify-content:center;margin:18px 0 4px;font-size:14px}
+.sw input{width:22px;height:22px;accent-color:var(--p)}
+
+/* ---- ガチャの機械 ---- */
+.machine{position:relative;width:min(78vw,300px);margin:18px auto 6px;aspect-ratio:300/400}
+.machine svg{width:100%;height:100%;overflow:visible}
+.caps g{transform-box:fill-box;transform-origin:center}
+.handle{transform-box:fill-box;transform-origin:center}
+.out{position:absolute;left:50%;top:80%;width:20%;aspect-ratio:1;margin-left:-10%;opacity:0;pointer-events:none}
+.cap2{position:absolute;inset:0}
+.cap2 i{position:absolute;left:0;right:0;height:50%;border:3px solid var(--k)}
+.cap2 .t{top:0;border-radius:999px 999px 0 0;background:var(--cc,var(--p));border-bottom-width:1.5px}
+.cap2 .u{bottom:0;border-radius:0 0 999px 999px;background:#fff;border-top-width:1.5px}
+.burst{position:fixed;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:repeating-conic-gradient(var(--p) 0 10deg,var(--y) 10deg 20deg);opacity:0;pointer-events:none;z-index:30;border-radius:50%}
+.big{position:fixed;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;opacity:0;pointer-events:none;z-index:31}
+.say{text-align:center;font-size:22px;min-height:1.8em;margin:0}
+@keyframes jig{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--dx),-9px) rotate(22deg)}50%{transform:translate(calc(var(--dx)*-1),5px) rotate(-16deg)}75%{transform:translate(4px,-6px) rotate(12deg)}}
+@keyframes spin{to{transform:rotate(720deg)}}
+@keyframes shake{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-5px) rotate(-1.4deg)}40%{transform:translateX(5px) rotate(1.4deg)}60%{transform:translateX(-4px) rotate(-1deg)}80%{transform:translateX(4px) rotate(1deg)}}
+@keyframes drop{0%{opacity:1;transform:translateY(-70%) rotate(0)}55%{opacity:1;transform:translateY(40%) rotate(200deg)}70%{transform:translateY(10%) rotate(260deg)}85%{transform:translateY(40%) rotate(320deg)}100%{opacity:1;transform:translateY(40%) rotate(360deg)}}
+@keyframes zoom{0%{opacity:0;transform:scale(.2) rotate(-40deg)}35%{opacity:1;transform:scale(1.25) rotate(8deg)}55%{transform:scale(1) rotate(-6deg)}70%{transform:scale(1.08) rotate(6deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes openT{to{transform:translateY(-120px) rotate(-30deg);opacity:0}}
+@keyframes openU{to{transform:translateY(120px) rotate(24deg);opacity:0}}
+@keyframes rays{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:.95}100%{opacity:0;transform:scale(1) rotate(50deg)}}
+.st-crank .caps>g{animation:jig .32s ease-in-out infinite}
+.st-crank .handle{animation:spin 1.3s cubic-bezier(.5,0,.4,1) forwards}
+.st-crank .machine{animation:shake .4s linear infinite}
+.st-drop .out{animation:drop .75s cubic-bezier(.3,0,.6,1) forwards}
+.st-open .out{opacity:0}
+.st-open .big{animation:zoom .7s ease-out forwards}
+.st-open .big .t{animation:openT .45s .75s ease-in forwards}
+.st-open .big .u{animation:openU .45s .75s ease-in forwards}
+.st-open .burst{animation:rays 1.1s .7s ease-out forwards}
+
+/* ---- 結果カード ---- */
+.res{position:relative;background:var(--w);border:3px solid var(--k);border-radius:18px;box-shadow:7px 7px 0 var(--k);padding:18px 16px 18px;margin-top:26px}
+.res.in{animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{0%{transform:scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.tape{position:absolute;left:50%;top:-17px;transform:translateX(-50%) rotate(-3deg);background:var(--y);border:3px solid var(--k);padding:1px 16px;font-size:14px;white-space:nowrap}
+.res .ph{border:3px solid var(--k);border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%;background:var(--paper)}
+.res h2{font-size:clamp(26px,8vw,34px);line-height:1.3;margin:14px 0 4px}
+.desc{font-size:19px;line-height:1.65;margin:6px 0 12px;white-space:pre-line}
+.desc span{background:linear-gradient(transparent 62%,rgba(255,45,122,.32) 62%)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14px;margin:0;border-top:2px dashed var(--k);padding-top:12px}
+.kv dt{background:var(--k);color:var(--y);padding:0 8px;border-radius:6px;height:max-content;font-size:12px;line-height:2}
+.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.badge{display:inline-block;font-size:12px;padding:0 10px;border:2px solid var(--k);border-radius:999px;background:var(--w);line-height:1.9}
+.badge.on{background:var(--g);color:var(--w)}
+.badge.off{background:#ddd}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.row .wide{grid-column:1/-1}
+
+/* ---- 上級者 ---- */
+.radar{position:relative;width:min(70vw,260px);aspect-ratio:1;margin:18px auto;border:3px solid var(--k);border-radius:50%;background:
+ radial-gradient(circle,transparent 0 31%,rgba(20,20,20,.25) 31% 32%,transparent 32% 63%,rgba(20,20,20,.25) 63% 64%,transparent 64%),var(--k)}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,230,0,.5),transparent 70deg);animation:sweep 2.4s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.arrow{position:absolute;inset:0;display:grid;place-items:center;transition:transform .25s}
+.arrow svg{width:46%;height:46%}
+.north{position:absolute;left:50%;top:6px;transform:translateX(-50%);color:var(--y);font-size:12px}
+.dist{text-align:center;font-size:44px;line-height:1.1;margin:4px 0}
+.dist small{font-size:.4em}
+
+/* ---- 一覧 ---- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chip{border:2.5px solid var(--k);border-radius:999px;background:var(--w);padding:4px 14px;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--k);color:var(--y)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{display:block;text-align:left;background:var(--w);border:3px solid var(--k);border-radius:14px;box-shadow:4px 4px 0 var(--k);padding:0;overflow:hidden;width:100%}
+.card:nth-child(3n+1){transform:rotate(-1.2deg)}.card:nth-child(3n+2){transform:rotate(1deg)}
+.card img{aspect-ratio:1;object-fit:cover;width:100%;border-bottom:3px solid var(--k)}
+.card b{display:block;font-size:15px;line-height:1.4;padding:8px 10px 2px}
+.card span{display:block;padding:0 10px 10px}
+h2.ttl{font-size:28px;margin:6px 0 0}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,440px);width:100%;overflow:visible}
+dialog::backdrop{background:rgba(20,20,20,.7)}
+.x{position:absolute;right:-8px;top:-18px;width:44px;height:44px;border-radius:50%;border:3px solid var(--k);background:var(--p);color:#fff;font-size:20px;line-height:1;z-index:2}
+footer{text-align:center;font-size:12px;padding:0 18px 110px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--k);display:grid;grid-template-columns:repeat(4,1fr);padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));gap:4px}
+.tabs>*{display:grid;place-items:center;gap:0;min-height:54px;border:0;border-radius:10px;background:transparent;color:#fff;font-size:11px;line-height:1.3;text-decoration:none;padding:4px 2px}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tabs [aria-current=page]{background:var(--y);color:var(--k)}
+.tabs>*:focus-visible{outline:3px solid var(--p);outline-offset:-3px}
+footer a{font-weight:900}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="bar"><a href="experience.html">← 体験いちらん</a><a href="index.html">すむたび</a></div>
+
+<main class="col" id="app">
+
+<!-- トップ -->
+<section class="view" id="v-top">
+<span class="tag">LUNCH GACHA</span>
+<h1 class="dela">「今」いける！<br><span class="hl">松本</span><small>（だいたい）</small><br>1000円ごはん</h1>
+<p class="lead pop">知らない路地裏の名店に出会う。<br><u>学生が通って選んだ店だけ</u>入ってます。</p>
+
+<div class="machine" aria-hidden="true">
+<svg viewBox="0 0 300 400">
+<defs><clipPath id="dome"><circle cx="150" cy="140" r="118"/></clipPath></defs>
+<ellipse cx="150" cy="386" rx="120" ry="10" fill="rgba(20,20,20,.25)"/>
+<rect x="34" y="210" width="232" height="170" rx="22" fill="#FF3B1F" stroke="#141414" stroke-width="6"/>
+<rect x="34" y="210" width="232" height="34" fill="#141414"/>
+<circle cx="150" cy="140" r="118" fill="#EAF6FF" stroke="#141414" stroke-width="6"/>
+<g class="caps" clip-path="url(#dome)" id="caps"></g>
+<path d="M62 92 Q96 40 150 34" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+<circle cx="150" cy="140" r="118" fill="none" stroke="#141414" stroke-width="6"/>
+<rect x="56" y="262" width="74" height="30" rx="6" fill="#FFE600" stroke="#141414" stroke-width="4"/>
+<text x="93" y="283" text-anchor="middle" font-family="Dela Gothic One,sans-serif" font-size="15" fill="#141414">1000円</text>
+<g class="handle"><circle cx="198" cy="290" r="36" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="166" y="281" width="64" height="18" rx="9" fill="#141414"/><circle cx="198" cy="290" r="6" fill="#FFE600"/></g>
+<rect x="104" y="318" width="92" height="50" rx="10" fill="#141414"/>
+<rect x="112" y="326" width="76" height="42" rx="6" fill="#3a3a3a"/>
+</svg>
+<div class="out"><div class="cap2"><i class="t"></i><i class="u"></i></div></div>
+</div>
+
+<label class="sw"><input type="checkbox" id="onlyOpen" checked>今やってる店だけで回す</label>
+<div class="btns">
+<button class="btn main dela" id="go">ガチャを回す</button>
+<button class="btn hard" id="goHard">🧭 上級者ガチャ <small>店名はひみつ</small></button>
+<button class="btn" id="goList">お店を一覧で見る</button>
+</div>
+<p class="note">営業時間は変わることがあります。行く前にお店の情報もご確認ください。<br>お店は、松本の学生が実際に通って選んでいます。</p>
+</section>
+
+<!-- 結果 -->
+<section class="view" id="v-result" hidden>
+<p class="say dela" id="say">きょうのごはんは…</p>
+<div id="resBox"></div>
+<div class="row">
+<button class="btn sm wide dela" id="again" style="background:var(--p);color:#fff">もう一回まわす</button>
+<button class="btn sm" data-nav="top">トップへ</button>
+<button class="btn sm" data-nav="list">一覧を見る</button>
+</div>
+</section>
+
+<!-- 上級者 -->
+<section class="view" id="v-hard" hidden>
+<span class="tag">HARD MODE</span>
+<h2 class="ttl dela">店名は、ひみつ。</h2>
+<p class="pop" style="font-size:17px;margin:8px 0 0">矢印と距離だけで、歩いてたどり着いてください。<br>30m以内に入ると、答えが出ます。</p>
+<div id="hardStart"><div class="btns" style="margin-top:18px"><button class="btn main dela" id="hardGo">位置情報をオンにして出発</button></div>
+<p class="note">今いる場所は、矢印を出すためだけに使い、どこにも送りません。</p></div>
+<div id="hardRun" hidden>
+<div class="radar"><span class="north" id="north">北</span><div class="arrow" id="arrow"><svg viewBox="0 0 100 100"><path d="M50 4 86 92 50 72 14 92Z" fill="#FFE600" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg></div></div>
+<p class="dist dela"><span id="dist">—</span><small>m</small></p>
+<p class="pop" id="hint" style="text-align:center;font-size:16px;margin:0"></p>
+<p class="note" id="hardMsg" style="text-align:center;margin-top:10px"></p>
+</div>
+<div id="hardRes"></div>
+<div class="row">
+<button class="btn sm" id="giveup">こうさん（答えを見る）</button>
+<button class="btn sm" data-nav="top">トップへ</button>
+</div>
+</section>
+
+<!-- 一覧 -->
+<section class="view" id="v-list" hidden>
+<span class="tag">SHOP LIST</span>
+<h2 class="ttl dela">お店いちらん</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<div class="btns" style="margin-top:26px"><button class="btn sm" data-nav="top">トップへもどる</button></div>
+</section>
+
+</main>
+
+<div class="burst" aria-hidden="true"></div>
+<div class="big" aria-hidden="true"><div class="cap2"><i class="t"></i><i class="u"></i></div></div>
+<dialog id="dlg"><div id="dlgBox"></div></dialog>
+
+<nav class="tabs" aria-label="ガチャのメニュー">
+<button data-nav="top" data-tab="top" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M6.5 15.5h11V21h-11zM5.5 9h13"/></svg>ガチャ</button>
+<button data-nav="list" data-tab="list"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v6H4zM13 14h7v6h-7z"/></svg>お店いちらん</button>
+<a href="experience.html"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>ほかの体験</a>
+<a href="index.html"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg>すむたび</a>
+</nav>
+<footer>松本ランチガチャは、<a href="index.html">すむたび</a>の<a href="experience.html">「まちの体験」</a>のひとつです。</footer>
+
+<script src="gacha/shops.js"></script>
+<script>
+{
+const SHOPS=window.SHOPS||[];
+const $=s=>document.querySelector(s);
+const COLORS=['#FF2D7A','#1E5BFF','#00A862','#FF3B1F','#8A2BFF','#FF9A00'];
+const DAYS=['sun','mon','tue','wed','thu','fri','sat'], DJ={sun:'日',mon:'月',tue:'火',wed:'水',thu:'木',fri:'金',sat:'土'};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---- 時間（日本時間で判定）----
+function jst(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return {day:p.weekday.toLowerCase().slice(0,3),min:(+p.hour%24)*60+ +p.minute}}
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+function slotsOf(s,day){const d=s.hours&&s.hours[day];return !d||d.closed?[]:d.slots||[]}
+function isOpen(s){const n=jst();return slotsOf(s,n.day).some(a=>toMin(a.open)<=n.min&&n.min<toMin(a.close))}
+function todayText(s){const sl=slotsOf(s,jst().day);return sl.length?sl.map(a=>a.open+'–'+a.close).join(' / '):'本日お休み'}
+function weekText(s){return ['mon','tue','wed','thu','fri','sat','sun'].map(d=>{const sl=slotsOf(s,d);return `<div>${DJ[d]}　${sl.length?sl.map(a=>a.open+'–'+a.close).join(' / '):'休み'}</div>`}).join('')}
+
+// ---- 画面の切りかえ ----
+let watchId=null;
+function show(v){for(const e of document.querySelectorAll('.view'))e.hidden=e.id!=='v-'+v;
+  for(const b of document.querySelectorAll('.tabs [data-tab]')){const on=b.dataset.tab===(v==='list'?'list':'top');on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
+  if(v!=='hard'&&watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
+  window.scrollTo({top:0})}
+document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(!n)return;if(n.dataset.nav==='list')renderList();show(n.dataset.nav)});
+
+// ---- カード ----
+function cardHTML(s,full){
+  const open=isOpen(s);
+  return `<span class="tape dela">${full?'お店のこと':'本日のごはん'}</span>
+  <img class="ph" src="${esc(s.img)}" alt="${esc(s.name)}の外観">
+  <h2 class="dela">${esc(s.name)}</h2>
+  <ul class="chips"><li class="badge ${open?'on':'off'}">${open?'いま営業中':'いまは時間外'}</li>${s.tags.map(t=>`<li class="badge">${esc(t)}</li>`).join('')}</ul>
+  <p class="desc pop"><span>${esc(s.desc)}</span></p>
+  <dl class="kv"><dt>おすすめ</dt><dd>${s.menu.map(esc).join('<br>')||'—'}</dd>
+  <dt>${full?'営業時間':'きょう'}</dt><dd>${full?weekText(s):esc(todayText(s))}</dd></dl>
+  ${full&&s.photos.length?s.photos.map(p=>`<img class="ph" style="margin-top:12px" src="${esc(p)}" alt="${esc(s.name)}の写真">`).join(''):''}
+  <div class="row"><a class="btn sm wide" style="background:var(--y)" href="${esc(s.map)}" target="_blank" rel="noopener">Googleマップで行き方を見る</a></div>`}
+
+// ---- ガチャ ----
+function buildCaps(){const g=$('#caps');let h='';const pos=[[78,196],[118,206],[160,208],[200,198],[232,176],[60,160],[98,160],[140,168],[182,164],[220,140],[82,122],[124,128],[166,126],[204,104],[108,90],[150,88]];
+  pos.forEach(([x,y],i)=>{const c=COLORS[i%COLORS.length],r=(i*47)%360;
+    h+=`<g style="--dx:${(i%2?7:-7)}px;animation-delay:${-(i%5)*.06}s"><g style="transform:rotate(${r}deg)"><circle cx="${x}" cy="${y}" r="22" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M${x-22} ${y}a22 22 0 0 1 44 0z" fill="${c}" stroke="#141414" stroke-width="4"/></g></g>`});
+  g.innerHTML=h}
+buildCaps();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let busy=false;
+function pick(){let pool=$('#onlyOpen').checked?SHOPS.filter(isOpen):SHOPS.slice();return pool}
+async function spin(){
+  if(busy)return null;busy=true;
+  const b=document.body,c=COLORS[Math.floor(Math.random()*COLORS.length)];
+  b.style.setProperty('--cc',c);
+  if(!reduce){b.classList.add('st-crank');await wait(1300);b.classList.remove('st-crank');
+    b.classList.add('st-drop');await wait(800);b.classList.remove('st-drop');
+    b.classList.add('st-open');await wait(1500);b.classList.remove('st-open')}
+  busy=false;return true}
+function noShop(){show('result');$('#say').textContent='いまは、どこもお休み…';
+  $('#resBox').innerHTML=`<div class="res"><span class="tape dela">ざんねん</span><p class="desc pop">今の時間にやっているお店がありませんでした。<br>「今やってる店だけ」を外すと、全部のお店から回せます。</p></div>`}
+let last=null;
+async function draw(){
+  const pool=pick();if(!pool.length){noShop();return}
+  show('top');if(!await spin())return;
+  let s=pool[Math.floor(Math.random()*pool.length)];
+  if(pool.length>1&&last&&s.id===last.id)s=pool[(pool.indexOf(s)+1)%pool.length];
+  last=s;$('#say').textContent='きょうのごはんは…';
+  $('#resBox').innerHTML=`<div class="res in">${cardHTML(s,false)}</div>`;show('result')}
+$('#go').onclick=draw;$('#again').onclick=draw;
+
+// ---- 上級者 ----
+let target=null;
+const dist=(a,b,c,d)=>{const R=6371e3,p1=a*Math.PI/180,p2=c*Math.PI/180,dp=(c-a)*Math.PI/180,dl=(d-b)*Math.PI/180;const x=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))};
+const bearing=(a,b,c,d)=>{const p1=a*Math.PI/180,p2=c*Math.PI/180,dl=(d-b)*Math.PI/180;return (Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))*180/Math.PI+360)%360};
+let heading=null,brg=0;
+function turn(){$('#arrow').style.transform=`rotate(${brg-(heading??0)}deg)`;$('#north').textContent=heading==null?'北（上が北）':'';}
+function onOri(e){let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;if(h!=null){heading=h;turn()}}
+function reveal(msg){if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
+  $('#hardRun').hidden=true;$('#hardStart').hidden=true;$('#giveup').hidden=true;
+  $('#hardRes').innerHTML=`<p class="say dela" style="margin-top:14px">${msg}</p><div class="res in">${cardHTML(target,false)}</div>`}
+async function hard(){
+  const pool=pick();if(!pool.length){noShop();return}
+  show('top');if(!await spin())return;
+  target=pool[Math.floor(Math.random()*pool.length)];heading=null;
+  $('#hardRes').innerHTML='';$('#hardRun').hidden=true;$('#hardStart').hidden=false;$('#giveup').hidden=false;show('hard')}
+$('#goHard').onclick=hard;
+$('#giveup').onclick=()=>target&&reveal('答えは、ここでした。');
+$('#hardGo').onclick=async()=>{
+  if(!navigator.geolocation){$('#hardStart').insertAdjacentHTML('beforeend','<p class="note">この端末では位置情報が使えません。</p>');return}
+  try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){if(await DeviceOrientationEvent.requestPermission()==='granted')addEventListener('deviceorientation',onOri)}
+    else{addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri)}}catch(e){}
+  $('#hardStart').hidden=true;$('#hardRun').hidden=false;$('#hardMsg').textContent='位置をさがしています…';
+  $('#hint').textContent=target.tags.length?'ヒント：'+target.tags.join('・'):'ヒントなし。歩くのみ。';
+  watchId=navigator.geolocation.watchPosition(p=>{
+    const d=dist(p.coords.latitude,p.coords.longitude,target.lat,target.lng);brg=bearing(p.coords.latitude,p.coords.longitude,target.lat,target.lng);
+    $('#dist').textContent=d>=10000?'9999+':Math.round(d);turn();
+    $('#hardMsg').textContent=d>3000?'けっこう遠いです。松本の街なかで使うのがおすすめ。':d>300?'まだ先。矢印のほうへ。':d>80?'近づいてきた！':'もうすぐそこ。まわりを見て。';
+    if(d<=30)reveal('とうちゃく！');
+  },()=>{$('#hardMsg').textContent='位置情報が取れませんでした。設定で位置情報を許可してください。'},{enableHighAccuracy:true,maximumAge:2000,timeout:15000})};
+
+// ---- 一覧 ----
+let filt='all';
+function renderList(){
+  const tags=[...new Set(SHOPS.flatMap(s=>s.tags))];
+  $('#filters').innerHTML=[['all','ぜんぶ'],['open','今やってる'],...tags.map(t=>['t:'+t,t])].map(([k,l])=>`<button class="chip" data-f="${esc(k)}" aria-pressed="${k===filt}">${esc(l)}</button>`).join('');
+  const list=SHOPS.filter(s=>filt==='all'||(filt==='open'?isOpen(s):s.tags.includes(filt.slice(2))));
+  $('#grid').innerHTML=list.length?list.map(s=>`<button class="card" data-id="${s.id}"><img src="${esc(s.img)}" alt="" loading="lazy"><b>${esc(s.name)}</b><span><i class="badge ${isOpen(s)?'on':'off'}" style="font-style:normal">${isOpen(s)?'営業中':'時間外'}</i></span></button>`).join(''):'<p class="pop" style="grid-column:1/-1">あてはまるお店がありません。</p>'}
+$('#filters').onclick=e=>{const c=e.target.closest('.chip');if(c){filt=c.dataset.f;renderList()}};
+$('#grid').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const s=SHOPS.find(x=>x.id==c.dataset.id);
+  $('#dlgBox').innerHTML=`<div class="res"><button class="x" aria-label="とじる">×</button>${cardHTML(s,true)}</div>`;$('#dlg').showModal()};
+$('#dlg').onclick=e=>{if(e.target===$('#dlg')||e.target.closest('.x'))$('#dlg').close()};
+$('#goList').onclick=()=>{renderList();show('list')};
+if(location.hash==='#list'){renderList();show('list')}
+}
+</script>
+</body>
+</html>
