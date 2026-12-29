@@ -1,0 +1,27 @@
+{
+  "updated": "2026年12月29日 16時",
+  "days": [
+    {"label": "はじまり", "residents": 0, "areas": {}, "text": "県民0人。長野県に、まだ何もありません。"},
+    {"label": "1日目", "residents": 17, "areas": {"nagano": 1, "ueda": 1}, "text": "最初の17人が移住。拠点をどこに置くか、投票を始めました。"},
+    {"label": "2日目", "residents": 53, "areas": {"nagano": 2, "ueda": 2}, "text": "投票で拠点は松本市に決定。松本城が首都計画の本部になりました。"},
+    {"label": "3日目", "residents": 54, "areas": {"nagano": 2, "ueda": 2, "karuizawa": 1, "suwa": 1}, "text": "名産は山賊焼きに決定。城下町に山賊焼き食堂が開店しました。"}
+  ],
+  "areas": [
+    {"id": "matsumoto", "name": "松本市", "lon": 137.93, "lat": 36.235, "turn": 0.3, "base": true, "voices": ["Bデスゥぅう山賊だあすぎききーぎー"], "about": "拠点の投票で選ばれた町。住みたい場所をまだ聞いていない人も、ここに住んでいます。"},
+    {"id": "nagano", "name": "長野市", "lon": 138.195, "lat": 36.62, "turn": 0.1, "voices": [], "about": "拠点の投票で長野市を選んだ人が住んでいます。"},
+    {"id": "ueda", "name": "上田市", "lon": 138.24, "lat": 36.395, "turn": -0.2, "voices": [], "about": "拠点の投票で上田市を選んだ人が住んでいます。"},
+    {"id": "karuizawa", "name": "軽井沢町", "lon": 138.5, "lat": 36.335, "turn": -0.2, "voices": ["軽井沢首都にしましょう"], "about": "コメントで軽井沢の名前を挙げてくれた人が住んでいます。"},
+    {"id": "suwa", "name": "諏訪湖", "lon": 138.155, "lat": 36.0, "turn": -0.1, "below": true, "voices": ["諏訪湖(？)"], "about": "コメントで諏訪湖の名前を挙げてくれた人が住んでいます。"}
+  ],
+  "buildings": [
+    {"type": "castle", "area": "matsumoto", "day": 2, "name": "松本城（首都計画の本部）", "why": "拠点の投票で決定"},
+    {"type": "shop", "area": "matsumoto", "day": 3, "name": "山賊焼き食堂", "why": "名産の投票で決定"},
+    {"type": "villa", "area": "karuizawa", "planDay": 3, "name": "別荘地", "why": "投票中の候補A"},
+    {"type": "onsen", "area": "suwa", "planDay": 3, "name": "温泉街", "why": "投票中の候補B"}
+  ],
+  "votes": [
+    {"day": 1, "title": "首都計画の拠点はどこ？", "options": [{"name": "松本市", "n": 5, "win": true}, {"name": "長野市", "n": 2}, {"name": "上田市", "n": 2}], "result": "松本城が本部になりました"},
+    {"day": 2, "title": "町の名産は何にする？", "options": [{"name": "山賊焼き", "n": 1, "win": true}, {"name": "そば", "n": 0}, {"name": "りんご", "n": 0}, {"name": "その他", "n": 0}], "result": "1票でも多数決。食堂が開店しました"},
+    {"day": 3, "title": "次に開拓するのはどっち？", "open": true, "options": [{"name": "A 軽井沢に別荘地", "area": "karuizawa"}, {"name": "B 諏訪湖に温泉街", "area": "suwa"}], "result": "動画のコメントに「A」か「B」と書くと投票できます"}
+  ]
+}
