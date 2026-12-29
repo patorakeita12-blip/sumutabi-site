@@ -26,12 +26,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1b
 .top h1{margin:0;background:var(--red);color:#fff;font-size:17px;font-weight:900;line-height:1.3;padding:9px 16px;border-radius:14px}
 .pop{background:var(--paper);border-radius:14px;padding:5px 14px;font-weight:900;font-size:15px;white-space:nowrap;display:flex;align-items:baseline;gap:5px}
 .pop b{font-size:26px;line-height:1.25;color:var(--red);font-variant-numeric:tabular-nums}
+#vp{display:flex;align-items:baseline;gap:5px;margin-left:6px}#vp[hidden]{display:none}
+@media(max-width:480px){.top{flex-wrap:wrap}.pop b{font-size:22px}}
 #pins{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 .pin{position:absolute;left:0;top:0;pointer-events:auto;background:var(--paper);border-radius:12px;padding:5px 11px;font-weight:900;font-size:14px;line-height:1.35;white-space:nowrap;will-change:transform;min-height:34px;display:flex;align-items:center;gap:6px}
 .pin::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--paper)}
 .pin i{font-style:normal;color:var(--red)}
 .pin.vote{background:var(--yel)}.pin.vote::after{border-top-color:var(--yel)}
-.pin.below::after{bottom:auto;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--yel)}
+.pin.below::after{bottom:auto;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:var(--paper)}
 @media(max-width:799px){.pin{font-size:13px;padding:3px 9px;min-height:30px}}
 .pin[hidden]{display:none}
 .bub{position:absolute;left:0;top:0;background:var(--ink);color:#fff;border-radius:12px;padding:7px 13px;font-size:13px;line-height:1.5;font-weight:700;max-width:230px;width:max-content;pointer-events:none}
@@ -78,7 +80,7 @@ details a{color:#1b56b8}
 <canvas id="c" tabindex="0" aria-label="長野県の3D模型。指やマウスで回転、拡大できます"></canvas>
 <div id="msg" role="status">町を読み込んでいます</div>
 <div id="pins"></div>
-<header class="top"><h1>長野県首都計画の町</h1><div class="pop" aria-live="polite">県民<b id="n">0</b>人</div></header>
+<header class="top"><h1>長野県首都計画の町</h1><div class="pop" aria-live="polite">県民<b id="n">0</b>人<span id="vp" hidden>観光客<b id="v">0</b>人</span></div></header>
 <section class="sheet" aria-label="町のようす">
 <div class="days" id="days" role="group" aria-label="何日目の町を見るか"></div>
 <div class="body" id="body"></div>

@@ -85,3 +85,20 @@ export function onsen(){const k=new Kit();k.box(1.5,.5,.8,'#f3e2bd',0,.03,-.5).r
  for(const x of[-1.25,1.25])k.box(.6,.4,.55,'#f7f4ea',x,0,.3).roof(.42,.4,.24,.04,.24,'#6b4326',[x,.4,.3]);return k.geo()}
 export function ground(cols,rows,z0,pitch,col){const k=new Kit(),L=rows*pitch,W=cols*.82*2+.9;k.box(.5,.016,L+.75,'#cfc6b2',0,.012,z0+L/2-.62);for(let r=0;r<rows;r++)k.box(W,.016,.26,'#cfc6b2',0,.01,z0+r*pitch+.53);return k.geo()}
 export function field(){const k=new Kit();k.box(1.5,.03,1.1,'#a58153',0,0,0);const r=rng(4);for(let i=0;i<5;i++)for(let j=0;j<8;j++)k.add(new T.IcosahedronGeometry(.06+r()*.02,0),['#6fae3c','#86c24a'][j%2],-.63+j*.18,.07,-.42+i*.21);return k.geo()}
+// 女鳥羽川と橋(両端は細くして地面になじませる)
+export function river(){const k=new Kit(),rib=(w,y,c)=>{const p=[],N=40,at=i=>{const x=mixr(-6.4,6.4,i/N),q=Math.sqrt(Math.max(0,1-(x/6.4)**4));return[x,.14*Math.sin(x*.8),w*q]};for(let i=0;i<N;i++){const[a,b,c1]=at(i),[d,e,f]=at(i+1);p.push(a,y,b-c1,a,y,b+c1,d,y,e+f,a,y,b-c1,d,y,e+f,d,y,e-f)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.computeVertexNormals();k.add(g,c)};
+ rib(.66,.012,'#b3aa98');rib(.52,.024,'#4aa3dc');const r=rng(12);for(let i=0;i<26;i++){const x=(r()-.5)*10.5,s=r()<.5?-1:1;if(Math.abs(x)<.5)continue;k.add(new T.IcosahedronGeometry(.05+r()*.05,0),['#8d8677','#c2baa9'][i%2],x,.03,.14*Math.sin(x*.8)+s*.56)}
+ for(let i=0;i<13;i++){const a=(i-6)/6,y=.05+.2*(1-a*a);k.box(.62,.05,.16,'#c9b591',0,y,a*.85,{rx:a*.42});for(const s of[-1,1]){k.box(.04,.04,.17,'#8a5a38',s*.3,y+.19,a*.85,{rx:a*.42});if(i%2==0)k.box(.045,.2,.045,'#8a5a38',s*.3,y+.02,a*.85)}}
+ return k.geo()}
+const mixr=(a,b,k)=>a+(b-a)*k;
+// 縄手通り: 長屋ふうの店が並び、カエルの像がいる
+export function nawate(){const k=new Kit(),AW=['#d8362e','#23408e','#2f8f5b','#e0a020','#7a4fa8','#c9562c'];k.box(9.4,.016,.34,'#d9cfb8',0,.012,.52);
+ for(let i=0;i<8;i++){const x=(i<4?-4.15+i*.95:1.3+(i-4)*.95),h=.42+.07*(i%3);k.box(.88,h,.62,['#f3e2bd','#e9d3a6','#fbf5e6'][i%3],x,.02,-.05).add(gable(.96,.84,.22,.05),['#4a5160','#6b4326','#59616f'][i%3],x,h+.02,-.05).add(tri(.62,.2,.88),'#f3e2bd',x,h+.02,-.05).box(.8,.3,.03,'#6b4326',x,.03,.27).box(.34,.22,.03,'#ffe9a8',x-.16,.08,.28).box(.84,.03,.26,AW[i%6],x,.34,.38,{rx:.35}).box(.3,.13,.04,'#ffffff',x,h-.04,.29).box(.24,.08,.05,AW[(i+2)%6],x,h-.015,.295);
+  for(let j=0;j<3;j++)k.box(.13,.08,.1,['#e8622c','#7cb342','#f2b632'][(i+j)%3],x+.02+j*.15,.03,.38)}
+ const G='#6cbf4b',f=(g,c,x,y,z,o)=>k.add(g,c,x-.62,y,z+.25,o);k.box(.36,.12,.32,'#a39c8c',-.62,.01,.25);f(new T.SphereGeometry(.17,16,12),G,0,.27,0,{sy:.85});f(new T.SphereGeometry(.14,16,12),G,0,.45,.03,{sx:1.2,sy:.8});for(const s of[-1,1]){f(new T.SphereGeometry(.055,10,8),G,s*.09,.55,.05);f(new T.SphereGeometry(.035,10,8),'#ffffff',s*.09,.56,.085);f(new T.SphereGeometry(.018,8,6),'#222222',s*.09,.56,.115);f(new T.SphereGeometry(.09,10,8),G,s*.16,.18,.05,{sy:.7,sz:1.3})}f(new T.SphereGeometry(.12,12,8),'#e9f5c8',0,.27,.075,{sz:.8});return k.geo()}
+// 中町通り: なまこ壁(黒い瓦に白い格子)の蔵
+export function nakamachi(){const k=new Kit();k.box(9.4,.016,.34,'#d9cfb8',0,.012,.72);
+ for(let i=0;i<6;i++){const x=i<3?-3.9+i*1.3:1.3+(i-3)*1.3,h=.72+.1*(i%2);k.box(1.08,h,.8,WH,x,.02,0).box(1.12,.3,.84,'#2b2e38',x,.02,0);
+  const L=(X,Y,Z,o)=>k.box(.022,.3,.016,WH,X,Y,Z,o);for(let j=0;j<6;j++)for(const s of[-1,1])if(Math.abs(j-2.5)>1)L(x-.46+j*.184,.02,.424,{rz:s*.6});for(let j=0;j<4;j++)for(const e of[-1,1])for(const s of[-1,1])k.box(.016,.3,.022,WH,x+e*.564,.02,-.3+j*.2,{rx:s*.6});
+  k.box(.3,.4,.05,'#3a2a1e',x,.02,.42).box(.36,.05,.08,'#2b2e38',x,.42,.42);for(const s of[-1,1]){k.box(.17,.2,.03,'#2b2e38',x+s*.3,h-.28,.4).box(.11,.14,.04,'#ffe9a8',x+s*.3,h-.25,.4)}
+  k.box(1.1,.05,.82,'#2b2e38',x,h-.03,0).add(gable(1.24,1.04,.3,.07),RF,x,h+.02,0).add(tri(.8,.27,1.06),WH,x,h+.02,0).box(1.26,.07,.1,'#373c48',x,h+.31,0)}return k.geo()}
