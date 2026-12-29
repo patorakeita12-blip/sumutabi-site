@@ -5,45 +5,40 @@ const C=new T.Color(),Mx=new T.Matrix4(),E=new T.Euler(),Q=new T.Quaternion();
 export class Kit{
  constructor(){this.g=[]}
  add(geo,color,x=0,y=0,z=0,o={}){
-  const q=geo.index?geo.toNonIndexed():geo.clone();q.deleteAttribute('uv');if(!q.attributes.normal)q.computeVertexNormals();
+  const q=geo.index?geo.toNonIndexed():geo.clone();for(const n in q.attributes)if(n!='position'&&n!='normal')q.deleteAttribute(n);q.clearGroups();if(!q.attributes.normal)q.computeVertexNormals();
   E.set(o.rx||0,o.ry||0,o.rz||0,'YXZ');Mx.compose(new T.Vector3(x,y,z),Q.setFromEuler(E),new T.Vector3(o.sx??o.s??1,o.sy??o.s??1,o.sz??o.s??1));q.applyMatrix4(Mx);if(o.m)q.applyMatrix4(o.m);
   C.set(color);const n=q.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=C.r;a[i*3+1]=C.g;a[i*3+2]=C.b}
-  q.setAttribute('color',new T.BufferAttribute(a,3));this.g.push(q);return this}
+  q.setAttribute('color',new T.BufferAttribute(a,3));q.setAttribute('tint',new T.BufferAttribute(new Float32Array(n).fill(o.t||0),1));this.g.push(q);return this}
+ rb(w,h,d,c,x,y,z,r=.02,o){return this.add(new T.RoundedBoxGeometry(w,h,d,Math.min(w,h,d)<.06?1:2,Math.min(r,w/2.01,h/2.01,d/2.01)),c,x,y+h/2,z,o)} // 角の丸い箱
+ puff(r,c,x,y,z,o){return this.add(new T.IcosahedronGeometry(r,2),c,x,y,z,o)}
  box(w,h,d,c,x,y,z,o){return this.add(new T.BoxGeometry(w,h,d),c,x,y+h/2,z,o)} // yは底の高さ
  cyl(a,b,h,c,x,y,z,o={}){return this.add(new T.CylinderGeometry(a,b,h,o.seg||16),c,x,y+h/2,z,o)}
  roof(...a){const o=a[7]||{};return this.add(hip(...a.slice(0,5)),a[5],...(a[6]||[0,0,0]),o)}
  geo(){return T.mergeGeometries(this.g)}
 }
 // 反りのある入母屋ふうの屋根。外側(ox,oz)から内側(ix,iz)へ高さhまで上がる(どれも半分の幅)
-function hip(ox,oz,ix,iz,h){const p=[],N=8,V=5,lift=h*.35,S=[[1,0],[0,1],[-1,0],[0,-1]];
+function hip(ox,oz,ix,iz,h){const p=[],N=Math.max(10,2*Math.round((ox+oz)*13)),V=4,lift=h*.35,rib=Math.min(.012,h*.09),S=[[1,0],[0,1],[-1,0],[0,-1]];
  const pt=(s,u,v)=>{const hx=ox+(ix-ox)*v,hz=oz+(iz-oz)*v,k=2*u-1,[a,b]=S[s],y=h*(.55*v+.45*v*v)+lift*Math.abs(k)**3*(1-v)**2;return a?[a*hx,y,-a*k*hz]:[b*k*hx,y,b*hz]};
- for(let s=0;s<4;s++)for(let i=0;i<N;i++)for(let j=0;j<V;j++){const a=pt(s,i/N,j/V),b=pt(s,(i+1)/N,j/V),c=pt(s,(i+1)/N,(j+1)/V),d=pt(s,i/N,(j+1)/V);p.push(...a,...b,...c,...a,...c,...d);if(!j){const e=h*.16,a2=[a[0],a[1]-e,a[2]],b2=[b[0],b[1]-e,b[2]];p.push(...a2,...b2,...b,...a2,...b,...a)}}
+ for(let s=0;s<4;s++)for(let i=0;i<N;i++)for(let j=0;j<V;j++){const a=pt(s,i/N,j/V),b=pt(s,(i+1)/N,j/V),c=pt(s,(i+1)/N,(j+1)/V),d=pt(s,i/N,(j+1)/V);if(i%2){a[1]+=rib;d[1]+=rib}else{b[1]+=rib;c[1]+=rib}p.push(...a,...b,...c,...a,...c,...d);if(!j){const e=h*.16,a2=[a[0],a[1]-e,a[2]],b2=[b[0],b[1]-e,b[2]];p.push(...a2,...b2,...b,...a2,...b,...a)}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.computeVertexNormals();return g}
 // 切妻屋根(棟はx方向)
 function gable(w,d,h,t=.05){const g=[];for(const s of[-1,1]){const L=Math.hypot(d/2,h)+t,b=new T.BoxGeometry(w,t,L);b.translate(0,t/2,L/2-t*.3);b.rotateX(Math.atan2(h,d/2));if(s<0)b.rotateY(Math.PI);b.translate(0,h,0);g.push(b.toNonIndexed())}return T.mergeGeometries(g)}
 function tri(d,h,w){const a=-d/2,b=d/2,x=w/2,p=[x,0,b,x,0,a,x,h,0,-x,0,a,-x,0,b,-x,h,0];const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.computeVertexNormals();return g}
 
-export function house(two){const k=new Kit(),w=.62,d=.5,h=two?.56:.36;
- k.box(w+.05,.04,d+.05,'#9b968b',0,0,0).box(w,h,d,'#fbf5e6',0,.03,0).add(tri(d,.24,w),'#fbf5e6',0,h+.03,0);
- const win=(x,y,z,s=.13)=>k.box(s+.03,.14,.02,'#8a6a48',x,y-.015,z).box(s,.11,.03,'#a9dcf6',x,y,z);
- k.box(.14,.22,.03,'#7a4a28',-.14,.03,d/2).box(.2,.025,.1,'#c9b08a',-.14,.265,d/2+.04).box(.22,.03,.12,'#b8b2a4',-.14,0,d/2+.07);
- win(.13,.14,d/2+.005,.17);if(two){win(-.15,.4,d/2+.005);win(.14,.4,d/2+.005,.17);k.box(.3,.02,.1,'#d9c9a4',.14,.34,d/2+.05)}
- for(const s of[-1,1])k.box(.02,.12,.15,'#a9dcf6',s*(w/2+.003),.15,0);
- k.box(.07,.2,.07,'#b5674b',.18,h+.12,-.1);k.box(.2,.06,.07,'#6b8f3e',.2,.02,d/2+.09);for(let i=0;i<3;i++)k.add(new T.SphereGeometry(.028,6,5),['#f2645a','#ffd24a','#ffffff'][i],.14+i*.06,.09,d/2+.09);
- const r=gable(w+.12,d+.12,.25);r.translate(0,h+.02,0);const R=new Kit().add(r,'#ffffff');return{body:k.geo(),roof:R.geo()}}
-export function person(){const k=new Kit(),b=new Kit();
- for(const s of[-1,1])k.box(.036,.09,.045,'#3a4356',s*.026,0,0);k.add(new T.SphereGeometry(.058,14,10),'#ffd3ab',0,.265,0).add(new T.SphereGeometry(.063,14,8,0,6.3,0,1.45),'#2f2118',0,.272,-.006,{rx:-.2});
- for(const s of[-1,1])k.add(new T.SphereGeometry(.008,6,5),'#222222',s*.022,.265,.055).add(new T.SphereGeometry(.018,6,5),'#ffd3ab',s*.068,.125,.0);
- b.add(new T.CapsuleGeometry(.05,.065,4,12),'#ffffff',0,.145,0);for(const s of[-1,1])b.add(new T.CapsuleGeometry(.017,.05,3,6),'#ffffff',s*.06,.16,0,{rz:s*.25});return{skin:k.geo(),wear:b.geo()}}
-export function tree(){return new Kit().cyl(.05,.07,.25,'#7a5233',0,0,0,{seg:5}).add(new T.ConeGeometry(.34,.6,7),'#ffffff',0,.48,0).add(new T.ConeGeometry(.25,.5,7),'#ffffff',0,.78,0).geo()}
 export function cloud(){const k=new Kit();for(const[x,y,z,r]of[[0,0,0,.5],[.5,-.08,.1,.36],[-.5,-.1,0,.38],[.18,.2,-.1,.38],[-.85,-.2,.05,.2]])k.add(new T.IcosahedronGeometry(r,2),'#ffffff',x,y,z);return k.geo()}
 
 const BK='#23252d',WH='#f7f4ea',RF='#4a5160',ST='#a39c8c',RD='#d0392f',WD='#8a5a38';
+// お堀のまわり: 石のふち、さざ波、すいれん、とうろう
+function moat(k){const r=rng(41),P=(a,R,q)=>[Math.cos(a)*R,Math.sin(a)*R*q];
+ for(let i=0;i<92;i++){const a=i/92*6.283,[x,z]=P(a,3.86,.625);if(Math.abs(x)<.42&&z>0)continue;k.add(new T.IcosahedronGeometry(.075+r()*.03,1),['#c9c1b0','#b7af9e','#d6cfbf'][i%3],x,.03,z,{sy:.6})}
+ for(let i=0;i<26;i++){const a=r()*6.283,[x,z]=P(a,3.32+r()*.28,.6);if(Math.abs(x)<.5&&z>0)continue;k.add(new T.TorusGeometry(.07+r()*.05,.006,3,10,1.9),'#c8ecff',x,.046,z,{rx:-Math.PI/2,m:null})}
+ for(let i=0;i<15;i++){const a=.35+i*.41,[x,z]=P(a,3.25+r()*.35,.6);if(Math.abs(x)<.5&&z>0)continue;k.add(new T.CylinderGeometry(.07,.07,.01,14,1,false,.3,5.7),i%2?'#5db04c':'#74c35a',x,.05,z);if(i%3==0){for(let j=0;j<6;j++)k.add(new T.SphereGeometry(.024,7,5),'#ffc1d6',x+Math.cos(j*1.05)*.022,.072,z+Math.sin(j*1.05)*.022,{sy:.8});k.add(new T.SphereGeometry(.013,6,5),'#ffd24a',x,.09,z)}}
+ for(const s of[-1,1]){k.rb(.13,.05,.13,'#b7b0a1',s*.38,.03,2.62,.015).cyl(.03,.04,.2,'#c9c2b3',s*.38,.08,2.62,{seg:10}).rb(.12,.1,.12,'#fff0b8',s*.38,.28,2.62,.02).add(new T.ConeGeometry(.12,.08,4),'#8d877a',s*.38,.42,2.62,{ry:Math.PI/4})}}
 export function castle(){const k=new Kit();
  // 堀と島、石垣
  k.cyl(3.75,3.75,.04,'#4aa3dc',0,.0,.0,{seg:56,sz:.62});k.cyl(3.95,3.95,.03,'#b9b09a',0,-.005,0,{seg:56,sz:.63});k.cyl(3.0,3.1,.1,'#86c25a',0,0,-.1,{seg:48,sz:.56});
  const wall=(hx,hz,h,x,z)=>k.add(new T.CylinderGeometry(1,1.13,1,4),ST,x,.08+h/2,z,{ry:0,sx:1,sy:1,sz:1,m:null}).g.pop()&&k.add((()=>{const g=new T.CylinderGeometry(Math.SQRT2,Math.SQRT2*1.16,h,4,3);g.rotateY(Math.PI/4);g.scale(hx,1,hz);return g})(),ST,x,.08+h/2,z);
- const stones=(hx,hz,h,x,z,n)=>{const r=rng(n);for(let i=0;i<n;i++){const u=r()*2-1,y=r()*.8+.08,t=1+.16*(1-y),f=i%2;k.box(.1+r()*.12,.07,.03,['#8d8677','#b5ae9e','#99917f'][i%3],x+(f?u*hx*.95:hx*t*(u<0?-1:1)),.08+y*h,z+(f?hz*t:(r()*2-1)*hz*.95),{ry:f?0:Math.PI/2,rx:0})}};
+ const stones=(hx,hz,h,x,z,n)=>{const r=rng(n),R=Math.max(3,Math.round(h/.085)),SC=['#a9a294','#b8b1a2','#969082','#c2bbab','#a39a88'];for(let f=0;f<4;f++){const fz=f<2,sg=f%2?1:-1,H=fz?hx:hz,D=fz?hz:hx;for(let j=0;j<R;j++){const v=(j+.5)/R,t=1.16-.16*v,L=H*t*2;let u=-L/2;while(u<L/2-.03){const w=Math.min(.07+r()*.1,L/2-u),c=u+w/2,o=D*t+.004;k.add(new T.RoundedBoxGeometry(w-.008,h/R-.007,.035,1,.012),SC[r()*5|0],x+(fz?c:sg*o),.08+v*h,z+(fz?sg*o:c),{ry:fz?0:Math.PI/2});u+=w}}}};
  const tower=(x,z,w,dz,n,base,seed)=>{wall(w*.56,w*.56*dz,base,x,z);stones(w*.56,w*.56*dz,base,x,z,seed);let y=.08+base;
   for(let i=0;i<n;i++){const q=w*(1-.145*i)/2,qz=q*dz,h=w*.2;k.box(q*2,h*.56,qz*2,BK,x,y,z).box(q*1.97,h*.5,qz*1.97,WH,x,y+h*.55,z);
    for(const s of[-1,1])for(let j=0;j<4-(i>2);j++){const m=4-(i>2),u=(j+.5)/m*2-1;k.box(.05,h*.3,.02,'#0d0f14',x+u*q*.85,y+h*.62,z+s*qz*.985);k.box(.02,h*.3,.05,'#0d0f14',x+s*q*.985,y+h*.62,z+u*qz*.85)}
@@ -63,8 +58,9 @@ export function castle(){const k=new Kit();
  for(let i=0;i<11;i++){const a=(i-5)/5;k.box(.34,.04,.13,RD,0,.1+.16*(1-a*a),1.92+a*.62,{rx:a*.4});for(const s of[-1,1]){k.box(.03,.03,.14,RD,s*.18,.29+.16*(1-a*a),1.92+a*.62,{rx:a*.4});if(i%2==0){k.box(.035,.2,.035,RD,s*.18,.13+.16*(1-a*a),1.92+a*.62);k.add(new T.SphereGeometry(.026,8,6),'#e8b923',s*.18,.35+.16*(1-a*a),1.92+a*.62)}}}
  k.box(.4,.03,.5,'#d9cba6',0,.09,1.18);
  // 松と桜
- const r=rng(8);for(const[x,z,p]of[[-2.5,.2,1],[-2.2,-.85,0],[2.55,-.35,1],[2.0,-1.0,0],[.6,-1.35,1],[-.7,-1.4,1],[-1.6,.85,1],[1.3,1.15,1],[-.9,1.15,0]]){k.cyl(.03,.05,.3,WD,x,.08,z,{seg:6});for(let i=0;i<4;i++)k.add(new T.IcosahedronGeometry(.17+r()*.06,1),p?['#f7b7c9','#f9cad7'][i%2]:['#2f7a45','#3d8f50'][i%2],x+(r()-.5)*.24,.45+(r()-.3)*.16,z+(r()-.5)*.24)}
- for(const s of[-1,1]){k.cyl(.02,.02,1.2,'#ffffff',s*.75,.08,1.12,{seg:6}).box(.03,.6,.22,RD,s*.75,.62,1.12+.0,{ry:Math.PI/2*0+0,m:null}).box(.24,.62,.02,RD,s*.75+.13,.62,1.12)}
+ const r=rng(8);for(const[x,z,p]of[[-2.5,.2,1],[-2.2,-.85,0],[2.55,-.35,1],[2.0,-1.0,0],[.6,-1.35,1],[-.7,-1.4,1],[-1.6,.85,1],[2.05,1.0,1],[-.9,1.15,0]]){k.cyl(.03,.05,.34,WD,x,.08,z,{seg:7});for(let i=0;i<8;i++){const a=i*2.4,q=i?.15:0;p?k.puff(.11+r()*.05,['#f9bfd0','#fcd9e3','#f5a9c0'][i%3],x+Math.cos(a)*q,.5+(i?(r()-.4)*.14:.13),z+Math.sin(a)*q):k.puff(.1+r()*.04,['#2f7a45','#3d8f50','#4c9f5a'][i%3],x+Math.cos(a)*q*1.1,.42+(i%3)*.1,z+Math.sin(a)*q*1.1,{sy:.6})}}
+ for(const s of[-1,1]){k.cyl(.02,.02,1.2,'#ffffff',s*.75,.08,1.12,{seg:6}).rb(.23,.62,.018,RD,s*.75+.13,.62,1.12,.008).box(.23,.07,.022,'#ffffff',s*.75+.13,1.12,1.12).add(new T.SphereGeometry(.03,10,8),'#e8b923',s*.75,1.3,1.12).add(new T.CylinderGeometry(.065,.065,.022,18),'#ffffff',s*.75+.13,.93,1.12,{rx:Math.PI/2}).add(new T.CylinderGeometry(.04,.04,.026,18),RD,s*.75+.13,.93,1.12,{rx:Math.PI/2})}
+ moat(k);
  return k.geo()}
 export function shop(){const k=new Kit();k.box(1.55,.05,1.15,'#b8b2a4',0,0,0).box(1.35,.62,.9,'#f3e2bd',0,.05,-.05);
  for(let i=0;i<8;i++)k.box(.04,.62,.03,WD,-.66+i*.188,.05,.405);k.box(1.4,.05,.05,WD,0,.64,.41).box(.72,.4,.03,'#5a3820',-.22,.05,.41);
@@ -83,22 +79,46 @@ export function villa(){const k=new Kit();for(const[x,z,r,s]of[[0,0,.2,1],[-1.35
 export function onsen(){const k=new Kit();k.box(1.5,.5,.8,'#f3e2bd',0,.03,-.5).roof(.95,.6,.6,.08,.32,RF,[0,.53,-.5]).box(1.1,.4,.6,'#f3e2bd',0,.8,-.5).roof(.75,.5,.45,.06,.3,RF,[0,1.2,-.5]).box(.5,.3,.04,'#23408e',0,.12,-.08).box(.9,.05,.4,WD,0,0,.05);
  k.cyl(.62,.66,.12,'#8d8677',.0,0,.85,{seg:20,sz:.72}).cyl(.54,.54,.02,'#7fd0e0',0,.115,.85,{seg:20,sz:.7});for(let i=0;i<14;i++){const a=i/14*6.283;k.add(new T.IcosahedronGeometry(.1,0),['#8d8677','#a39c8c'][i%2],Math.cos(a)*.62,.12,.85+Math.sin(a)*.45)}
  for(const x of[-1.25,1.25])k.box(.6,.4,.55,'#f7f4ea',x,0,.3).roof(.42,.4,.24,.04,.24,'#6b4326',[x,.4,.3]);return k.geo()}
-export function ground(cols,rows,z0,pitch,col){const k=new Kit(),L=rows*pitch,W=cols*.82*2+.9;k.box(.5,.016,L+.75,'#cfc6b2',0,.012,z0+L/2-.62);for(let r=0;r<rows;r++)k.box(W,.016,.26,'#cfc6b2',0,.01,z0+r*pitch+.53);return k.geo()}
-export function field(){const k=new Kit();k.box(1.5,.03,1.1,'#a58153',0,0,0);const r=rng(4);for(let i=0;i<5;i++)for(let j=0;j<8;j++)k.add(new T.IcosahedronGeometry(.06+r()*.02,0),['#6fae3c','#86c24a'][j%2],-.63+j*.18,.07,-.42+i*.21);return k.geo()}
+export function ground(cols,rows,z0,pitch,px){const k=new Kit(),L=rows*pitch,W=cols*px*2+.7,r=rng(cols*9+rows),A='#dccfb2',B='#c3b393',S=['#e9dfc8','#cfc1a2','#f0e8d4'];const z1=z0-.8,zl=L+.55;
+ k.rb(.62,.02,zl+.08,B,0,0,z1+zl/2,.009).rb(.52,.028,zl,A,0,0,z1+zl/2,.012);for(let q=0;q<rows;q++){const z=z0+q*pitch+.58;k.rb(W+.08,.02,.34,B,0,-.001,z,.009).rb(W,.027,.26,A,0,0,z,.012)}
+ for(let i=0;i<L*13;i++)k.add(new T.CylinderGeometry(.03+r()*.025,.035+r()*.025,.008,7),S[i%3],(r()-.5)*.42,.03,z1+.1+r()*(zl-.2),{ry:r()*3});for(let q=0;q<rows;q++)for(let i=0;i<W*5;i++)k.add(new T.CylinderGeometry(.022+r()*.02,.026+r()*.02,.008,7),S[i%3],(r()-.5)*(W-.15),.029,z0+q*pitch+.58+(r()-.5)*.17,{ry:r()*3});return k.geo()}
+// 畑。0キャベツ 1そばの花 2りんご畑 3にんじんとかかし
+export function field(v=0){const k=new Kit(),r=rng(4+v);k.rb(1.56,.04,1.16,'#8f6a42',0,-.005,0,.015);for(let i=0;i<5;i++)k.rb(1.44,.03,.15,'#a97e50',0,.03,-.44+i*.22,.014);
+ for(const s of[-1,1]){for(let i=0;i<7;i++)k.box(.03,.13,.03,'#c79a63',-.78+i*.26,0,s*.6);k.box(1.58,.018,.014,'#d9b07a',0,.09,s*.6)}
+ if(v==0)for(let i=0;i<5;i++)for(let j=0;j<9;j++){const x=-.64+j*.16,z=-.44+i*.22;k.add(new T.IcosahedronGeometry(.05,1),'#a8dc72',x,.09,z);for(let q=0;q<4;q++)k.add(new T.SphereGeometry(.042,6,4),'#6fb545',x+Math.cos(q*1.57+i)*.035,.07,z+Math.sin(q*1.57+i)*.035,{sy:.55})}
+ if(v==1)for(let i=0;i<5;i++)for(let j=0;j<16;j++){const x=-.66+j*.088,z=-.44+i*.22+(r()-.5)*.05;k.add(new T.ConeGeometry(.022,.1,4),'#7cb556',x,.1,z);for(let q=0;q<3;q++)k.add(new T.IcosahedronGeometry(.02,0),q%2?'#fff':'#ffeef3',x+(r()-.5)*.05,.155+r()*.03,z+(r()-.5)*.05)}
+ if(v==2)for(let i=0;i<2;i++)for(let j=0;j<4;j++){const x=-.54+j*.36,z=-.26+i*.5;k.cyl(.018,.03,.2,'#80563a',x,.05,z,{seg:6});for(let q=0;q<5;q++)k.puff(.085,['#5fb350','#74c35a'][q%2],x+Math.cos(q*1.57)*(q?.07:0),.29+(q?0:.06),z+Math.sin(q*1.57)*(q?.07:0));for(let q=0;q<8;q++)k.add(new T.SphereGeometry(.021,7,5),'#e63f33',x+Math.cos(q*.8)*.135,.27+(q%3)*.04,z+Math.sin(q*.8)*.135)}
+ if(v==3){for(let i=0;i<5;i++)for(let j=0;j<9;j++){const x=-.64+j*.16,z=-.44+i*.22;if(i==2&&j==4)continue;k.add(new T.ConeGeometry(.024,.05,7),'#f28a34',x,.075,z,{rx:Math.PI});for(let q=0;q<3;q++)k.add(new T.ConeGeometry(.012,.09,4),'#5fae45',x+(q-1)*.014,.13,z,{rz:-(q-1)*.35})}
+  k.box(.022,.42,.022,'#8a5a38',0,.03,0).box(.32,.022,.022,'#8a5a38',0,.3,0).add(new T.CylinderGeometry(.05,.08,.17,10),'#4a86c5',0,.27,0);for(const s of[-1,1])k.add(new T.CapsuleGeometry(.025,.07,3,8),'#4a86c5',s*.085,.31,0,{rz:Math.PI/2}).add(new T.ConeGeometry(.02,.05,6),'#f0d080',s*.165,.31,0,{rz:s*Math.PI/2});k.add(new T.SphereGeometry(.062,14,10),'#fff0d6',0,.42,0).add(new T.ConeGeometry(.12,.075,14),'#e8c56a',0,.485,0);for(const s of[-1,1])k.add(new T.SphereGeometry(.008,6,5),'#2a2220',s*.02,.425,.059)}
+ return k.geo()}
 // 女鳥羽川と橋(両端は細くして地面になじませる)
 export function river(){const k=new Kit(),rib=(w,y,c)=>{const p=[],N=40,at=i=>{const x=mixr(-6.4,6.4,i/N),q=Math.sqrt(Math.max(0,1-(x/6.4)**4));return[x,.14*Math.sin(x*.8),w*q]};for(let i=0;i<N;i++){const[a,b,c1]=at(i),[d,e,f]=at(i+1);p.push(a,y,b-c1,a,y,b+c1,d,y,e+f,a,y,b-c1,d,y,e+f,d,y,e-f)}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.computeVertexNormals();k.add(g,c)};
- rib(.66,.012,'#b3aa98');rib(.52,.024,'#4aa3dc');const r=rng(12);for(let i=0;i<26;i++){const x=(r()-.5)*10.5,s=r()<.5?-1:1;if(Math.abs(x)<.5)continue;k.add(new T.IcosahedronGeometry(.05+r()*.05,0),['#8d8677','#c2baa9'][i%2],x,.03,.14*Math.sin(x*.8)+s*.56)}
+ rib(.7,.01,'#8fc65c');rib(.62,.016,'#cbbf9f');rib(.52,.024,'#4fabe2');rib(.3,.028,'#64bbec');const r=rng(12);for(let i=0;i<70;i++){const x=(r()-.5)*11,s=r()<.5?-1:1;if(Math.abs(x)<.5)continue;const q=Math.sqrt(1-(x/6.4)**4);k.add(new T.IcosahedronGeometry(.04+r()*.05,1),['#a39b8b','#c9c1b0','#b7af9e'][i%3],x,.03,.14*Math.sin(x*.8)+s*.56*q,{sy:.65});if(i%4==0)for(let j=0;j<4;j++)k.add(new T.ConeGeometry(.012,.16+r()*.08,4),j%2?'#6bb24a':'#89c95d',x+.07+j*.02,.08,.14*Math.sin(x*.8)+s*.62*q,{rz:(j-1.5)*-.15})}for(let i=0;i<30;i++){const x=(r()-.5)*10;if(Math.abs(x)<.5)continue;k.rb(.1+r()*.16,.004,.012,'#d5f1ff',x,.03,.14*Math.sin(x*.8)+(r()-.5)*.7*Math.sqrt(1-(x/6.4)**4),.001,{ry:-.1*Math.cos(x*.8)})}
  for(let i=0;i<13;i++){const a=(i-6)/6,y=.05+.2*(1-a*a);k.box(.62,.05,.16,'#c9b591',0,y,a*.85,{rx:a*.42});for(const s of[-1,1]){k.box(.04,.04,.17,'#8a5a38',s*.3,y+.19,a*.85,{rx:a*.42});if(i%2==0)k.box(.045,.2,.045,'#8a5a38',s*.3,y+.02,a*.85)}}
  return k.geo()}
 const mixr=(a,b,k)=>a+(b-a)*k;
-// 縄手通り: 長屋ふうの店が並び、カエルの像がいる
-export function nawate(){const k=new Kit(),AW=['#d8362e','#23408e','#2f8f5b','#e0a020','#7a4fa8','#c9562c'];k.box(9.4,.016,.34,'#d9cfb8',0,.012,.52);
- for(let i=0;i<8;i++){const x=(i<4?-4.15+i*.95:1.3+(i-4)*.95),h=.42+.07*(i%3);k.box(.88,h,.62,['#f3e2bd','#e9d3a6','#fbf5e6'][i%3],x,.02,-.05).add(gable(.96,.84,.22,.05),['#4a5160','#6b4326','#59616f'][i%3],x,h+.02,-.05).add(tri(.62,.2,.88),'#f3e2bd',x,h+.02,-.05).box(.8,.3,.03,'#6b4326',x,.03,.27).box(.34,.22,.03,'#ffe9a8',x-.16,.08,.28).box(.84,.03,.26,AW[i%6],x,.34,.38,{rx:.35}).box(.3,.13,.04,'#ffffff',x,h-.04,.29).box(.24,.08,.05,AW[(i+2)%6],x,h-.015,.295);
-  for(let j=0;j<3;j++)k.box(.13,.08,.1,['#e8622c','#7cb342','#f2b632'][(i+j)%3],x+.02+j*.15,.03,.38)}
- const G='#6cbf4b',f=(g,c,x,y,z,o)=>k.add(g,c,x-.62,y,z+.25,o);k.box(.36,.12,.32,'#a39c8c',-.62,.01,.25);f(new T.SphereGeometry(.17,16,12),G,0,.27,0,{sy:.85});f(new T.SphereGeometry(.14,16,12),G,0,.45,.03,{sx:1.2,sy:.8});for(const s of[-1,1]){f(new T.SphereGeometry(.055,10,8),G,s*.09,.55,.05);f(new T.SphereGeometry(.035,10,8),'#ffffff',s*.09,.56,.085);f(new T.SphereGeometry(.018,8,6),'#222222',s*.09,.56,.115);f(new T.SphereGeometry(.09,10,8),G,s*.16,.18,.05,{sy:.7,sz:1.3})}f(new T.SphereGeometry(.12,12,8),'#e9f5c8',0,.27,.075,{sz:.8});return k.geo()}
+// 瓦の筋と棟のある切妻屋根
+function kawara(k,w,d,h,x,y,z,c,c2){const th=Math.atan2(h,d/2),L=Math.hypot(d/2,h)+.04,n=Math.round(w/.075);for(const s of[-1,1]){const cz=s*L/2*Math.cos(th),cy=h-L/2*Math.sin(th);k.rb(w,.03,L,c,x,y+cy-.012,z+cz,.008,{rx:s*th});for(let i=0;i<=n;i++)k.add(new T.CylinderGeometry(.013,.013,L,5,1),c2,x-w/2+.012+i*(w-.024)/n,y+cy+.02,z+cz,{rx:s*th+Math.PI/2})}
+ k.rb(w+.03,.05,.06,c2,x,y+h+.005,z,.02);for(const s of[-1,1])k.add(new T.SphereGeometry(.034,8,6),c2,x+s*(w/2+.01),y+h+.045,z)}
+// 縄手通り: 長屋ふうの店が並び、カエルの像がいる。planは設計図用の簡単な形
+export function nawate(plan){const k=new Kit(),AW=['#d8432e','#3563b0','#3a9c66','#e9a92a','#8a5fb5','#d4683a'],GD=[['#e8622c','#7cb342','#f2b632'],['#e63f33','#e63f33','#f2a03d'],['#c98f55','#e2b877','#b5794a'],['#ff8fab','#ffd24a','#ffffff']];k.rb(9.4,.02,.38,'#dccfb2',0,.004,.52,.01);
+ for(let i=0;i<8;i++){const x=i<4?-4.15+i*.95:1.3+(i-4)*.95,h=.42+.07*(i%3);k.rb(.88,h,.62,['#f3e2bd','#e9d3a6','#fbf5e6'][i%3],x,.02,-.05,.015).add(tri(.62,.2,.88),'#f3e2bd',x,h+.02,-.05);
+  if(plan){k.add(gable(.96,.84,.22,.05),'#4a5160',x,h+.02,-.05).box(.8,.3,.03,'#6b4326',x,.03,.27).box(.84,.03,.26,AW[i%6],x,.34,.38,{rx:.35});continue}
+  kawara(k,.93,.78,.22,x,h+.03,-.05,['#535b69','#7a5236','#616876'][i%3],['#434a57','#64412a','#525966'][i%3]);
+  k.box(.8,.29,.02,'#7a5033',x,.03,.262).rb(.36,.22,.03,'#ffe7a0',x-.17,.08,.27,.008);for(let j=0;j<4;j++)k.box(.012,.22,.036,'#7a5033',x-.29+j*.08,.08,.27);k.box(.24,.26,.03,'#4d3220',x+.2,.03,.27);for(let j=0;j<3;j++)k.box(.074,.1,.012,AW[(i+3)%6],x+.12+j*.079,.2,.29);
+  for(let j=0;j<8;j++)k.box(.105,.014,.25,j%2?'#ffffff':AW[i%6],x-.368+j*.105,.345,.385,{rx:.38});for(let j=0;j<8;j++)k.add(new T.CylinderGeometry(.052,.052,.014,8,1,false,Math.PI/2,Math.PI),j%2?'#ffffff':AW[i%6],x-.368+j*.105,.303,.5,{rx:-Math.PI/2});
+  k.rb(.42,.12,.03,'#fffaf0',x,h-.035,.405,.012).rb(.35,.07,.036,AW[(i+2)%6],x,h-.01,.407,.012);
+  for(const e of[-1,1])k.add(new T.SphereGeometry(.034,10,8),'#ef5038',x+e*.38,.27,.43,{sy:1.25}).add(new T.CylinderGeometry(.018,.018,.01,8),'#3a3030',x+e*.38,.313,.43);
+  for(let j=0;j<3;j++){const X=x-.27+j*.15;k.rb(.135,.07,.1,'#b98652',X,.03,.37,.008);for(let q=0;q<6;q++)k.add(new T.SphereGeometry(.021,6,5),GD[i%4][(q+j)%3],X-.04+(q%3)*.04,.108,.348+(q>2?.045:0))}}
+ const G='#6cbf4b',f=(g,c,x,y,z,o)=>k.add(g,c,x-.62,y,z+.25,o);k.rb(.4,.12,.36,'#b0a999',-.62,.01,.25,.02);f(new T.SphereGeometry(.17,18,14),G,0,.27,0,{sy:.85});f(new T.SphereGeometry(.14,18,14),G,0,.45,.03,{sx:1.2,sy:.8});for(const s of[-1,1]){f(new T.SphereGeometry(.055,12,9),G,s*.09,.55,.05);f(new T.SphereGeometry(.037,12,9),'#ffffff',s*.09,.56,.082);f(new T.SphereGeometry(.02,10,8),'#222222',s*.09,.56,.112);f(new T.SphereGeometry(.09,12,9),G,s*.16,.18,.05,{sy:.7,sz:1.3});f(new T.SphereGeometry(.02,8,6),'#ff9d92',s*.115,.43,.145,{sy:.6,sz:.5})}f(new T.SphereGeometry(.12,14,10),'#e9f5c8',0,.27,.075,{sz:.8});f(new T.TorusGeometry(.06,.007,5,14,Math.PI),'#3c7f2a',0,.46,.138,{rz:Math.PI});return k.geo()}
 // 中町通り: なまこ壁(黒い瓦に白い格子)の蔵
-export function nakamachi(){const k=new Kit();k.box(9.4,.016,.34,'#d9cfb8',0,.012,.72);
- for(let i=0;i<6;i++){const x=i<3?-3.9+i*1.3:1.3+(i-3)*1.3,h=.72+.1*(i%2);k.box(1.08,h,.8,WH,x,.02,0).box(1.12,.3,.84,'#2b2e38',x,.02,0);
-  const L=(X,Y,Z,o)=>k.box(.022,.3,.016,WH,X,Y,Z,o);for(let j=0;j<6;j++)for(const s of[-1,1])if(Math.abs(j-2.5)>1)L(x-.46+j*.184,.02,.424,{rz:s*.6});for(let j=0;j<4;j++)for(const e of[-1,1])for(const s of[-1,1])k.box(.016,.3,.022,WH,x+e*.564,.02,-.3+j*.2,{rx:s*.6});
-  k.box(.3,.4,.05,'#3a2a1e',x,.02,.42).box(.36,.05,.08,'#2b2e38',x,.42,.42);for(const s of[-1,1]){k.box(.17,.2,.03,'#2b2e38',x+s*.3,h-.28,.4).box(.11,.14,.04,'#ffe9a8',x+s*.3,h-.25,.4)}
-  k.box(1.1,.05,.82,'#2b2e38',x,h-.03,0).add(gable(1.24,1.04,.3,.07),RF,x,h+.02,0).add(tri(.8,.27,1.06),WH,x,h+.02,0).box(1.26,.07,.1,'#373c48',x,h+.31,0)}return k.geo()}
+export function nakamachi(plan){const k=new Kit();k.rb(9.4,.02,.38,'#dccfb2',0,.004,.72,.01);
+ for(let i=0;i<6;i++){const x=i<3?-3.9+i*1.3:1.3+(i-3)*1.3,h=.72+.1*(i%2);k.rb(1.08,h,.8,'#fbf8f0',x,.02,0,.015).box(1.12,.3,.84,'#343844',x,.02,0);
+  if(plan){k.box(.3,.4,.05,'#3a2a1e',x,.02,.42).add(gable(1.24,1.04,.3,.07),RF,x,h+.02,0);continue}
+  const L=(X,Y,Z,o)=>k.rb(.024,.3,.018,'#ffffff',X,Y,Z,.006,o);for(let j=0;j<6;j++)for(const s of[-1,1])if(Math.abs(j-2.5)>1)L(x-.46+j*.184,.02,.424,{rz:s*.6});for(let j=0;j<4;j++)for(const e of[-1,1])for(const s of[-1,1])k.rb(.018,.3,.024,'#ffffff',x+e*.564,.02,-.3+j*.2,.006,{rx:s*.6});
+  k.rb(.34,.42,.04,'#fbf8f0',x,.02,.42,.012).box(.27,.38,.05,'#5d4029',x,.02,.425).box(.012,.38,.056,'#3a2a1e',x,.02,.425);for(let j=0;j<3;j++)k.box(.086,.12,.012,'#33599c',x-.089+j*.089,.29,.457);kawara(k,.42,.2,.05,x,.45,.43,'#4a5160','#3b414d');
+  for(const s of[-1,1]){k.rb(.2,.22,.03,'#343844',x+s*.32,h-.29,.4,.01).rb(.13,.15,.04,'#ffe7a0',x+s*.32,h-.255,.4,.008);for(let j=0;j<3;j++)k.box(.01,.15,.046,'#343844',x+s*.32-.035+j*.035,h-.255,.4)}
+  k.rb(1.12,.05,.84,'#343844',x,h-.03,0,.012);k.add(tri(.8,.27,1.06),'#fbf8f0',x,h+.02,0);for(const e of[-1,1])k.add(new T.CylinderGeometry(.06,.06,.02,16),'#343844',x+e*.535,h+.13,0,{rz:Math.PI/2}).add(new T.CylinderGeometry(.04,.04,.026,16),'#fbf8f0',x+e*.535,h+.13,0,{rz:Math.PI/2});kawara(k,1.2,.98,.3,x,h+.04,0,'#4f5765','#404754');
+  for(const e of[-1,1]){k.add(new T.CylinderGeometry(.05,.036,.08,10),e*(i%2*2-1)>0?'#c9744f':'#4f7fb5',x+e*.44,.06,.5).puff(.065,'#5fb350',x+e*.44,.14,.5);for(let q=0;q<4;q++)k.add(new T.SphereGeometry(.015,6,5),['#ff6f91','#ffd24a','#ffffff','#b98be8'][(q+i)%4],x+e*.44+Math.cos(q*1.6)*.05,.18,.5+Math.sin(q*1.6)*.05)}}
+ // 井戸
+ k.add(new T.CylinderGeometry(.13,.14,.16,14),'#b0a999',-.62,.09,.2).add(new T.CylinderGeometry(.1,.1,.02,14),'#5fb4e8',-.62,.17,.2);for(const s of[-1,1])k.box(.025,.42,.025,'#7a5636',-.62+s*.15,.02,.2);kawara(k,.42,.3,.1,-.62,.44,.2,'#7a5236','#64412a');k.add(new T.CylinderGeometry(.035,.03,.05,10),'#b98652',-.62,.3,.2);return k.geo()}
