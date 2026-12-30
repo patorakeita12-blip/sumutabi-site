@@ -74,17 +74,23 @@ details a{color:#1b56b8}
  .body{padding:16px 20px 20px}
 }
 @media(max-height:480px) and (max-width:799px){.sheet{max-height:52dvh}}
+.pin,#pins,.top{touch-action:none}.sheet{touch-action:pan-y}
+#all,#fold{position:absolute;top:-52px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--paper);font-weight:900;font-size:14px}
+#all{right:12px;color:#1b56b8}#fold{left:12px;color:var(--sub)}#all[hidden]{display:none}
+.sheet.fold .body{display:none}.sheet.fold .days{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+@media(min-width:800px){#all{top:auto;bottom:0;right:calc(100% + 12px);width:max-content}#fold{display:none}}
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="長野県の3D模型。指やマウスで回転、拡大できます"></canvas>
+<div id="map"><canvas id="c" tabindex="0" aria-label="長野県の3D模型。1本指で回す、2本指で動かす、広げると寄れます"></canvas>
 <div id="msg" role="status">町を読み込んでいます</div>
-<div id="pins"></div>
+<div id="pins"></div></div>
 <header class="top"><h1>長野県首都計画の町</h1><div class="pop" aria-live="polite">県民<b id="n">0</b>人<span id="vp" hidden>観光客<b id="v">0</b>人</span></div></header>
 <section class="sheet" aria-label="町のようす">
+<button type="button" id="fold" aria-expanded="true" aria-controls="body">説明をたたむ</button><button type="button" id="all" hidden>全体を見る</button>
 <div class="days" id="days" role="group" aria-label="何日目の町を見るか"></div>
 <div class="body" id="body"></div>
 </section>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=3"></script>
 </body>
 </html>
