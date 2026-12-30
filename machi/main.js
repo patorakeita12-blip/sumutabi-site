@@ -1,11 +1,11 @@
 // 長野県首都計画の町。数字や建物は town.json を書きかえるだけで変わる
 import * as T from './three.min.js';
-import * as MD from './models.js';
-import * as HM from './homes.js';
+import * as MD from './models.js?v=5';
+import * as HM from './homes.js?v=5';
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const get=async(u,k)=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);return r[k]()};
+const get=async(u,k)=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u+' '+r.status);return r[k]()};
 const D=await get('town.json','json');
 let day=D.days.length-1,area=null;const A=Object.fromEntries(D.areas.map(a=>[a.id,a])),base=D.areas.find(a=>a.base);
 // その日の住民数: 名前の出た場所の人を引いた残りが拠点に住む
