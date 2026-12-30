@@ -154,7 +154,7 @@ const dist=(w,h)=>{const t=Math.tan(cam.fov*Math.PI/360);return Math.max(h/2/t*v
 const view=(id,sp)=>{if(sp){const b=D.buildings.find(b=>(b.id||b.type)==sp),a=A[b.area],p=b.g.localToWorld(new T.Vector3(0,.3,0));return{t:p,d:dist(9.5*K,5*K),p:1.02,z:a.turn+.22}}if(!id)return{t:new T.Vector3(0,-.1,.75),d:dist(9.6,13.4),p:.72,z:.0};const a=A[id];return{t:new T.Vector3(a.cx,a.y+.12,a.cz),d:dist(a.r*(a.base?1.42:2.0),a.r*(a.base?1.42:2.1)),p:.98,z:a.turn+.32}};
 let fly=null,vel=[0,0,0,0];const put=(t,d,p,z)=>{O.target.copy(t);cam.position.set(t.x+d*Math.sin(p)*Math.sin(z),t.y+d*Math.cos(p),t.z+d*Math.sin(p)*Math.cos(z));cam.lookAt(t)};
 const to=(id,now,sp)=>{const v=view(id,sp);O.maxDistance=Math.max(view(null).d*1.25,dist(JB[1]-JB[0],JB[3]-JB[2])*.95);mvd=false;want=null;$('all').hidden=!id;vel=[0,0,0,0];if(now||calm){put(v.t,v.d,v.p,v.z);return}const o=cam.position.clone().sub(O.target),d=o.length();let z=Math.atan2(o.x,o.z);z=v.z+Math.atan2(Math.sin(z-v.z),Math.cos(z-v.z));fly={t0:performance.now(),T:1500,a:{t:O.target.clone(),d,p:Math.acos(cl(o.y/d,-1,1)),z},b:v}};
-// 指とマウスの操作。1本指=回す、2本指=つかんで動かす・寄る・ひねって回す、2回たたく=そこへ寄る
+// 指とマウスの操作。1本指=つかんで動かす、2本指=寄る・ひねって回す・そろえて上下で傾ける、2回たたく=そこへ寄る。マウスは左で回す、右で動かす
 let want=null; // 指で決めた視点。建物をよけるときは、描くときだけ上から見る
 const cur=()=>{if(want)return{...want,t:want.t.clone()};const o=cam.position.clone().sub(O.target),d=o.length();return{t:O.target.clone(),d,p:Math.acos(cl(o.y/d,-1,1)),z:Math.atan2(o.x,o.z)}};
 const OB=new T.Vector3(),block=(x,z)=>{let m=0;for(const a of D.areas){if(Math.hypot(x-a.cx,z-a.cz)>a.r*1.5)continue;a.g.worldToLocal(OB.set(x,a.y,z));const X=OB.x,Z=OB.z;for(const h of homes)if(h.a==a&&h.k>.5)m=Math.max(m,1.0*h.sc*(1-ss(.35,.8,Math.hypot(X-h.x,Z-h.z))));for(const b of D.buildings)if(b.hm&&b.day<=day&&A[b.area]==a){a.g.localToWorld(OB.set(X,0,Z));b.g.worldToLocal(OB);m=Math.max(m,b.hm(OB.x,OB.z))}}return m*K};
@@ -168,12 +168,15 @@ const turn=(dx,dy)=>{const c=cur(),k=3.8/vh;c.z-=dx*k;c.p-=dy*k;set(c)};
 {const F=new Map(),map=$('map');let two=null,lock=false,far=false,tap=null,log=[];
  // 指を離したあとのすべりは、最後の0.1秒の速さで決める
  const note=(t,v)=>{log.push([t,...v]);while(log.length&&t-log[0][0]>100)log.shift()},glide=t=>{const l=log.filter(q=>t-q[0]<100),T1=Math.max(50,l.length?t-l[0][0]:0);log=[];return calm||l.length<2?[0,0,0,0]:[1,2,3,4].map(i=>l.reduce((a,q)=>a+q[i],0)/T1)};
- const stop=()=>{if(fly){want=null;const c=cur();if(mvd)want=c;fly=null}vel=[0,0,0,0]},pair=()=>{const[a,b]=[...F.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,l:Math.max(24,Math.hypot(a.x-b.x,a.y-b.y)),a:Math.atan2(b.y-a.y,b.x-a.x),tw:0,on:false}};
- map.addEventListener('pointerdown',e=>{if(!F.size)far=false;if(e.pointerType!='touch'&&e.target!=$('c'))return;if(!F.size){lock=false;log=[]}F.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button==2||e.button==1||e.shiftKey});stop();if(F.size==2){two=pair();lock=far=true}});
+ const stop=()=>{if(fly){want=null;const c=cur();if(mvd)want=c;fly=null}vel=[0,0,0,0]},pair=()=>{const[a,b]=[...F.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,l:Math.max(24,Math.hypot(a.x-b.x,a.y-b.y)),a:Math.atan2(b.y-a.y,b.x-a.x),tw:0,on:false,mode:'',sx:0,sy:0,l0:0}};
+ map.addEventListener('pointerdown',e=>{if(!F.size)far=false;if(e.pointerType!='touch'&&e.target!=$('c'))return;if(!F.size){lock=false;log=[]}F.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.pointerType=='touch'||e.button==2||e.button==1||e.shiftKey});stop();if(F.size==2){two=pair();lock=far=true}});
  addEventListener('pointermove',e=>{const f=F.get(e.pointerId);if(!f)return;const dx=e.clientX-f.x,dy=e.clientY-f.y,t=e.timeStamp;
   if(F.size==1&&!lock&&!far){if(Math.hypot(dx,dy)<=8)return;far=true;f.x=e.clientX;f.y=e.clientY;return}
   f.x=e.clientX;f.y=e.clientY;if(F.size==1&&!lock){if(f.pan){const v=slide(f.x-dx,f.y-dy,f.x,f.y);note(t,[...v,0,0])}else{turn(dx,dy);note(t,[0,0,dx,dy])}}
-  else if(F.size==2&&two){const n=pair();let a=n.a-two.a;a=Math.atan2(Math.sin(a),Math.cos(a));n.tw=two.tw+a;n.on=two.on||Math.abs(n.tw)>.2;set(about(two.x,two.y,two.l/n.l,two.on?a:0));const v=slide(two.x,two.y,n.x,n.y);note(t,[...v,0,0]);two=n}});
+  else if(F.size==2&&two){const n=pair();let a=n.a-two.a;a=Math.atan2(Math.sin(a),Math.cos(a));n.tw=two.tw+a;n.on=two.on||Math.abs(n.tw)>.2;n.sx=two.sx+n.x-two.x;n.sy=two.sy+n.y-two.y;n.l0=two.l0||two.l;n.mode=two.mode;
+   // はじめの動きで、傾けるのか、寄る・動かすのかを決める
+   if(!n.mode){if(Math.abs(n.l-n.l0)>14||Math.abs(n.tw)>.14||Math.abs(n.sx)>14)n.mode='move';else if(Math.abs(n.sy)>16)n.mode='tilt';else{two={...n,x:two.x,y:two.y,l:two.l,a:two.a,tw:two.tw,sx:two.sx,sy:two.sy};return}}
+   if(n.mode=='tilt'){turn(0,n.y-two.y);note(t,[0,0,0,n.y-two.y]);two=n;return}set(about(two.x,two.y,two.l/n.l,two.on?a:0));const v=slide(two.x,two.y,n.x,n.y);note(t,[...v,0,0]);two=n}});
  const end=e=>{if(!F.delete(e.pointerId))return;if(F.size<2)two=null;if(F.size==2){two=pair();return}if(F.size)return;vel=far?glide(e.timeStamp):[0,0,0,0];wake();if(far||e.type!='pointerup'||e.target!=$('c')||e.button)return;
   const t=e.timeStamp,x=e.clientX,y=e.clientY;if(tap&&t-tap.t<350&&Math.hypot(x-tap.x,y-tap.y)<34){tap=null;const b=fix(about(x,y,.5,0));const a=cur();mvd=true;$('all').hidden=false;if(calm)set(b);else fly={t0:performance.now(),T:420,a,b};wake()}else{tap={t,x,y};pick(x,y)}};
  addEventListener('pointerup',end);addEventListener('pointercancel',end);
