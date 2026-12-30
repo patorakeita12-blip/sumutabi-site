@@ -1,5 +1,5 @@
 {
-  "updated": "2026年12月29日 23時",
+  "updated": "2026年12月30日 12時",
   "days": [
     {
       "label": "はじまり",
@@ -28,6 +28,20 @@
       },
       "visitors": 16,
       "text": "拠点は松本城に決定。お城のまわりに、最初の町ができました。"
+    },
+    {
+      "label": "3日目",
+      "residents": 97,
+      "areas": {
+        "karuizawa": 5,
+        "nagano": 2,
+        "ueda": 1,
+        "suwa": 1,
+        "nakano": 1,
+        "iida": 1
+      },
+      "visitors": 20,
+      "text": "縄手通りが完成。軽井沢に別荘、飯田にも家が建ちました。"
     }
   ],
   "areas": [
@@ -38,7 +52,9 @@
       "lat": 36.235,
       "turn": -0.45,
       "base": true,
-      "voices": [],
+      "voices": [
+        "Aの蕎麦屋さんおいしい"
+      ],
       "about": "拠点の投票で選ばれた町。住みたい場所をまだ聞いていない人も、ここに住んでいます。"
     },
     {
@@ -68,7 +84,7 @@
       "voices": [
         "軽井沢首都にしましょう"
       ],
-      "about": "コメントで軽井沢の名前を挙げてくれた人が住んでいます。"
+      "about": "軽井沢の名前を挙げてくれた人が住んでいます。別荘の希望も2件届いて、建ちました。"
     },
     {
       "id": "suwa",
@@ -90,6 +106,15 @@
       "turn": -0.1,
       "voices": [],
       "about": "コメントで中野市の名前を挙げてくれた人が住んでいます。"
+    },
+    {
+      "id": "iida",
+      "name": "飯田市",
+      "lon": 137.82,
+      "lat": 35.515,
+      "turn": 0.1,
+      "voices": [],
+      "about": "飯田市に住みたいと書いてくれた人が住んでいます。"
     }
   ],
   "buildings": [
@@ -111,8 +136,9 @@
       "area": "matsumoto",
       "planDay": 2,
       "tag": "A 縄手通り",
-      "name": "A 縄手通り",
-      "why": "川沿いの「カエルの街」の商店街"
+      "name": "縄手通り",
+      "why": "きのうの投票で決定（6票）",
+      "day": 3
     },
     {
       "type": "nakamachi",
@@ -120,7 +146,54 @@
       "planDay": 2,
       "tag": "B 中町通り",
       "name": "B 中町通り",
-      "why": "なまこ壁の蔵が残る町並み"
+      "why": "なまこ壁の蔵が残る町並み",
+      "planEnd": 3
+    },
+    {
+      "type": "station",
+      "id": "rail-karuizawa",
+      "style": "karuizawa",
+      "stop": "軽井沢",
+      "color": "#d8432e",
+      "area": "karuizawa",
+      "from": [
+        3.6,
+        0,
+        -2.4
+      ],
+      "from2": [
+        6.5,
+        0,
+        -3.2
+      ],
+      "bend": 0.25,
+      "planDay": 3,
+      "tag": "A 軽井沢へ",
+      "name": "A 軽井沢へ電車",
+      "why": "松本城から軽井沢駅まで"
+    },
+    {
+      "type": "station",
+      "id": "rail-nagano",
+      "style": "nagano",
+      "stop": "長野",
+      "color": "#2f6fc0",
+      "area": "nagano",
+      "from": [
+        2.4,
+        0,
+        -3.0
+      ],
+      "from2": [
+        3.2,
+        0,
+        -5.2
+      ],
+      "bend": -0.2,
+      "planDay": 3,
+      "tag": "B 長野市へ",
+      "name": "B 長野市へ電車",
+      "why": "松本城から長野駅まで"
     }
   ],
   "votes": [
@@ -147,18 +220,38 @@
     {
       "day": 2,
       "title": "次に開発するのはどっち？",
-      "open": true,
       "options": [
         {
           "name": "A 縄手通り",
           "area": "matsumoto",
           "spot": "nawate",
-          "n": 4
+          "n": 6,
+          "win": true
         },
         {
           "name": "B 中町通り",
           "area": "matsumoto",
           "spot": "nakamachi",
+          "n": 0
+        }
+      ],
+      "result": "縄手通りができました"
+    },
+    {
+      "day": 3,
+      "title": "電車を引くならどっち？",
+      "open": true,
+      "options": [
+        {
+          "name": "A 軽井沢へ",
+          "area": "karuizawa",
+          "spot": "rail-karuizawa",
+          "n": 0
+        },
+        {
+          "name": "B 長野市へ",
+          "area": "nagano",
+          "spot": "rail-nagano",
           "n": 0
         }
       ],

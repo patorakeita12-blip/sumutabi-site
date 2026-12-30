@@ -1,4 +1,4 @@
-// 県民の家(14種類)、庭の小物、人、ロボ、動物、木。色の付け方: t=1 屋根や服の色、t=2 壁や髪の色に置きかわる
+// 県民の家(15種類)、庭の小物、人、ロボ、動物、木。色の付け方: t=1 屋根や服の色、t=2 壁や髪の色に置きかわる
 import * as T from './three.min.js';
 import {Kit,rng} from './models.js';
 const Q=(x,y,z,ry=0,s=1)=>new T.Matrix4().makeRotationY(ry).scale(new T.Vector3(s,s,s)).setPosition(x,y,z);
@@ -52,11 +52,13 @@ const kinds=[
  // 12 ツリーハウス
  k=>{k.add(new T.CylinderGeometry(.065,.105,.4,10),'#80563a',0,.2,-.03);for(let i=0;i<4;i++)k.add(new T.CylinderGeometry(.02,.035,.16,6),'#80563a',Math.cos(i*1.57+.8)*.1,.04,-.03+Math.sin(i*1.57+.8)*.1,{rx:Math.sin(i*1.57+.8)*-.7,rz:Math.cos(i*1.57+.8)*.7});for(const[x,y,z,s,i]of[[-.25,.56,-.17,.2,0],[.25,.58,-.15,.2,1],[0,.86,-.14,.23,1],[-.02,.52,-.27,.19,2],[-.18,.76,-.1,.16,1],[.2,.78,-.1,.16,0]])k.add(new T.IcosahedronGeometry(s,2),LEAF[i],x,y,z);k.rb(.48,.03,.42,'#a87646',0,.37,.05,.01).rb(.32,.23,.26,W,0,.4,.02,.02,{t:2});k.add(tri(.26,.13,.31),W,0,.62,.02,{t:2});roof(k,.4,.28,.14,.615,{z:.02,n:3});door(k,-.07,.155,DK,.14,.08,{y:.385});win(k,.08,.46,.155,.08,.08,{lit:1});for(let i=0;i<9;i++)k.box(.012,.08,.012,W,-.224+i*.056,.4,.25);k.box(.47,.012,.014,W,0,.475,.25);for(const s of[-1,1])k.box(.014,.42,.014,'#c9a15a',-.13+s*.035,0,.3,{rx:-.1});for(let i=0;i<5;i++)k.box(.08,.012,.018,'#c9a15a',-.13,.05+i*.075,.318-i*.0075)},
  // 13 かやぶきの古民家
- k=>{base(k,.74,.56,'#9b968b');k.rb(.62,.25,.44,'#f3e4c0',0,.03,0,.012).box(.64,.05,.46,'#6b4a30',0,.03,0);for(const x of[-.31,-.1,.1,.31])k.box(.026,.25,.46,'#6b4a30',x,.03,0);const g=new T.CylinderGeometry(.3,.56,.4,4,5);g.rotateY(Math.PI/4);const p=g.attributes.position;for(let i=0;i<p.count;i++){const v=(p.getY(i)+.2)/.4;p.setXYZ(i,p.getX(i)*(1.02-.1*Math.sin(v*3.1)),p.getY(i),p.getZ(i)*(.86-.5*v-.06*Math.sin(v*3.1)))}g.computeVertexNormals();k.add(g,'#c8a468',0,.47,0);for(let i=0;i<3;i++)k.rb(.82-.1*i,.03,.68-.1*i,['#a98548','#b89353','#c8a468'][i],0,.255+i*.026,0,.012);k.add(new T.CapsuleGeometry(.045,.36,3,10),'#8a6a3c',0,.68,0,{rz:Math.PI/2});for(let i=0;i<4;i++)k.box(.03,.05,.13,'#6b4a30',-.15+i*.1,.67,0);door(k,0,.225,DK,.17,.12);for(const s of[-1,1])win(k,s*.2,.1,.225,.12,.1,{f:'#6b4a30',lit:1});for(let i=0;i<5;i++)ball(k,.02,'#f0862e',.17+i*.03,.235-(i%2)*.035,.26,{a:7,b:5})}
+ k=>{base(k,.74,.56,'#9b968b');k.rb(.62,.25,.44,'#f3e4c0',0,.03,0,.012).box(.64,.05,.46,'#6b4a30',0,.03,0);for(const x of[-.31,-.1,.1,.31])k.box(.026,.25,.46,'#6b4a30',x,.03,0);const g=new T.CylinderGeometry(.3,.56,.4,4,5);g.rotateY(Math.PI/4);const p=g.attributes.position;for(let i=0;i<p.count;i++){const v=(p.getY(i)+.2)/.4;p.setXYZ(i,p.getX(i)*(1.02-.1*Math.sin(v*3.1)),p.getY(i),p.getZ(i)*(.86-.5*v-.06*Math.sin(v*3.1)))}g.computeVertexNormals();k.add(g,'#c8a468',0,.47,0);for(let i=0;i<3;i++)k.rb(.82-.1*i,.03,.68-.1*i,['#a98548','#b89353','#c8a468'][i],0,.255+i*.026,0,.012);k.add(new T.CapsuleGeometry(.045,.36,3,10),'#8a6a3c',0,.68,0,{rz:Math.PI/2});for(let i=0;i<4;i++)k.box(.03,.05,.13,'#6b4a30',-.15+i*.1,.67,0);door(k,0,.225,DK,.17,.12);for(const s of[-1,1])win(k,s*.2,.1,.225,.12,.1,{f:'#6b4a30',lit:1});for(let i=0;i<5;i++)ball(k,.02,'#f0862e',.17+i*.03,.235-(i%2)*.035,.26,{a:7,b:5})},
+ // 14 軽井沢の別荘(広いデッキと大きな三角窓)
+ k=>{k.rb(.78,.05,.74,WOOD,0,.03,.1,.012);for(const x of[-.35,.35])for(const z of[-.2,.42])k.box(.04,.06,.04,DK,x,-.01,z);k.rb(.62,.26,.42,W,0,.08,-.03,.015,{t:2});const m=Q(0,0,-.03,Math.PI/2);k.add(tri(.62,.36,.415),W,0,.34,0,{t:2,m});roof(k,.6,.66,.38,.335,{m,n:5,u:.07});k.add(tri(.4,.23,.42),LIT,0,.36,0,{m});k.box(.012,.24,.43,W,0,.35,-.03).box(.42,.012,.43,W,0,.36,-.03);k.rb(.3,.2,.02,GL,.1,.1,.185,.008).box(.012,.2,.03,W,.1,.1,.185);door(k,-.18,.187,'#5d3a22',.18,.1,{y:.06});for(let i=0;i<9;i++)if(i!=4)k.box(.014,.1,.014,W,-.36+i*.09,.08,.45);for(const s of[-1,1])k.rb(.32,.016,.02,W,s*.21,.175,.45,.006);for(const s of[0,1])k.box(.16,.025,.06,WOOD,0,.045-s*.03,.5+s*.05);k.rb(.09,.62,.1,'#9a938a',.25,.08,-.18,.015).rb(.11,.03,.12,'#7d776f',.25,.69,-.18,.01);k.rb(.12,.05,.09,'#d8a86a',.24,.08,.34,.01);ball(k,.022,'#ff6f91',.24,.15,.34,{a:7,b:5})}
 ];
-export const HN=kinds.length,house=i=>{const k=new Kit();kinds[i](k);return k.geo()};
+export const HN=14,house=i=>{const k=new Kit();kinds[i](k);return k.geo()};
 // 煙突の先(煙を出す)
-export const SMOKE={0:[.19,.72,-.1],3:[.12,.66,-.12],6:[.19,.68,-.09],9:[-.22,.66,-.14]};
+export const SMOKE={0:[.19,.72,-.1],3:[.12,.66,-.12],6:[.19,.68,-.09],9:[-.22,.66,-.14],14:[.25,.78,-.18]};
 
 // 庭の小物(家の横に置く)
 const bush=(k,x,z,r=.06,y=.045)=>{for(let i=0;i<3;i++)k.add(new T.IcosahedronGeometry(r*(.8+.2*i),1),LEAF[i],x+(i-1)*r*.8,y+(i==1?r*.3:0),z+(i%2)*r*.3)};
