@@ -1,4 +1,4 @@
-// アクセス数の計測（Google アナリティクス）。説明は privacy.html
+// アクセス数の計測（Google アナリティクス）
 if (/(^|\.)sumutabi\.jp$/.test(location.hostname)) {
   const id = 'G-0ZT79L771T';
   window.dataLayer = window.dataLayer || [];
