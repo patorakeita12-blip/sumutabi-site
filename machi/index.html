@@ -39,9 +39,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1b
 .bub{position:absolute;left:0;top:0;background:var(--ink);color:#fff;border-radius:12px;padding:7px 13px;font-size:13px;line-height:1.5;font-weight:700;max-width:230px;width:max-content;pointer-events:none}
 .bub[hidden]{display:none}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--paper);border-radius:20px 20px 0 0;display:flex;flex-direction:column;max-height:46dvh}
-.days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:10px 12px 0;flex:none}
-.days button{min-height:44px;font-weight:700;font-size:14px;color:var(--sub);border-bottom:4px solid var(--line)}
-.days button[aria-pressed=true]{color:var(--red);font-weight:900;border-color:var(--red)}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 0;flex:none}
+.days button,.days select{font:700 16px/1.2 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;min-height:46px;width:100%;border:0;border-radius:14px;background-color:#efeadb;color:var(--ink);text-align:center;text-align-last:center}
+.days select{-webkit-appearance:none;appearance:none;padding:0 30px 0 12px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d2430' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+.days button[aria-pressed=true]{background-color:var(--red);color:#fff;font-weight:900}
+.days select.on{background-color:var(--yel);font-weight:900}
+.days select:focus-visible{outline:3px solid #1b63d8;outline-offset:2px}
+.when{color:var(--sub);font-size:13px}.body p.when{margin:0}
+#pins.away .pin:not(:last-child),#pins.away .bub{visibility:hidden!important}
 .body{overflow-y:auto;overscroll-behavior:contain;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
 .body h2{font-size:19px;font-weight:900;margin:0;line-height:1.4}
 .body h3{font-size:15px;font-weight:900;margin:18px 0 6px}
@@ -88,9 +93,9 @@ details a{color:#1b56b8}
 <header class="top"><h1>長野県首都計画の町</h1><div class="pop" aria-live="polite">県民<b id="n">0</b>人<span id="vp" hidden>観光客<b id="v">0</b>人</span></div></header>
 <section class="sheet" aria-label="町のようす">
 <button type="button" id="fold" aria-expanded="true" aria-controls="body">説明をたたむ</button><button type="button" id="all" hidden>全体を見る</button>
-<div class="days" id="days" role="group" aria-label="何日目の町を見るか"></div>
+<div class="days" role="group" aria-label="いつの町を見るか"><button type="button" id="nowb" aria-pressed="true">いまのようす</button><select id="past" aria-label="前の町を見る"></select></div>
 <div class="body" id="body"></div>
 </section>
-<script type="module" src="main.js?v=3"></script>
+<script type="module" src="main.js?v=4"></script>
 </body>
 </html>
