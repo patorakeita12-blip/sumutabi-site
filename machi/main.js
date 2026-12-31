@@ -81,10 +81,12 @@ const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.78,side:T.Dou
 tint.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nattribute float tint;attribute vec3 cA,cB;').replace('#include <color_vertex>','#include <color_vertex>\nvColor.rgb*=tint>1.5?cB:tint>.5?cA:vec3(1.);')};
 const mesh=(g,p,mt=mat)=>{const q=new T.Mesh(g,mt);q.castShadow=q.receiveShadow=true;p.add(q);return q};
 const sign=(s,w,h,p,x,y,z)=>{const c=document.createElement('canvas');c.width=1536;c.height=768*h/w;const g=c.getContext('2d');g.fillStyle='#d8362e';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#fff';g.lineWidth=24;g.strokeRect(24,24,c.width-48,c.height-48);g.fillStyle='#fff';let f=c.height*.6;g.font=`900 ${f}px "M PLUS Rounded 1c",sans-serif`;f*=Math.min(1,(c.width-180)/g.measureText(s).width);g.font=`900 ${f}px "M PLUS Rounded 1c",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(s,c.width/2,c.height/2+f*.05);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t}));q.position.set(x,y,z);p.add(q)};
+// 諏訪湖の場所(町が広がっても畑を湖に置かない)
+const LAKE={x:((138.082+180)/360*n-m.x0)/m.tx*TW-TW/2-.35,z:((1-Math.asinh(Math.tan(36.048*Math.PI/180))/Math.PI)/2*n-m.y0)/m.ty*TH-TH/2-.9};
 const things=[],spin=[],P0=new T.Vector3();
 for(const a of D.areas){a.g=new T.Group();a.g.position.set(a.x,a.y,a.z);a.g.rotation.y=a.turn;a.g.scale.setScalar(K);S.add(a.g);
  if(a.max){const used=d=>Math.ceil(pop(d,a.id)/(a.cols*2));for(const u of new Set(D.days.map((_,d)=>used(d))))if(u){const q=mesh(MD.ground(a.cols,a.rows,a.z0,PT,PX,u),a.g);q.castShadow=false;things.push({o:q,on:d=>used(d)==u,k:0,flat:1})}}
- if(a.base)for(const[x,z,v]of[[-1,.2,0],[1,.2,1],[-1,1.8,3],[1,1.8,2]]){const f=mesh(MD.field(v),a.g);f.position.set(x*(a.cols*PX+1.4),.01,a.z0+z+.3);things.push({o:f,on:d=>pop(d,a.id)>20,k:0})}}
+ if(a.base)for(const[x,z,v]of[[-1,.2,0],[1,.2,1],[-1,1.8,3],[1,1.8,2]]){a.g.updateMatrixWorld();const w=a.g.localToWorld(new T.Vector3(x*(a.cols*PX+1.4),0,a.z0+z+.3));if(Math.hypot(w.x-LAKE.x,w.z-LAKE.z)<.6)continue;const f=mesh(MD.field(v),a.g);f.position.set(x*(a.cols*PX+1.4),.01,a.z0+z+.3);things.push({o:f,on:d=>pop(d,a.id)>20,k:0})}}
 const SPOT={river:0,nawate:-1.3,nakamachi:1.45};
 const GH=new T.MeshBasicMaterial({color:0x58a6ff,transparent:true,opacity:.2,depthWrite:false}),GL=new T.LineBasicMaterial({color:0x1f6be0,transparent:true,opacity:.75});
 // 建物の屋根の高さを、上から見たます目に写しておく(カメラが建物の中に入らないように)
