@@ -75,7 +75,8 @@ details a{color:#1b56b8}
 #msg[hidden]{display:none}
 @media(min-width:800px){
  .sheet{left:auto;right:16px;top:16px;bottom:16px;width:360px;max-height:none;border-radius:20px}
- .top{right:392px;padding:16px}.top h1{font-size:20px}
+ .top{right:392px;padding:16px}.top h1{font-size:20px;white-space:nowrap}}
+@media(min-width:800px) and (max-width:1040px){.top h1{font-size:16px}.pop{font-size:14px}.pop b{font-size:21px}
  .body{padding:16px 20px 20px}
 }
 @media(max-height:480px) and (max-width:799px){.sheet{max-height:52dvh}}
@@ -96,6 +97,6 @@ details a{color:#1b56b8}
 <div class="days" role="group" aria-label="いつの町を見るか"><button type="button" id="nowb" aria-pressed="true">いまのようす</button><select id="past" aria-label="前の町を見る"></select></div>
 <div class="body" id="body"></div>
 </section>
-<script type="module" src="main.js?v=6"></script>
+<script type="module" src="main.js?v=7"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // 長野県首都計画の町。数字や建物は town.json を書きかえるだけで変わる
 import * as T from './three.min.js';
-import * as MD from './models.js?v=5';
-import * as HM from './homes.js?v=5';
+import * as MD from './models.js?v=7';
+import * as HM from './homes.js?v=7';
 const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -20,12 +20,12 @@ function panel(){
  past.value=day==LD?'':day;past.classList.toggle('on',day!=LD);
  const B=$('body'),q=[];
  if(area){const a=A[area],n=pop(day,area),r=el('div','row');r.append(el('h2','',`${a.name}　${n}人`));q.push(r,el('p','now',!n?'まだ誰も住んでいません。':day==D.days.length-1?a.about:`${D.days[day].label}の時点の町です。`));
-  const bs=D.buildings.filter(b=>!b.nature&&b.area==area&&b.day!=null&&b.day<=day),pl=D.buildings.filter(b=>b.area==area&&b.planDay!=null&&b.planDay<=day&&!(b.day<=day)&&!(b.planEnd<=day));
+  const bs=D.buildings.filter(b=>!b.nature&&b.area==area&&b.day!=null&&b.day<=day),pl=D.buildings.filter(b=>b.area==area&&b.tag&&b.planDay!=null&&b.planDay<=day&&!(b.day<=day)&&!(b.planEnd<=day));
   const list=(h,x)=>{if(!x.length)return;q.push(el('h3','',h));const u=el('ul','li');x.forEach(b=>{const l=el('li');l.append(el('b','',b.name),el('span','',b.why));u.append(l)});q.push(u)};
-  list('投票で建ったもの',bs);list('投票中の計画',pl);
+  list('建ったもの',bs);list('投票中の計画',pl);
   if(a.voices.length&&n&&day==D.days.length-1){q.push(el('h3','','届いたコメント'));a.voices.forEach(v=>q.push(el('p','voice',`「${v}」`)))}
  }else{const d=D.days[day];q.push(el('p','when',day==D.days.length-1?D.updated+'の集計':d.label+'の町'),el('h2','',d.text));if('visitors' in d)q.push(el('p','',d.visitors==null?'2日目からの新ルール。動画のいいね1つにつき、観光客が1人やって来ます。人数は集計してから反映します。':d.visitNote||`いいねの数だけ、観光客が${d.visitors.toLocaleString('ja-JP')}人来ています。`));
-  D.votes.filter(v=>v.day<=day).sort((a,b)=>b.day-a.day).forEach(v=>{const s=el('section','vt'),done=!v.open&&v.day<day;s.append(el('h3','',(done?'':'投票中　')+v.title));
+  if(d.budget)q.push(el('p','voice',`県の予算　${d.budget}`),el('p','res',d.budgetNote));D.votes.filter(v=>v.day<=day).sort((a,b)=>b.day-a.day).forEach(v=>{const s=el('section','vt'),done=!v.open&&v.day<day;s.append(el('h3','',(done?'':'投票中　')+v.title));
    if(done){const m=Math.max(1,...v.options.map(o=>o.n));v.options.forEach(o=>{const r=el('div','op'+(o.win?' win':'')),b=el('span','b'),i=el('i');i.style.width=o.n/m*100+'%';b.append(i);r.append(el('span','',o.name),b,el('span','',o.n+'票'));s.append(r)});s.append(el('p','res',v.result))}
    else{const c=el('div','cand');v.options.forEach(o=>{if(!o.area){c.append(el('span','voice',o.name));return}const b=el('button','',o.name);b.type='button';b.onclick=()=>go(o.area,o.spot);c.append(b)});s.append(c);if(v.open)s.append(el('p','res',v.result))}q.push(s)});
   const t=el('details');t.append(el('summary','','この町について'));for(const x of['YouTubeの企画「長野県首都計画」で、チャンネル登録1人につき家が1軒建ち、コメントの投票で次につくるものが決まります。',`人数と票は${D.updated}時点です。`,'企画の中だけの町です。実際の行政や施設とは関係ありません。建物は簡略化しています。','地形は国土地理院の標高タイル、県境と日本列島の形はNatural Earthのデータを加工して作成しています。'])t.append(el('p','',x));const p=el('p'),l=el('a','','すむたびのホームへ');l.href='https://sumutabi.jp/';p.append(l);t.append(p);q.push(t)}
@@ -48,7 +48,7 @@ const gi=x=>((x+.35)/TW+.5)*m.w-.5-m.cx,gj=z=>((z+.9)/TH+.5)*m.h-.5-m.cy;
 const raw=(x,z)=>{const u=cl(gi(x),0,m.cw-1.01),v=cl(gj(z),0,m.ch-1.01),i=u|0,j=v|0,a=u-i,b=v-j,q=(i,j)=>hh[j*m.cw+i];return((q(i,j)*(1-a)+q(i+1,j)*a)*(1-b)+(q(i,j+1)*(1-a)+q(i+1,j+1)*a)*b)/8*VX};
 const K=.16,Z0=3.2,PT=1.45,PX=.95;
 for(const a of D.areas){a.x=((a.lon+180)/360*n-m.x0)/m.tx*TW-TW/2-.35;a.z=((1-Math.asinh(Math.tan(a.lat*Math.PI/180))/Math.PI)/2*n-m.y0)/m.ty*TH-TH/2-.9;a.y=raw(a.x,a.z)+.015;
- const land=D.buildings.some(b=>b.area==a.id)&&!a.base;a.z0=a.base?Z0:land?2.05:.3;a.cols=Math.max(1,Math.ceil(Math.sqrt(a.max/2.4)));a.rows=Math.max(1,Math.ceil(a.max/(a.cols*2)));const back=a.base?-2.3:land?-1.6:-1.0,front=a.z0+a.rows*PT+(a.base?4.1:0);a.rz=a.z0+a.rows*PT+1.75;a.mid=(back+front)/2;a.r=Math.max((front-back)/2,a.cols*PX+.9,a.base?4:land?2.1:1)*K*1.12;
+ const land=D.buildings.some(b=>b.area==a.id&&b.type=='station')&&!a.base,spa=D.buildings.some(b=>b.area==a.id&&b.type=='onsen');a.z0=a.base?Z0:land?2.05:.3;a.cols=Math.max(1,Math.ceil(Math.sqrt(a.max/2.4)));a.rows=Math.max(1,Math.ceil(a.max/(a.cols*2)));const back=a.base?-2.3:land?-1.6:-1.0,front=a.z0+a.rows*PT+(a.base?4.1:0);a.rz=a.z0+a.rows*PT+1.75;a.mid=(back+front)/2;a.r=Math.max((front-back)/2,a.cols*PX+.9,Math.max(a.base?4:land?2.1:1,spa&&!a.base?4.5:0))*K*1.12;
  a.cx=a.x+Math.sin(a.turn)*a.mid*K;a.cz=a.z+Math.cos(a.turn)*a.mid*K}
 const hAt=(x,z)=>{let y=raw(x,z);for(const a of D.areas){const d=Math.hypot(x-a.cx,z-a.cz);if(d<a.r*1.35)y=mix(a.y,y,ss(a.r,a.r*1.35,d))}return y};
 const inside=(x,z)=>{const i=Math.round(gi(x)),j=Math.round(gj(z));return i>3&&j>3&&i<m.cw-4&&j<m.ch-4&&mk[j*m.cw+i]>200};
@@ -92,35 +92,38 @@ const roof=g=>{const N=56,C=.2,q=g.attributes.position,I=g.index,n=I?I.count:q.c
  for(let i=0;i<n;i+=3){const a=v(i),b=v(i+1),c=v(i+2);for(let u=0;u<=4;u++)for(let w=0;w<=4-u;w++){const e=4-u-w,p=[0,1,2].map(k=>(a[k]*u+b[k]*w+c[k]*e)/4),x=Math.round(p[0]/C+N/2),z=Math.round(p[2]/C+N/2);if(x>1&&z>1&&x<N-2&&z<N-2)H[z*N+x]=Math.max(H[z*N+x],p[1])}}
  const wide=(S,f)=>{const o=new Float32Array(N*N);for(let z=1;z<N-1;z++)for(let x=1;x<N-1;x++){let m=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++)m=f(m,S[(z+j)*N+x+i]);o[z*N+x]=m}return o};
  const G=wide(wide(H,Math.max),(a,b)=>a+b/9);return(x,z)=>{const u=cl(x/C+N/2,0,N-1.01),w=cl(z/C+N/2,0,N-1.01),i=u|0,j=w|0,a=u-i,b=w-j;return(G[j*N+i]*(1-a)+G[j*N+i+1]*a)*(1-b)+(G[(j+1)*N+i]*(1-a)+G[(j+1)*N+i+1]*a)*b}};
-for(const b of D.buildings){const a=A[b.area],plan=b.planDay!=null&&b.day==null,g=MD[b.type](plan,b.style),h=new T.Group();a.g.add(h);const o=mesh(g,h);
+for(const b of D.buildings){const a=A[b.area],plan=b.planDay!=null&&b.day==null,g=MD[b.type](plan,b.style||b.water),h=new T.Group();a.g.add(h);const o=mesh(g,h);
  if(b.type=='shop'){h.position.set(-(a.cols*PX+1.45),0,a.z0-1.35);h.rotation.y=.45;sign('山賊焼き',.95,.27,h,0,.87,.62)}
  if(SPOT[b.type]!=null)h.position.z=a.rz+SPOT[b.type];b.g=h;
+ if(b.at)h.position.set(...b.at);if(b.type=='vault'){h.position.set(1.15,0,a.rz+1.15);h.rotation.y=-.12;sign('県の金庫',.9,.22,h,0,1.04,.03);sign('予算 '+b.money,.56,.13,h,0,.665,.262)}if(b.type=='onsen'&&!plan){sign('ゆ',.3,.24,h,.55,.86,-.4);b.h=h}
  if(b.type=='castle')sign('長野県首都計画 本部',2.1,.4,h,-1.35,.36,1.42);
  if(b.day!=null)things.push({o:h,on:d=>d>=b.day,k:0});
  if(b.day!=null&&b.type!='river')b.hm=roof(g);
  if(b.planDay!=null&&b.day==null){o.material=GH;o.castShadow=o.receiveShadow=false;h.add(new T.LineSegments(new T.EdgesGeometry(g,50),GL));things.push({o:h,on:d=>d>=b.planDay&&!(d>=b.planEnd),k:0});a.vote=b}
- if(b.type=='station'){h.rotation.y=0;sign(b.stop,.62,.2,h,0,b.style=='nagano'?.98:.72,b.style=='nagano'?.02:-.02);h.children.at(-1).position.set(-.95,.36,.32)}
+ if(b.type=='station'){h.rotation.y=0;sign(b.stop,.62,.2,h,0,b.style=='nagano'?.98:.72,b.style=='nagano'?.02:-.02);h.children.at(-1).position.set(-.95,.36,.32);if(b.at)h.position.set(...b.at)}
  // 投票で勝った建物も、前の日を見るときは設計図で出す
- if(b.day!=null&&b.planDay!=null){const G2=new T.Group(),pg=MD[b.type](true,b.style);G2.position.copy(h.position);a.g.add(G2);G2.add(new T.Mesh(pg,GH),new T.LineSegments(new T.EdgesGeometry(pg,50),GL));things.push({o:G2,on:d=>d>=b.planDay&&d<b.day,k:0})}}
+ if(b.day!=null&&b.planDay!=null){const G2=new T.Group(),pg=MD[b.type](true,b.style||b.water);G2.position.copy(h.position);a.g.add(G2);G2.add(new T.Mesh(pg,GH),new T.LineSegments(new T.EdgesGeometry(pg,50),GL));things.push({o:G2,on:d=>d>=b.planDay&&d<b.day,k:0})}}
 // 家と人。1軒ずつ形、色、向き、庭がちがう
 const inst=(g,c,mt=tint)=>{const n=Math.max(1,c);if(mt===tint)for(const k of['cA','cB'])g.setAttribute(k,new T.InstancedBufferAttribute(new Float32Array(n*3).fill(1),3));const q=new T.InstancedMesh(g,mt,n);q.castShadow=q.receiveShadow=true;q.frustumCulled=false;q.count=c;S.add(q);return q},co=new T.Color(),paint=(q,k,i,c)=>{co.set(c);q.geometry.attributes[k].setXYZ(i,co.r,co.g,co.b)},pool=(make,list,key)=>{const by=new Map();for(const h of list){const v=h[key];if(!by.has(v))by.set(v,[]);h['_'+key]=by.get(v).push(h)-1}return new Map([...by].map(([v,l])=>[v,inst(make(v),l.length)]))};
 const RC=['#ee6a35','#2aa99e','#dd4038','#f4b93c','#4088cc','#8f70da','#5fb04f','#ea8cab'],WC=['#fffaf0','#fbeccb','#fdeef0','#eaf5ee','#eef1fb','#fff3d8'],PC=['#e74c3c','#3f97d8','#3fbf74','#f5a02d','#9b6bc4','#27b9a0','#ec5a9c','#fff2d6'],HC=['#33241c','#5b3a26','#20201f','#8a5a34','#c58a45'],LIKE={karuizawa:[3,6,9,14,14],iida:[7],nagano:[7,1],ueda:[13],suwa:[12],nakano:[11]};
 // 線路の道すじ。拠点の町のはしから、行き先の駅のホームまで
-const RAIL=D.buildings.filter(b=>b.type=='station').map(b=>{const a=A[b.area],W=(x,z)=>a.g.localToWorld(new T.Vector3(x,0,z)),q=x=>W(x,a.z0>1?.74:.74);a.g.updateMatrixWorld();base.g.updateMatrixWorld();const e=q(-2.4),d=new T.Vector3(a.cx-base.cx,0,a.cz-base.cz).normalize(),s0=base.g.localToWorld(new T.Vector3(...b.from)),s1=base.g.localToWorld(new T.Vector3(...b.from2)),m=s1.clone().lerp(q(-5.5),.5).add(new T.Vector3(d.z,0,-d.x).multiplyScalar(b.bend||0)),c=new T.CatmullRomCurve3([s0,s1,m,q(-5.5),e,q(0),q(2.2)],false,'centripetal'),n=Math.round(c.getLength()/.022),P=c.getSpacedPoints(n);let y=P.map(p=>hAt(p.x,p.z));for(let t=0;t<14;t++)y=y.map((v,i)=>Math.max(hAt(P[i].x,P[i].z),(y[Math.max(0,i-1)]+v+y[Math.min(n,i+1)])/3));P.forEach((p,i)=>p.y=y[i]+.008);return{b,P}});
-const onRail=(x,z,w)=>RAIL.some(r=>r.P.some((p,i)=>i%3==0&&Math.hypot(p.x-x,p.z-z)<w));
+const RAIL=D.buildings.filter(b=>b.path).map(b=>{const a=A[b.area],W=(x,z)=>a.g.localToWorld(new T.Vector3(x,0,z)),q=x=>W(x,a.z0>1?.74:.74);a.g.updateMatrixWorld();base.g.updateMatrixWorld();const e=q(-2.4),d=new T.Vector3(a.cx-base.cx,0,a.cz-base.cz).normalize(),S0=b.path.map(p=>base.g.localToWorld(new T.Vector3(...p))),m=S0.at(-1).clone().lerp(q(-5.5),.5).add(new T.Vector3(d.z,0,-d.x).multiplyScalar(b.bend||0)),c=new T.CatmullRomCurve3([...S0,m,q(-5.5),e,q(0),q(2.2)],false,'centripetal'),n=Math.round(c.getLength()/.022),P=c.getSpacedPoints(n);let y=P.map(p=>hAt(p.x,p.z));for(let t=0;t<14;t++)y=y.map((v,i)=>Math.max(hAt(P[i].x,P[i].z),(y[Math.max(0,i-1)]+v+y[Math.min(n,i+1)])/3));P.forEach((p,i)=>p.y=y[i]+.008);return{b,P}});
+const SPA=D.buildings.filter(b=>b.type=='onsen').map(b=>A[b.area].g.localToWorld(new T.Vector3(b.at[0],0,b.at[2]+.6))),onRail=(x,z,w)=>SPA.some(p=>Math.hypot(p.x-x,p.z-z)<.42)||RAIL.some(r=>r.P.some((p,i)=>i%3==0&&Math.hypot(p.x-x,p.z-z)<w));
 const homes=[];for(const a of D.areas){const r=MD.rng(a.max*7+3);let bag=[];for(let i=0;i<a.max;i++){const row=Math.floor(i/(a.cols*2)),c=i%(a.cols*2),s=c%2?1:-1;if(!bag.length){bag=[...Array(HM.HN).keys()];for(let j=bag.length-1;j>0;j--){const q=r()*(j+1)|0;[bag[j],bag[q]]=[bag[q],bag[j]]}}
  const L=LIKE[a.id],ty=L&&i<L.length?L[i]:bag.pop();homes.push({a,i,x:s*(.84+(c>>1)*PX)+(r()-.5)*.08,z:a.z0+row*PT+(r()-.5)*.06,ry:(r()-.5)*.3,sc:.94+r()*.13,ty,yd:r()*HM.yards.length|0,pv:r()*4|0,k:0,ph:r()*6.28,sp:.5+r()*.5,no:a.no[i],id:homes.length,at:0,rc:r()*8|0,wc:r()*6|0,hc:r()*5|0})}}
 for(let i=1;i<homes.length;i++)if(homes[i].rc==homes[i-1].rc)homes[i].rc=(homes[i].rc+3)%8;
 const HP=pool(HM.house,homes,'ty'),YP=pool(HM.yard,homes,'yd'),PP=pool(HM.person,homes,'pv');
 for(const h of homes){const q=HP.get(h.ty);paint(q,'cA',h._ty,RC[h.rc]);paint(q,'cB',h._ty,WC[h.wc]);const p=PP.get(h.pv);paint(p,'cA',h._pv,PC[(h.id*5+2)%8]);paint(p,'cB',h._pv,HC[h.hc])}
 // 観光客(いいね1つ=1人)。多いときは一部だけ歩かせる
-const VM=Math.min(150,Math.max(0,...D.days.map(d=>d.visitors||0))),VS=inst(HM.person(4),VM),VR=MD.rng(19),V=[...Array(VM)].map((_,i)=>{paint(VS,'cA',i,PC[(i*3+1)%8]);paint(VS,'cB',i,['#3f6fc4','#d8453b','#3f9a55'][i%3]);return{x:(VR()-.5)*.36,ph:VR()*2,sp:.03+VR()*.03}});
+const VM=Math.min(200,Math.max(0,...D.days.map(d=>d.visitors||0))),VS=inst(HM.person(4),VM),VR=MD.rng(19),V=[...Array(VM)].map((_,i)=>{paint(VS,'cA',i,PC[(i*3+1)%8]);paint(VS,'cB',i,['#3f6fc4','#d8453b','#3f9a55'][i%3]);return{x:(VR()-.5)*.36,ph:VR()*2,sp:.03+VR()*.03}});
 // りんごのロボ、動物、煙
 const live=[],pose=(o,x,y,z,ry=0,s=1)=>{o.position.set(x,y,z);o.rotation.y=ry;o.scale.setScalar(s);return o},on1=d=>pop(d,base.id)>0;
 const bot=new T.Group();{const g=HM.robot(),m=new T.MeshStandardMaterial({vertexColors:true,roughness:.32});mesh(g.body,bot,m);const arm=mesh(g.arm,bot,m);arm.position.set(.17,.24,.02);bot.arm=arm;base.g.add(bot);bot.position.set(1.2,.1,1.4);bot.rotation.y=-.05;things.push({o:bot,on:d=>d>0,k:0,s:1.05})}
 const pet=(g,x,z,ry,s=1)=>{const o=pose(mesh(g,base.g),x,.03,z,ry,s);things.push({o,on:on1,k:0,s});return o};
 {const dg=HM.dog(),d2=HM.dog('#8a6a4c'),ct=HM.cat(),zz=q=>base.z0+q*PT+.62;for(const[x,q,v]of[[1.2,0,0],[-2.3,2,1],[3.1,3,0]])if(q<base.rows)live.push({o:pet(v?d2:dg,x,zz(q),1.57),x,w:.5,sp:.55,ph:x});for(const[x,q,ry]of[[-.42,1,.8],[1.66,2,-.5],[-3.2,0,.3],[.42,4,-.9]])if(q<base.rows)pet(ct,x,zz(q)-.12,ry)
  const wd=HM.duck(),dk=HM.duck('#f6d36b');for(const[a0,g]of[[2.4,wd],[2.62,wd],[.55,wd],[4.1,wd]]){const o=mesh(g,base.g);things.push({o,on:d=>d>=(D.buildings.find(b=>b.type=='castle')?.day??99),k:0,s:1.25});live.push({o,ring:a0})}for(const[x,g]of[[-3.4,wd],[-3.05,dk],[-2.85,dk],[3.3,dk]]){const o=mesh(g,base.g);things.push({o,on:d=>d>=(D.buildings.find(b=>b.type=='river')?.day??99),k:0,s:g===dk?.8:1.25});live.push({o,riv:x})}}
+// 人は離れると面の少ない形に入れかえる
+const CROWD=[...PP].concat([[4,VS]]).map(([v,q])=>{const hi=q.geometry,lo=HM.person(v,true);for(const k of['cA','cB'])lo.setAttribute(k,hi.attributes[k]);return{q,hi,lo}});
 const FINE=[...PP.values(),...YP.values(),VS];const WOOD=[],SMK=homes.filter(h=>HM.SMOKE[h.ty]),SM=inst(new T.IcosahedronGeometry(.05,2),SMK.length*4,new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.62,depthWrite:false}));SM.castShadow=false;
 // 森と雲
 {const r=MD.rng(77),L=[];let t=0;while(L.length<2600&&t++<60000){const x=(r()-.5)*9,z=(r()-.5)*15;if(!inside(x,z)||D.areas.some(a=>Math.hypot(x-a.cx,z-a.cz)<a.r*1.15))continue;const y=hAt(x,z),sl=Math.hypot(hAt(x+.05,z)-y,hAt(x,z+.05)-y)/.05,alt=raw(x,z)/VX;if(onRail(x,z,.11)||alt>2100||alt<300||sl<.12&&r()>.06||Math.hypot(x-(A.suwa?.x??99),z-(A.suwa?.z??99))<.55&&alt<770)continue;L.push([x,y,z,.055+r()*.05])}
@@ -137,13 +140,13 @@ const FINE=[...PP.values(),...YP.values(),VS];const WOOD=[],SMK=homes.filter(h=>
 
 // ---- 線路と電車(計画中は青い設計図) ----
 const railMat=[new T.MeshBasicMaterial({color:0x2f7df0,transparent:true,opacity:.62,depthWrite:false}),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthWrite:false})],ironMat=[new T.MeshStandardMaterial({color:0xb9a78c,roughness:1}),new T.MeshStandardMaterial({color:0x6b4a30,roughness:.9})];
-for(const R1 of RAIL){const{b,P}=R1,plan=b.day==null,g=new T.Group();S.add(g);const n=P.length,D1=i=>{const a=P[Math.max(0,i-1)],c=P[Math.min(n-1,i+1)],l=Math.hypot(c.x-a.x,c.z-a.z);return[-(c.z-a.z)/l,(c.x-a.x)/l]};
+for(const R1 of RAIL.flatMap(r=>r.b.day!=null?[{...r,plan:true},{...r,plan:false}]:[{...r,plan:true}])){const{b,P,plan}=R1,g=new T.Group();S.add(g);const n=P.length,D1=i=>{const a=P[Math.max(0,i-1)],c=P[Math.min(n-1,i+1)],l=Math.hypot(c.x-a.x,c.z-a.z);return[-(c.z-a.z)/l,(c.x-a.x)/l]};
  const band=(o,w,dy)=>{const v=[];for(let i=0;i<n-1;i++){const a=P[i],c=P[i+1],[x,z]=D1(i),[u,q]=D1(i+1),A=(p,x,z,e)=>[p.x+x*(o+e*w),p.y+dy,p.z+z*(o+e*w)],a0=A(a,x,z,-1),a1=A(a,x,z,1),c0=A(c,u,q,-1),c1=A(c,u,q,1);v.push(...a0,...a1,...c1,...a0,...c1,...c0)}return v},
   tie=(w,l,st,dy)=>{const v=[];for(let i=1;i<n-1;i+=st){const p=P[i],[x,z]=D1(i),A=(e,f)=>[p.x+x*e*w+z*f*l,p.y+dy,p.z+z*e*w-x*f*l];v.push(...A(-1,-1),...A(1,-1),...A(1,1),...A(-1,-1),...A(1,1),...A(-1,1))}return v},
   put1=(v,m)=>{const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(v,3));q.computeVertexNormals();m.side=T.DoubleSide;const o=new T.Mesh(q,m);o.receiveShadow=!plan;g.add(o)};
  if(plan){put1(band(0,.045,.004),railMat[0]);put1(tie(.026,.007,2,.007),railMat[1])}else{put1(band(0,.04,.003),ironMat[0]);put1(tie(.03,.005,1,.006),ironMat[1]);put1([...band(-.017,.0035,.011),...band(.017,.0035,.011)],new T.MeshStandardMaterial({color:0x8d95a3,roughness:.4}))}
  const cars=[];for(let i=0;i<3;i++){const c=new T.Group(),q=MD.train(b.color,i!=1);const o=new T.Mesh(q,plan?new T.MeshBasicMaterial({color:0x4f9bff,transparent:true,opacity:.5}):mat);o.castShadow=!plan;c.add(o);if(plan)c.add(new T.LineSegments(new T.EdgesGeometry(q,40),GL));if(i==2)o.rotation.y=c.children.at(-1).rotation.y=Math.PI;c.scale.setScalar(K*.8);g.add(c);cars.push(c)}
- things.push({o:g,rail:1,on:d=>b.day!=null?d>=b.day:d>=b.planDay&&!(d>=b.planEnd),k:0});let L1=[0];for(let i=1;i<n;i++)L1.push(L1[i-1]+P[i].distanceTo(P[i-1]));live.push({o:g,cars,P,L1})}
+ things.push({o:g,rail:1,on:d=>!plan?d>=b.day:d>=b.planDay&&!(d>=b.planEnd)&&!(d>=b.day),k:0});let L1=[0];for(let i=1;i<n;i++)L1.push(L1[i-1]+P[i].distanceTo(P[i-1]));live.push({o:g,cars,P,L1})}
 
 // ---- カメラ ----
 const O={target:new T.Vector3(),minDistance:.3,maxDistance:30};let vw=1,vh=1,fr={w:1,h:1},off=[0,0],mvd=false;
@@ -206,7 +209,7 @@ function tick(t){const dt=Math.min(60,t-last);last=t;
  if(off.some((v,i)=>Math.abs(v-shift.o[i])>.3))shift(calm?1:1-Math.exp(-dt/110));
  {const c=want||cur(),g=(inside(cam.position.x,cam.position.z)?hAt(cam.position.x,cam.position.z):LAND)+Math.min(.12,c.d*.2)+(c.d<4?block(cam.position.x,cam.position.z):0);if(cam.position.y<g){const k=(g-c.t.y)/c.d;put(c.t,k<.98?c.d:(g-c.t.y)/.98,Math.acos(cl(k,-1,.98)),c.z)}}
  const D0=cam.position.distanceTo(O.target),q=cl(D0*.42,.4,9),sc=sun.shadow.camera;sun.position.set(O.target.x-6,O.target.y+10,O.target.z+5);sun.target.position.copy(O.target);sc.left=sc.bottom=-q;sc.right=sc.top=q;{const n=D0>30?D0*.02:cl(D0*.06,.008,.05);if(Math.abs(n-cam.near)>n*.1){cam.near=n;cam.updateProjectionMatrix()}}sc.near=1;sc.far=26;sc.updateProjectionMatrix();sun.shadow.bias=-.0004*Math.max(1,q/3);sun.shadow.normalBias=.004*q;
- for(const q of FINE)q.visible=D0<8;for(const q of WOOD)q.visible=D0<90;const away=D0>62;
+ for(const q of FINE)q.visible=D0<8;for(const c of CROWD)c.q.geometry=D0>1.5?c.lo:c.hi;for(const q of WOOD)q.visible=D0<90;const away=D0>62;
  let mv=0;for(const o of things){const k=back(step(o,o.w,t,dt));if(k!==o.k)mv=1;o.k=k;o.o.visible=k>.01;const s=Math.max(k,.01);if(o.rail){for(const q of o.o.children)if(q.isMesh)q.geometry.setDrawRange(0,Math.ceil(cl(k)*q.geometry.attributes.position.count/6)*6)}else o.flat?o.o.scale.set(s,1,s):o.o.scale.setScalar(s*(o.s||1))}
  const T0=calm?0:t/1000;for(const h of homes){const k=back(step(h,h.on,t,dt)),A0=h.a.g.matrixWorld;if(k!==h.k||!h.init){h.init=1;mv=1;h.k=k;const s=Math.max(k,.0001);M.compose(v0.set(h.x,.02,h.z),q0.setFromAxisAngle(up,h.ry),s0.setScalar(s*h.sc)).premultiply(A0);const H=HP.get(h.ty),Y=YP.get(h.yd);H.setMatrixAt(h._ty,M);H.instanceMatrix.needsUpdate=true;M.compose(v0.set(h.x,.02,h.z-.02),q0.identity(),s0.setScalar(s)).premultiply(A0);Y.setMatrixAt(h._yd,M);Y.instanceMatrix.needsUpdate=true}
   const w=T0*h.sp+h.ph,g=Math.sin(w),d=Math.cos(w)>0?1:-1,wk=Math.abs(Math.cos(w))>.35,ry=wk?d*1.35:0;h.px=h.x+g*.26;h.pz=h.z+.62;h.py=.045+(wk?.018*Math.abs(Math.sin(w*9)):0);M.compose(v0.set(h.px,h.py,h.pz),q0.setFromAxisAngle(up,ry),s0.setScalar(Math.max(k,.0001))).premultiply(A0);PP.get(h.pv).setMatrixAt(h._pv,M)}
@@ -221,7 +224,7 @@ function tick(t){const dt=Math.min(60,t-last);last=t;
  if(fn>60&&!fly){slow=slow*.96+dt*.04;const lo=Math.min(devicePixelRatio,2);if(slow>40){slow=0;fn=1;if(dpr>lo){dpr=Math.max(lo,dpr-.5);size()}else every=4}}
  // 札どうしが重なったら下の札をずらす
  home.hidden=!away;if(away){const[x,y]=pr(0,0,-.5),n=D.days[day].residents;if(home.n!==n){home.n=n;home.replaceChildren(document.createTextNode('長野県'),el('i','',n.toLocaleString('ja-JP')+'人'))}home.style.transform=`translate(${(x-home.offsetWidth/2).toFixed(1)}px,${(y-home.offsetHeight-6).toFixed(1)}px)`}$('pins').classList.toggle('away',away);
- const box=[];for(const p of[...pins,...plans].filter(p=>!away&&!p.b.hidden).sort((a,b)=>a.a.z-b.a.z)){const{a,b}=p;let[x,y,z]=p.o?pr(...p.o.g.localToWorld(P4.set(-2.4,1.0,0)).toArray()):pr(a.x,a.y+(a.base?.45:.24),a.z);const w=b.offsetWidth,h=b.offsetHeight;if(a.below){const[X1,Y1]=pr(a.cx+(a.cx-a.x)*.9,a.y,a.cz+a.r*.75);x=X1;y=Y1}let Y=a.below?y+8:y-h-6;for(const o of box)if(Math.abs(o.x-x)<(o.w+w)/2+3&&Math.abs(o.y-Y)<h+5)Y=o.y+h+5;const vis=z<1&&x>-40&&x<vw+40&&Y>-40&&Y<vh+40;b.style.visibility=vis?'':'hidden';if(vis){box.push({x,y:Y,w});b.style.transform=`translate(${(x-w/2).toFixed(1)}px,${Y.toFixed(1)}px)`}}
+ const box=[];for(const p of[...pins,...plans].filter(p=>!away&&!p.b.hidden).sort((a,b)=>a.a.z-b.a.z)){const{a,b}=p;let[x,y,z]=p.o?pr(...p.o.g.localToWorld(P4.set(p.o.type=='onsen'?0:-2.4,p.o.type=='onsen'?1.35:1.0,p.o.type=='onsen'?-.6:0)).toArray()):pr(a.x,a.y+(a.base?.45:.24),a.z);const w=b.offsetWidth,h=b.offsetHeight;if(a.below){const[X1,Y1]=pr(a.cx+(a.cx-a.x)*.9,a.y,a.cz+a.r*.75);x=X1;y=Y1}let Y=a.below?y+8:y-h-6;for(const o of box)if(Math.abs(o.x-x)<(o.w+w)/2+3&&Math.abs(o.y-Y)<h+5)Y=o.y+h+5;const vis=z<1&&x>-40&&x<vw+40&&Y>-40&&Y<vh+40;b.style.visibility=vis?'':'hidden';if(vis){box.push({x,y:Y,w});b.style.transform=`translate(${(x-w/2).toFixed(1)}px,${Y.toFixed(1)}px)`}}
  if(sel&&sel.k>.5){v0.set(sel.px,.42,sel.pz).applyMatrix4(sel.a.g.matrixWorld);const[x,y]=pr(v0.x,v0.y,v0.z);bub.hidden=false;bub.style.transform=`translate(${cl(x-bub.offsetWidth/2,8,Math.max(8,vw-bub.offsetWidth-8)).toFixed(1)}px,${(y-bub.offsetHeight-4).toFixed(1)}px)`}else if(botT&&t-botT<9000){bot.localToWorld(v0.set(0,1.25,0));const[x,y]=pr(v0.x,v0.y,v0.z);bub.hidden=false;bub.style.transform=`translate(${cl(x-bub.offsetWidth/2,8,Math.max(8,vw-bub.offsetWidth-8)).toFixed(1)}px,${(y-bub.offsetHeight-4).toFixed(1)}px)`}else bub.hidden=true;
  idle+=dt;if(document.hidden||calm&&idle>1200&&!fly&&!mv){run=false;return}requestAnimationFrame(tick)}
 document.addEventListener('visibilitychange',wake);

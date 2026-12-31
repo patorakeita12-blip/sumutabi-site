@@ -1,5 +1,5 @@
 {
-  "updated": "2026年12月30日 12時38分",
+  "updated": "2026年12月31日 10時35分",
   "days": [
     {
       "label": "はじまり",
@@ -43,6 +43,23 @@
       "visitors": 98,
       "text": "県民が100人を突破。縄手通りが完成して、軽井沢に別荘、飯田にも家が建ちました。",
       "visitNote": "きのうから全部の動画で増えたいいねの数だけ、観光客が98人来ています。"
+    },
+    {
+      "label": "4日目",
+      "residents": 203,
+      "areas": {
+        "karuizawa": 5,
+        "nagano": 2,
+        "ueda": 3,
+        "suwa": 1,
+        "nakano": 1,
+        "iida": 1
+      },
+      "visitors": 163,
+      "visitNote": "きのうから全部の動画で増えたいいねの数だけ、観光客が163人来ています。",
+      "budget": "993万円",
+      "budgetNote": "これまでの観光客331人 × 3万円。観光客1人につき3万円は、この企画のルールです。",
+      "text": "県民が200人を突破。松本と長野市が電車でつながりました。"
     }
   ],
   "areas": [
@@ -138,7 +155,7 @@
       "planDay": 2,
       "tag": "A 縄手通り",
       "name": "縄手通り",
-      "why": "きのうの投票で決定（6票）",
+      "why": "投票で決定（6票）",
       "day": 3
     },
     {
@@ -157,21 +174,34 @@
       "stop": "軽井沢",
       "color": "#d8432e",
       "area": "karuizawa",
-      "from": [
-        3.6,
-        0,
-        -2.4
-      ],
-      "from2": [
-        6.5,
-        0,
-        -3.2
-      ],
       "bend": 0.25,
       "planDay": 3,
       "tag": "A 軽井沢へ",
       "name": "A 軽井沢へ電車",
-      "why": "松本城から軽井沢駅まで"
+      "why": "松本城から軽井沢駅まで",
+      "path": [
+        [
+          4.5,
+          0,
+          0.34
+        ],
+        [
+          6.6,
+          0,
+          0.34
+        ],
+        [
+          8.8,
+          0,
+          0.3
+        ],
+        [
+          11.6,
+          0,
+          -1.2
+        ]
+      ],
+      "planEnd": 4
     },
     {
       "type": "station",
@@ -180,21 +210,109 @@
       "stop": "長野",
       "color": "#2f6fc0",
       "area": "nagano",
-      "from": [
-        2.4,
-        0,
-        -3.0
-      ],
-      "from2": [
-        3.2,
-        0,
-        -5.2
-      ],
       "bend": -0.2,
       "planDay": 3,
       "tag": "B 長野市へ",
-      "name": "B 長野市へ電車",
-      "why": "松本城から長野駅まで"
+      "name": "松本と長野市をつなぐ電車、長野駅",
+      "why": "投票で決定（5票）",
+      "path": [
+        [
+          4.5,
+          0,
+          0.34
+        ],
+        [
+          6.6,
+          0,
+          0.34
+        ],
+        [
+          8.8,
+          0,
+          0.3
+        ],
+        [
+          10.8,
+          0,
+          -1.6
+        ],
+        [
+          10.6,
+          0,
+          -4.6
+        ]
+      ],
+      "day": 4
+    },
+    {
+      "type": "station",
+      "id": "eki-matsumoto",
+      "style": "karuizawa",
+      "stop": "松本",
+      "area": "matsumoto",
+      "at": [
+        6.6,
+        0,
+        -0.4
+      ],
+      "planDay": 3,
+      "day": 4,
+      "name": "松本駅",
+      "why": "長野市行きの電車が出ます"
+    },
+    {
+      "type": "vault",
+      "area": "matsumoto",
+      "day": 4,
+      "money": "993万円",
+      "name": "県の金庫",
+      "why": "観光客1人につき3万円",
+      "rule": true
+    },
+    {
+      "type": "onsen",
+      "id": "onsen-matsumoto",
+      "area": "matsumoto",
+      "at": [
+        -6.6,
+        0,
+        -0.2
+      ],
+      "water": "#7fd3d8",
+      "planDay": 4,
+      "tag": "A 松本の温泉",
+      "name": "A 松本の温泉",
+      "why": "お城に近い温泉"
+    },
+    {
+      "type": "onsen",
+      "id": "onsen-nagano",
+      "area": "nagano",
+      "at": [
+        3.0,
+        0,
+        2.9
+      ],
+      "water": "#e0a93a",
+      "planDay": 4,
+      "tag": "B 長野市の温泉",
+      "name": "B 長野市の温泉",
+      "why": "こがね色の湯"
+    },
+    {
+      "type": "onsen",
+      "id": "onsen-suwa",
+      "area": "suwa",
+      "at": [
+        2.6,
+        0,
+        1.0
+      ],
+      "water": "#7fd3d8",
+      "planDay": 4,
+      "tag": "C 諏訪湖の温泉",
+      "name": "C 諏訪湖の温泉",
+      "why": "コメントから生まれた案"
     }
   ],
   "votes": [
@@ -241,22 +359,48 @@
     {
       "day": 3,
       "title": "電車を引くならどっち？",
-      "open": true,
       "options": [
         {
           "name": "A 軽井沢へ",
           "area": "karuizawa",
           "spot": "rail-karuizawa",
-          "n": 0
+          "n": 2
         },
         {
           "name": "B 長野市へ",
           "area": "nagano",
           "spot": "rail-nagano",
+          "n": 5,
+          "win": true
+        }
+      ],
+      "result": "松本と長野市が電車でつながりました"
+    },
+    {
+      "day": 4,
+      "title": "温泉をどこに掘る？",
+      "open": true,
+      "options": [
+        {
+          "name": "A 松本",
+          "area": "matsumoto",
+          "spot": "onsen-matsumoto",
+          "n": 0
+        },
+        {
+          "name": "B 長野市",
+          "area": "nagano",
+          "spot": "onsen-nagano",
+          "n": 0
+        },
+        {
+          "name": "C 諏訪湖",
+          "area": "suwa",
+          "spot": "onsen-suwa",
           "n": 0
         }
       ],
-      "result": "動画のコメントに「A」か「B」と書くと投票できます"
+      "result": "動画のコメントに「A」「B」「C」と書くと投票できます。好きな温泉も教えてください"
     }
   ]
 }

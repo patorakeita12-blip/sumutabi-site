@@ -1,6 +1,6 @@
 // 県民の家(15種類)、庭の小物、人、ロボ、動物、木。色の付け方: t=1 屋根や服の色、t=2 壁や髪の色に置きかわる
 import * as T from './three.min.js';
-import {Kit,rng} from './models.js?v=5';
+import {Kit,rng} from './models.js?v=7';
 const Q=(x,y,z,ry=0,s=1)=>new T.Matrix4().makeRotationY(ry).scale(new T.Vector3(s,s,s)).setPosition(x,y,z);
 const sp=(a=10,b=7)=>new T.SphereGeometry(1,a,b),W='#ffffff',WOOD='#8f6038',DK='#6b4428',GL='#a6dcf7',LIT='#ffe7a0',LEAF=['#5fb350','#74c35a','#4c9f48'];
 const ball=(k,r,c,x,y,z,o={})=>k.add(sp(o.a,o.b),c,x,y,z,{...o,sx:r*(o.sx||1),sy:r*(o.sy||1),sz:r*(o.sz||1)});
@@ -73,7 +73,13 @@ export const yards=[
 export const yard=i=>yards[i].geo();
 
 // 人。髪型 0短い 1おかっぱ 2おだんご 3麦わら帽子 4観光客
-export function person(v){const k=new Kit(),S='#ffd6b0',y=.262;for(const s of[-1,1]){k.rb(.036,.075,.042,'#46526a',s*.025,.018,0,.012).rb(.04,.026,.06,v==4?'#e0693a':'#fff',s*.025,0,.007,.012)}
+// 少し離れたときに使う、面の少ない人
+class Low extends Kit{add(g,c,x,y,z,o={}){const p=g.parameters||{},t=g.type;let q=g;
+ if(t=='SphereGeometry'){const R=(o.sx||1)*(p.radius||1);q=new T.SphereGeometry(p.radius,R<.02?5:R<.045?7:12,R<.02?3:R<.045?5:8,p.phiStart,p.phiLength,p.thetaStart,p.thetaLength)}
+ else if(t=='CapsuleGeometry')q=new T.CapsuleGeometry(p.radius,p.height??p.length,2,p.radius>.03?10:5);else if(t=='CylinderGeometry')q=new T.CylinderGeometry(p.radiusTop,p.radiusBottom,p.height,Math.min(p.radialSegments,10));else if(t=='TorusGeometry')q=new T.TorusGeometry(p.radius,p.tube,3,7,p.arc);
+ return super.add(q,c,x,y,z,o)}
+ rb(w,h,d,c,x,y,z,r,o){return super.add(new T.BoxGeometry(w,h,d),c,x,y+h/2,z,o)}}
+export function person(v,low){const k=low?new Low():new Kit(),S='#ffd6b0',y=.262;for(const s of[-1,1]){k.rb(.036,.075,.042,'#46526a',s*.025,.018,0,.012).rb(.04,.026,.06,v==4?'#e0693a':'#fff',s*.025,0,.007,.012)}
  k.add(new T.CapsuleGeometry(.05,.06,4,14),W,0,.138,0,{t:1});for(const s of[-1,1]){const w=v==4&&s>0||v==1&&s<0;k.add(new T.CapsuleGeometry(.0165,.052,3,8),'#f1f1f1',s*(w?.072:.062),w?.2:.148,.004,{rz:w?-s*.75+Math.PI:s*.3,t:1});ball(k,.019,S,s*(w?.1:.075),w?.24:.108,.006,{a:8,b:6})}
  k.add(new T.CylinderGeometry(.02,.022,.03,8),S,0,.2,0);ball(k,.07,S,0,y,0,{a:20,b:14,sy:.95});for(const s of[-1,1]){ball(k,.0095,'#2a2220',s*.026,y+.004,.0665,{a:8,b:6,sy:1.35,sz:.6});ball(k,.012,'#ff9d92',s*.044,y-.016,.053,{a:8,b:6,sy:.65,sz:.5});ball(k,.012,S,s*.07,y-.004,0,{a:6,b:5})}
  k.add(new T.TorusGeometry(.012,.0028,4,8,Math.PI),'#c4574a',0,y-.014,.0675,{rz:Math.PI,rx:0});
