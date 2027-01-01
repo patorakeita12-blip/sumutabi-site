@@ -1,0 +1,502 @@
+{
+ "updated": "2027年1月1日 19時50分",
+ "days": [
+  {
+   "label": "はじまり",
+   "residents": 0,
+   "areas": {},
+   "text": "県民0人。長野県に、まだ何もありません。"
+  },
+  {
+   "label": "1日目",
+   "residents": 17,
+   "areas": {
+    "nagano": 1,
+    "ueda": 1
+   },
+   "text": "最初の17人が移住。拠点をどこに置くか、投票を始めました。"
+  },
+  {
+   "label": "2日目",
+   "residents": 67,
+   "areas": {
+    "karuizawa": 3,
+    "nagano": 2,
+    "ueda": 1,
+    "suwa": 1,
+    "nakano": 1
+   },
+   "visitors": 16,
+   "text": "拠点は松本城に決定。お城のまわりに、最初の町ができました。"
+  },
+  {
+   "label": "3日目",
+   "residents": 115,
+   "areas": {
+    "karuizawa": 5,
+    "nagano": 2,
+    "ueda": 1,
+    "suwa": 1,
+    "nakano": 1,
+    "iida": 1
+   },
+   "visitors": 98,
+   "text": "県民が100人を突破。縄手通りが完成して、軽井沢に別荘、飯田にも家が建ちました。",
+   "visitNote": "きのうから全部の動画で増えたいいねの数だけ、観光客が98人来ています。"
+  },
+  {
+   "label": "4日目",
+   "residents": 203,
+   "areas": {
+    "karuizawa": 5,
+    "nagano": 2,
+    "ueda": 3,
+    "suwa": 1,
+    "nakano": 1,
+    "iida": 1
+   },
+   "visitors": 163,
+   "visitNote": "きのうから全部の動画で増えたいいねの数だけ、観光客が163人来ています。",
+   "budget": "993万円",
+   "budgetNote": "これまでの観光客331人 × 3万円。観光客1人につき3万円は、この企画のルールです。",
+   "text": "県民が200人を突破。松本と長野市が電車でつながりました。"
+  },
+  {
+   "label": "5日目",
+   "residents": 507,
+   "areas": {
+    "karuizawa": 6,
+    "nagano": 5,
+    "ueda": 4,
+    "suwa": 3,
+    "nakano": 1,
+    "iida": 1,
+    "neba": 1,
+    "tateshina": 1,
+    "azumino": 1
+   },
+   "visitors": 703,
+   "visitNote": "きのうから全部の動画で増えたいいねの数だけ、観光客が703人来ています。",
+   "budget": "3,102万円",
+   "budgetNote": "これまでの観光客1,034人 × 3万円。観光客1人につき3万円は、この企画のルールです。",
+   "text": "県民が500人を突破。諏訪湖に温泉と、湯の熱で動く温泉発電所ができました。"
+  }
+ ],
+ "areas": [
+  {
+   "id": "matsumoto",
+   "name": "松本市",
+   "lon": 137.9694,
+   "lat": 36.2386,
+   "base": true,
+   "voices": [
+    "Aの蕎麦屋さんおいしい"
+   ],
+   "about": "拠点の投票で選ばれた町。住みたい場所をまだ聞いていない人も、ここに住んでいます。"
+  },
+  {
+   "id": "nagano",
+   "name": "長野市",
+   "lon": 138.1888,
+   "lat": 36.6436,
+   "voices": [
+    "長野市！"
+   ],
+   "about": "長野市の名前を挙げてくれた人が住んでいます。"
+  },
+  {
+   "id": "ueda",
+   "name": "上田市",
+   "lon": 138.2501,
+   "lat": 36.3963,
+   "voices": [],
+   "about": "上田市に住みたいと書いてくれた人が住んでいます。"
+  },
+  {
+   "id": "karuizawa",
+   "name": "軽井沢町",
+   "lon": 138.5926,
+   "lat": 36.3476,
+   "voices": [
+    "軽井沢首都にしましょう",
+    "軽井沢町！俺 暑いの嫌い"
+   ],
+   "about": "軽井沢の名前を挙げてくれた人が住んでいます。別荘の希望も2件届いて、建ちました。"
+  },
+  {
+   "id": "suwa",
+   "name": "諏訪湖",
+   "lon": 138.1075,
+   "lat": 36.0405,
+   "below": true,
+   "voices": [
+    "諏訪湖(？)",
+    "諏訪大社のある諏訪市！",
+    "諏訪湖丸ごと温泉にして熱の力で電力を自給自足できるようにしよう！"
+   ],
+   "about": "コメントで諏訪湖の名前を挙げてくれた人が住んでいます。"
+  },
+  {
+   "id": "nakano",
+   "name": "中野市",
+   "lon": 138.3648,
+   "lat": 36.7447,
+   "voices": [],
+   "about": "コメントで中野市の名前を挙げてくれた人が住んでいます。"
+  },
+  {
+   "id": "iida",
+   "name": "飯田市",
+   "lon": 137.8212,
+   "lat": 35.5198,
+   "voices": [],
+   "about": "飯田市に住みたいと書いてくれた人が住んでいます。"
+  },
+  {
+   "id": "neba",
+   "name": "根羽村",
+   "lon": 137.5819,
+   "lat": 35.2555,
+   "voices": [
+    "根羽村に住む"
+   ],
+   "about": "コメントで根羽村の名前を挙げてくれた人が住んでいます。"
+  },
+  {
+   "id": "tateshina",
+   "name": "蓼科",
+   "lon": 138.2575,
+   "lat": 36.0504,
+   "voices": [
+    "蓼科市は？"
+   ],
+   "about": "コメントで蓼科の名前を挙げてくれた人が住んでいます。"
+  },
+  {
+   "id": "azumino",
+   "name": "安曇野市",
+   "lon": 137.8819,
+   "lat": 36.3391,
+   "voices": [],
+   "about": "コメントで安曇野市の名前を挙げてくれた人が住んでいます。"
+  }
+ ],
+ "buildings": [
+  {
+   "type": "castle",
+   "area": "matsumoto",
+   "day": 2,
+   "name": "松本城（首都計画の本部）",
+   "why": "拠点の投票で決定"
+  },
+  {
+   "type": "river",
+   "area": "matsumoto",
+   "day": 2,
+   "nature": true
+  },
+  {
+   "type": "nawate",
+   "area": "matsumoto",
+   "planDay": 2,
+   "tag": "A 縄手通り",
+   "name": "縄手通り",
+   "why": "投票で決定（6票）",
+   "day": 3
+  },
+  {
+   "type": "nakamachi",
+   "area": "matsumoto",
+   "planDay": 2,
+   "tag": "B 中町通り",
+   "name": "B 中町通り",
+   "why": "なまこ壁の蔵が残る町並み",
+   "planEnd": 3
+  },
+  {
+   "type": "station",
+   "id": "rail-karuizawa",
+   "style": "karuizawa",
+   "stop": "軽井沢",
+   "color": "#d8432e",
+   "area": "karuizawa",
+   "planDay": 3,
+   "tag": "A 軽井沢へ",
+   "name": "A 軽井沢へ電車",
+   "why": "松本城から軽井沢駅まで",
+   "planEnd": 4,
+   "rail": "eki-matsumoto"
+  },
+  {
+   "type": "station",
+   "id": "rail-nagano",
+   "style": "nagano",
+   "stop": "長野",
+   "color": "#2f6fc0",
+   "area": "nagano",
+   "planDay": 3,
+   "tag": "B 長野市へ",
+   "name": "松本と長野市をつなぐ電車、長野駅",
+   "why": "投票で決定（5票）",
+   "day": 4,
+   "rail": "eki-matsumoto"
+  },
+  {
+   "type": "station",
+   "id": "eki-matsumoto",
+   "style": "karuizawa",
+   "stop": "松本",
+   "area": "matsumoto",
+   "at": [
+    -7.35,
+    0,
+    8.2
+   ],
+   "planDay": 3,
+   "day": 4,
+   "name": "松本駅",
+   "why": "長野市行きの電車が出ます",
+   "ry": -1.5708,
+   "ll": [
+    137.9643,
+    36.2305
+   ]
+  },
+  {
+   "type": "vault",
+   "area": "matsumoto",
+   "day": 4,
+   "money": "993万円",
+   "name": "県の金庫",
+   "why": "観光客1人につき3万円",
+   "rule": true,
+   "end": 5
+  },
+  {
+   "type": "onsen",
+   "id": "onsen-matsumoto",
+   "area": "matsumoto",
+   "at": [
+    8.5,
+    0,
+    -6.5
+   ],
+   "water": "#7fd3d8",
+   "planDay": 4,
+   "tag": "A 松本の温泉",
+   "name": "A 松本の温泉",
+   "why": "お城に近い温泉",
+   "planEnd": 5
+  },
+  {
+   "type": "onsen",
+   "id": "onsen-nagano",
+   "area": "nagano",
+   "at": [
+    4.2,
+    0,
+    -3.2
+   ],
+   "water": "#e0a93a",
+   "planDay": 4,
+   "tag": "B 長野市の温泉",
+   "name": "B 長野市の温泉",
+   "why": "こがね色の湯",
+   "planEnd": 5
+  },
+  {
+   "type": "onsen",
+   "id": "onsen-suwa",
+   "area": "suwa",
+   "at": [
+    1.0,
+    0,
+    -0.5
+   ],
+   "water": "#7fd3d8",
+   "planDay": 4,
+   "tag": "C 諏訪湖の温泉",
+   "name": "諏訪湖の温泉旅館",
+   "why": "投票で決定（19票）",
+   "day": 5
+  },
+  {
+   "type": "vault",
+   "area": "matsumoto",
+   "day": 5,
+   "money": "3,102万円",
+   "name": "県の金庫",
+   "why": "観光客1人につき3万円",
+   "rule": true
+  },
+  {
+   "type": "shogatsu",
+   "area": "matsumoto",
+   "at": [
+    0,
+    0.06,
+    1.32
+   ],
+   "day": 5,
+   "end": 6,
+   "name": "門松と鏡もち",
+   "why": "お正月のかざり"
+  },
+  {
+   "type": "power",
+   "area": "suwa",
+   "at": [
+    -1.8,
+    0,
+    0.7
+   ],
+   "day": 5,
+   "name": "温泉発電所",
+   "why": "いいねが一番多かったコメントの案"
+  },
+  {
+   "type": "ashiyu",
+   "area": "suwa",
+   "at": [
+    1.7,
+    0,
+    3.0
+   ],
+   "day": 5,
+   "name": "足湯",
+   "why": "湖のほとりでひと休み"
+  },
+  {
+   "type": "suwataisha",
+   "area": "suwa",
+   "planDay": 5,
+   "tag": "A 諏訪大社",
+   "name": "A 諏訪大社",
+   "why": "4本の御柱と大きなしめ縄",
+   "ll": [
+    138.0913,
+    36.0754
+   ]
+  },
+  {
+   "type": "zenkoji",
+   "area": "nagano",
+   "planDay": 5,
+   "tag": "B 善光寺",
+   "name": "B 善光寺",
+   "why": "煙ののぼる香炉と大きなお堂",
+   "ll": [
+    138.1877,
+    36.6616
+   ]
+  }
+ ],
+ "votes": [
+  {
+   "day": 1,
+   "title": "首都計画の拠点はどこ？",
+   "options": [
+    {
+     "name": "松本城",
+     "n": 5,
+     "win": true
+    },
+    {
+     "name": "長野県庁",
+     "n": 2
+    },
+    {
+     "name": "上田城",
+     "n": 2
+    }
+   ],
+   "result": "松本城が首都計画の本部になりました"
+  },
+  {
+   "day": 2,
+   "title": "次に開発するのはどっち？",
+   "options": [
+    {
+     "name": "A 縄手通り",
+     "area": "matsumoto",
+     "spot": "nawate",
+     "n": 6,
+     "win": true
+    },
+    {
+     "name": "B 中町通り",
+     "area": "matsumoto",
+     "spot": "nakamachi",
+     "n": 0
+    }
+   ],
+   "result": "縄手通りができました"
+  },
+  {
+   "day": 3,
+   "title": "電車を引くならどっち？",
+   "options": [
+    {
+     "name": "A 軽井沢へ",
+     "area": "karuizawa",
+     "spot": "rail-karuizawa",
+     "n": 2
+    },
+    {
+     "name": "B 長野市へ",
+     "area": "nagano",
+     "spot": "rail-nagano",
+     "n": 5,
+     "win": true
+    }
+   ],
+   "result": "松本と長野市が電車でつながりました"
+  },
+  {
+   "day": 4,
+   "title": "温泉をどこに掘る？",
+   "options": [
+    {
+     "name": "A 松本",
+     "area": "matsumoto",
+     "spot": "onsen-matsumoto",
+     "n": 9
+    },
+    {
+     "name": "B 長野市",
+     "area": "nagano",
+     "spot": "onsen-nagano",
+     "n": 2
+    },
+    {
+     "name": "C 諏訪湖",
+     "area": "suwa",
+     "spot": "onsen-suwa",
+     "n": 19,
+     "win": true
+    }
+   ],
+   "result": "諏訪湖に温泉ができました（コメント1件で1票、そのコメントのいいねも1票ずつ）"
+  },
+  {
+   "day": 5,
+   "title": "初詣の観光地をつくりたい！！どっち？",
+   "open": true,
+   "options": [
+    {
+     "name": "A 諏訪大社",
+     "area": "suwa",
+     "spot": "suwataisha",
+     "n": 0
+    },
+    {
+     "name": "B 善光寺",
+     "area": "nagano",
+     "spot": "zenkoji",
+     "n": 0
+    }
+   ],
+   "result": "動画のコメントに「A」「B」と書くと投票できます。住みたい場所を書くと、そこに家が建ちます"
+  }
+ ]
+}
