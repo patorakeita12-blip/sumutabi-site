@@ -1,6 +1,6 @@
 // 県民の家(15種類)、庭の小物、人、ロボ、動物、木。色の付け方: t=1 屋根や服の色、t=2 壁や髪の色に置きかわる
 import * as T from './three.min.js';
-import {Kit,rng} from './models.js?v=10';
+import {Kit,rng} from './models.js?v=11';
 const Q=(x,y,z,ry=0,s=1)=>new T.Matrix4().makeRotationY(ry).scale(new T.Vector3(s,s,s)).setPosition(x,y,z);
 const sp=(a=10,b=7)=>new T.SphereGeometry(1,a,b),W='#ffffff',WOOD='#8f6038',DK='#6b4428',GL='#a6dcf7',LIT='#ffe7a0',LEAF=['#5fb350','#74c35a','#4c9f48'];
 const ball=(k,r,c,x,y,z,o={})=>k.add(sp(o.a,o.b),c,x,y,z,{...o,sx:r*(o.sx||1),sy:r*(o.sy||1),sz:r*(o.sz||1)});
