@@ -31,14 +31,17 @@ function panel(){
  }else{const d=D.days[day];q.push(el('p','when',day==D.days.length-1?D.updated+'の集計':d.label+'の町'),el('h2','dt',d.text));if('visitors' in d)q.push(el('p','',d.visitors==null?'2日目からの新ルール。動画のいいね1つにつき、観光客が1人やって来ます。人数は集計してから反映します。':d.visitNote||`いいねの数だけ、観光客が${d.visitors.toLocaleString('ja-JP')}人来ています。`));
   // 町の一覧(地図の札が重なって出ない町にも、ここから行ける)
   let tl=null;{const L=D.areas.map(a=>[a,pop(day,a.id)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);if(L.length>1){tl=el('section','vt');tl.append(el('h3','','県民の住んでいる町'));const c=el('div','towns');for(const[a,n]of L){const b=el('button');b.type='button';b.append(el('span','',a.name),el('i','',n.toLocaleString('ja-JP')+'人'));b.onclick=()=>go(a.id);c.append(b)}tl.append(c)}}
-  if(d.budget)q.push(el('p','voice',`県の予算　${d.budget}`),el('p','res',d.budgetNote));D.votes.filter(v=>v.day<=day).sort((a,b)=>b.day-a.day).forEach(v=>{const s=el('section','vt'),done=!v.open&&v.day<day;if(done&&tl){q.push(tl);tl=null}s.append(el('h3','',(done?'':'投票中　')+v.title));
+  if(d.budget)q.push(el('p','voice',`県の予算　${d.budget}`),el('p','res',d.budgetNote));D.votes.filter(v=>v.day<=day).sort((a,b)=>b.day-a.day).forEach(v=>{const s=el('section','vt'),done=!v.open&&v.day<day;if(done&&tl){q.push(tl);tl=null}s.append(el('h3','',(done?'':'投票中　\u200b')+v.title));
    if(done){const m=Math.max(1,...v.options.map(o=>o.n));v.options.forEach(o=>{const r=el('div','op'+(o.win?' win':'')),b=el('span','b'),i=el('i');i.style.width=o.n/m*100+'%';b.append(i);r.append(el('span','',o.name),b,el('span','',o.n+'票'));s.append(r)});s.append(el('p','res',v.result))}
    else{const c=el('div','cand');v.options.forEach(o=>{if(!o.area){c.append(el('span','voice',o.name));return}const b=el('button','',o.name);b.type='button';b.onclick=()=>go(o.area,o.spot);c.append(b)});s.append(c);if(v.open)s.append(el('p','res',v.result))}q.push(s)});if(tl)q.push(tl);
   const t=el('details');t.append(el('summary','','この町について'));for(const x of['YouTubeの企画「長野県首都計画」で、チャンネル登録1人につき家が1軒建ち、コメントの投票で次につくるものが決まります。',`人数と票は${D.updated}時点です。`,'企画の中だけの町です。実際の行政や施設とは関係ありません。建物は簡略化しています。','地形は国土地理院の標高タイル、道路と線路の道すじは国土地理院のベクトルタイル、県境と日本列島の形はNatural Earthのデータを加工して作成しています。'])t.append(el('p','',x));if(GM.note)t.append(el('p','',GM.note));const p=el('p'),l=el('a','','すむたびのホームへ');l.href='https://sumutabi.jp/';p.append(l);const gp=el('p'),ga=el('a','','Google アナリティクス');ga.href='https://policies.google.com/technologies/partner-sites?hl=ja';gp.style.fontSize='11px';gp.append('アクセス数の計測に',ga,'（Cookie）を使っています');t.append(p,gp);q.push(t)}
  B.replaceChildren(...q);B.scrollTop=0}
-let shown=0;const cnt=()=>{const to=D.days[day].residents,f=shown,t0=performance.now();cancelAnimationFrame(cnt.r);if(calm){$('n').textContent=shown=to;return}const k=()=>{const u=ss(0,900,performance.now()-t0);shown=Math.round(mix(f,to,u));$('n').textContent=shown.toLocaleString('ja-JP');if(u<1)cnt.r=requestAnimationFrame(k)};k()};
-const vis=()=>{const v=D.days[day].visitors;$('vp').hidden=!v;$('v').textContent=(v||0).toLocaleString('ja-JP')};let sync=()=>{panel();cnt();vis()},go=id=>{area=id;panel()};
-sync();
+let shown=0;const cnt=()=>{const to=D.days[day].residents,f=shown,t0=performance.now();cancelAnimationFrame(cnt.r);if(calm){$('n').textContent=(shown=to).toLocaleString('ja-JP');return}const k=()=>{const u=ss(0,900,performance.now()-t0);shown=Math.round(mix(f,to,u));$('n').textContent=shown.toLocaleString('ja-JP');if(u<1)cnt.r=requestAnimationFrame(k)};k()};
+const vis=()=>{const v=D.days[day].visitors;$('vp').hidden=!v;$('v').textContent=(v||0).toLocaleString('ja-JP')};// 上の帯(題と人数)が1行に収まらない幅では、字を少し小さくして収める(.top.s)。それでも収まらなければ、もとの大きさのまま2行にする。数えている途中でなく、数え終わりの人数で測る
+const fit=()=>{const t=document.querySelector('.top'),c=t.cloneNode(true),two=()=>c.children[1].getBoundingClientRect().top>c.children[0].getBoundingClientRect().bottom-4;c.style.visibility='hidden';c.setAttribute('aria-hidden','true');c.children[1].removeAttribute('aria-live');
+ c.querySelector('b').textContent=D.days[day].residents.toLocaleString('ja-JP');c.classList.remove('s');t.after(c);let s=false;if(two()){c.classList.add('s');s=!two()}c.remove();t.classList.toggle('s',s)};
+let sync=()=>{panel();cnt();vis();fit()},go=id=>{area=id;panel()};
+sync();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
 
 try{await world()}catch(e){console.error(e);$('msg').textContent='この端末では3Dを表示できませんでした。町のようすは下の説明で見られます。'}
 
@@ -384,15 +387,17 @@ $('all').onclick=()=>go(null);$('fold').onclick=()=>{const s=document.querySelec
 const pins=D.areas.map(a=>{const b=el('button','pin');b.type='button';b.onclick=()=>go(a.id);$('pins').append(b);return{a,b}}),bub=el('div','bub');bub.hidden=true;$('pins').append(bub);let sel=null,spot=null,botT=0;const plans=D.buildings.filter(b=>b.tag).map(b=>{const e=el('button','pin vote',b.tag);e.type='button';e.onclick=()=>go(b.area,b.id||b.type);$('pins').append(e);return{b:e,o:b,a:{z:b.W(0,0)[1]}}});
 const home=el('button','pin vote');home.type='button';home.hidden=true;home.onclick=()=>go(null);$('pins').append(home);const label=()=>pins.forEach(p=>{const{a,b}=p,n=pop(day,a.id),v=D.buildings.some(b=>b.area==a.id&&b.planDay<=day&&!(b.day<=day)&&!(b.planEnd<=day));b.replaceChildren(document.createTextNode(a.name),el('i','',n||!v?n+'人':'投票中'));b.className='pin'+(v?' vote':'')+(a.below?' below':'');b.hidden=area==a.id||!n&&!v;p.n=n;p.v=v}),labelP=()=>plans.forEach(p=>p.b.hidden=!(area==p.o.area&&day>=p.o.planDay&&!(p.o.day<=day)&&!(p.o.planEnd<=day)));
 const P3=new T.Vector3(),P4=new T.Vector3(),pr=(x,y,z)=>{P3.set(x,y,z).project(cam);return[(P3.x*.5+.5)*vw,(-P3.y*.5+.5)*vh,P3.z]};
-sync=()=>{panel();cnt();vis();label();labelP();capE();woodK=1e9;sel=null;const t=performance.now();homes.forEach(h=>{const on=h.i<pop(day,h.a.id);if(on!=h.on){h.on=on;h.at=t+(on?Math.min(h.i,60)*22:0)}});if(GM.day)GM.day();things.forEach(o=>{const on=o.on(day);if(on!=o.w){o.w=on;o.at=t+(on?250:0)}});wake()};
+sync=()=>{panel();cnt();vis();fit();label();labelP();capE();woodK=1e9;sel=null;const t=performance.now();homes.forEach(h=>{const on=h.i<pop(day,h.a.id);if(on!=h.on){h.on=on;h.at=t+(on?Math.min(h.i,60)*22:0)}});if(GM.day)GM.day();things.forEach(o=>{const on=o.on(day);if(on!=o.w){o.w=on;o.at=t+(on?250:0)}});wake()};
 go=(id,sp)=>{area=id;spot=sp;sel=null;panel();label();labelP();to(id,false,sp);wake()};
 const bubT=h=>GM.bub&&day==LD&&GM.bub(h)||`県民${h.no.n}号　${D.days[h.no.d].label}に移住`;
+// ふきだしの文字。| は「ここでなら行を折ってよい」の印(お店の名前を、言葉の途中で折らないため)。印のない文は、ふつうに折る
+const bubSet=s=>{const p=String(s).split('|');bub.classList.toggle('ka',p.length>1);bub.replaceChildren(...p.flatMap((x,i)=>i?[document.createElement('wbr'),x]:[x]))};
 const pick=(x,y)=>{RY.setFromCamera(N2.set(x/vw*2-1,1-y/vh*2),cam);const ray=RY.ray,D0=cam.position.distanceTo(O.target);let best=null;
  {const p=bot.localToWorld(new T.Vector3(0,.6,0));if(bot.visible&&D0<2&&ray.distanceToPoint(p)<Math.max(.5*K,.012*cam.position.distanceTo(p)))best={bot:1,d:cam.position.distanceTo(p)}}
  if(D0<2.2)for(const h of homes)if(h.k>.5){P4.set(h.wx,h.wy+.3*K,h.wz);const dc=cam.position.distanceTo(P4);if(ray.distanceToPoint(P4)<Math.max(.5*K,.014*dc)&&(!best||dc<best.d))best={h,d:dc}}
  // 絵地図のコマを押したら、その町へ
  if(!best)for(const a of D.areas){const e=a.em;if(e&&e.vis&&area!=a.id&&ray.distanceToPoint(P4.set(e.x,e.g.position.y+e.top*e.sc*.4,e.z))<e.r*e.sc){go(a.id);return}}
- sel=best?.h||null;botT=best?.bot?performance.now():0;if(best?.bot){bub.textContent='ぼくは、長野県を日本の首都にするロボットです。登録してくれたら、ここに家が建ちます。';if(!area&&!mvd)go(base.id)}if(sel){bub.textContent=bubT(sel);if(!area&&!mvd){const h=sel;go(sel.a.id);sel=h}}if(GM.sel)GM.sel(day==LD?sel:null);wake()};
+ sel=best?.h||null;botT=best?.bot?performance.now():0;if(best?.bot){bubSet('ぼくは、長野県を日本の首都にするロボットです。登録してくれたら、ここに家が建ちます。');if(!area&&!mvd)go(base.id)}if(sel){bubSet(bubT(sel));if(!area&&!mvd){const h=sel;go(sel.a.id);sel=h}}if(GM.sel)GM.sel(day==LD?sel:null);wake()};
 // ---- 動き ----
 const back=x=>{x=cl(x);const c=1.7;return x<=0?0:1+(c+1)*(x-1)**3+c*(x-1)**2},M=new T.Matrix4(),v0=new T.Vector3(),q0=new T.Quaternion(),s0=new T.Vector3(),up=new T.Vector3(0,1,0);
 const step=(o,on,t,dt)=>{if(calm)return on?1:0;if(t<o.at)return o.u||0;o.u=cl((o.u||0)+(on?dt/520:-dt/260));return o.u};
@@ -492,7 +497,7 @@ new ResizeObserver(()=>{size();if(!fly&&!mvd)to(area,true,spot);wake()}).observe
  // 家へ飛ぶ
  const flyHome=(a,i)=>{const h=HB[a]&&HB[a][i];if(!h)return false;area=h.a.id;spot=null;panel();label();labelP();$('all').hidden=false;mvd=false;want=null;vel=[0,0,0,0];
   const v={t:new T.Vector3(h.wx,h.wy,h.wz),d:dist(5.5*K,4.5*K),p:1.02,z:.3},o=cam.position.clone().sub(O.target),d=o.length();let z=Math.atan2(o.x,o.z);z=v.z+Math.atan2(Math.sin(z-v.z),Math.cos(z-v.z));
-  if(calm){lift=0;put(v.t,v.d,v.p,v.z)}else fly={t0:performance.now(),T:1700,a:{t:O.target.clone(),d,p:Math.acos(cl(o.y/d,-1,1)),z,l:lift},b:v};sel=h;bub.textContent=bubT(h);wake();return true};
+  if(calm){lift=0;put(v.t,v.d,v.p,v.z)}else fly={t0:performance.now(),T:1700,a:{t:O.target.clone(),d,p:Math.acos(cl(o.y/d,-1,1)),z,l:lift},b:v};sel=h;bubSet(bubT(h));wake();return true};
  GM.lod=lay;GM.day=()=>{retype();lay()};
  // みんなの計画のごほうび(DONE は達成した計画の番号)。0番は松本城の花火大会: 達成したあとは「いまのようす」で松本の町が見えるたびに、お城の上で約40秒の花火大会をひらく
  // 花火は色つきの玉(ひとつのまとまり)を毎コマ置き直して描く。菊=光のすじが丸くひらく(内と外の二重)、柳=金色のすじがしだれる、形の花火=りんごとハート(見ている人の方へ向ける)
@@ -533,7 +538,7 @@ new ResizeObserver(()=>{size();if(!fly&&!mvd)to(area,true,spot);wake()}).observe
   fw0=performance.now()+(calm?0:1500);if(calm){lift=v.l;put(v.t,v.d,v.p,v.z)}else fly={t0:performance.now(),T:1700,a:{t:O.target.clone(),d,p:Math.acos(cl(o.y/d,-1,1)),z,l:lift},b:v};wake()};
  GM.tick=(t,dt,D0)=>{fire(t,D0);const v=D0<1.6&&day==LD;for(const q of SI){q.visible=v;q.castShadow=D0<.15}for(const q of SL){q.visible=v;q.castShadow=D0<.15}
   if(mine&&v&&mine.h.on&&sel!==mine.h){const h=mine.h,[x,z]=stAt(h),s=K*Math.max(1,D0/.09);mark.visible=true;mark.position.set(x,h.wy+(.62+.05*Math.sin(t/260))*K,z);mark.rotation.y=t/700;mark.scale.setScalar(s)}else mark.visible=false};
- const api={v:2,el,$,D,A,LD,pop:id=>pop(LD,id),has:(a,i)=>!!(HB[a]&&HB[a][i]),ty0:(a,i)=>HB[a]&&HB[a][i]?HB[a][i].ty0:-1,key:h=>[h.a.id,h.i,h.no.n],setShops,flyHome,setDone:l=>{DONE=new Set(l);fwHave=(FWV||DONE.has(0))&&hasC;wake()},fire:flyFire,base:base.id,go:(i,s)=>go(i,s),panel:()=>{panel();wake()},unsel:()=>{sel=null},area:()=>area,day:()=>day};
- import('./game.js?v=3').then(m=>m.start(api,GM)).catch(e=>console.warn('ゲームなし',e));if(fwHave)setTimeout(flyFire,1500)} // 見本は、開いたらそのまま花火を見る場所へ
+ const api={v:3,el,$,D,A,LD,pop:id=>pop(LD,id),has:(a,i)=>!!(HB[a]&&HB[a][i]),ty0:(a,i)=>HB[a]&&HB[a][i]?HB[a][i].ty0:-1,key:h=>[h.a.id,h.i,h.no.n],setShops,flyHome,setDone:l=>{DONE=new Set(l);fwHave=(FWV||DONE.has(0))&&hasC;wake()},fire:flyFire,base:base.id,go:(i,s)=>go(i,s),panel:()=>{panel();wake()},unsel:()=>{sel=null},area:()=>area,day:()=>day};
+ import('./game.js?v=4').then(m=>m.start(api,GM)).catch(e=>console.warn('ゲームなし',e));if(fwHave)setTimeout(flyFire,1500)} // 見本は、開いたらそのまま花火を見る場所へ
 S.updateMatrixWorld(true);size();to(null,true);$('msg').hidden=true;sync();window.__town={cam,O,A,S,K,homes,ROAD,RAIL,live,go:(i,s)=>go(i,s),cur,hit,look:(x,z,d,p,zz)=>{const c=cur();c.t.x=x;c.t.z=z;c.d=d;if(p!=null)c.p=p;if(zz!=null)c.z=zz;fly=null;set(c)},get dpr(){return dpr},get hi(){return HI.length},day:d=>{day=d;sync()},R,lots:()=>({v:1,lots:Object.fromEntries(D.areas.map(a=>[a.id,[...a.lots.map(l=>l.c+','+l.r),...a.tail.map(q=>q[0]+','+q[1])].join(' ')]))}),fresh:()=>Object.fromEntries(D.areas.map(a=>[a.id,a.fresh]))};
 }
