@@ -66,6 +66,9 @@ export function start(api,GM){
  const reopen=()=>btn('go',me.out?'もう一度お店をひらく':'新しい家をえらぶ',()=>{draft={move:true,area:me.area};show('join')});
  // 家の形をえらぶ絵(houses.webp は5列に並べた見本)。lock の形は押せない
  const houses=(cur,pick,dis,lock)=>{const g=el('div','hs');HS.forEach((t,i)=>{const b=btn(i===lock?'cur':'',null,()=>pick(i),dis||i===lock),p=el('i','hp');p.style.backgroundPosition=`${-(i%5)*72}px ${-(i/5|0)*72}px`;b.append(p,el('span','',t));b.setAttribute('aria-pressed',cur===i);g.append(b)});return g};
+ // ほかの人の店へ飛ぶ。fresh は今日まだ買い物していない店だけ、skip はいま見ている店
+ const hop=(fresh,skip)=>{const L=S.shops.filter(s=>s.id!==skip&&!(tok&&s.id===tok.id)&&!(fresh&&me&&me.seen.includes(s.id))&&api.has(s.a,s.i));return L.length?L[Math.random()*L.length|0]:null};
+ const hopBtn=(t,fresh,skip,none)=>{const ok=!!hop(fresh,skip);return btn('sb',ok?t:none,()=>{const s=hop(fresh,skip);if(!s)return;other=s.id;view='other';msg='';top=true;api.flyHome(s.a,s.i);draw(-1)},!ok)};
 
  // ---- いまのようすの上に出す札 ----
  GM.card=()=>{if(off||!S)return null;live=[];const c=el('section','gm');
@@ -107,7 +110,8 @@ export function start(api,GM){
    const st=el('div','st'),cell=(t,v)=>{const d=el('div'),b=el('b','',v);d.append(b,t);st.append(d);return b};cell('もちがね',nf(me.coins));cell('1時間の売上',nf(me.rate));const pv=cell('たまった売上',nf(pend())),br=bar(pend(),me.cap);live.push(()=>{const p=pend();pv.textContent=nf(p);br.set(p,me.cap)});q.push(st,br);
    const g=el('div','pair');g.append(btn('go','集金する',()=>act({a:'collect'},r=>`${nf(num(r.got))}コインを集金しました。`)),btn('go',me.lv>=10?'いちばん大きい店です':`店を大きくする(${nf(me.cost)})`,()=>act({a:'up'},()=>'店が大きくなりました。'),me.lv>=10||me.coins+pend()<me.cost));q.push(g,say());
    q.push(el('h3','','お客の入り'),el('p','',`観光客${nf(info.vis)}人で${me.crowd}倍。${TY[me.type][0]}は町に${nf(me.same)}軒で${me.niche}倍です。売上は${nf(me.cap)}コインまでたまります。`));
-   q.push(el('h3','',`ほかの店で買い物(今日はあと${me.visits}回)`),el('p','','町でほかの人のお店を押すと買い物できます。自分に5コイン、相手に8コインが入ります。'));
+   q.push(el('h3','',`ほかの店で買い物(今日はあと${me.visits}回)`),el('p','','ほかの人のお店で買い物すると、自分に5コイン、相手に8コインが入ります。町でお店を押しても行けます。'),
+    me.visits>0?hopBtn('まだ買い物していないお店へ行く',true,0,S.shops.length>1?'今日は、どのお店でも買い物しました':'ほかのお店は、まだありません'):hopBtn('ほかのお店を見に行く',false,0,'ほかのお店は、まだありません'));
    q.push(...fund(true),...ranks());
    const d=el('details');d.open=dOpen;d.ontoggle=()=>{dOpen=d.open};d.append(el('summary','','お店と家を変える、引きつぎ、やめる'));
    d.append(el('h3','',`店の種類を変える(${TYPE_COST}コイン)`));const g3=el('div','chips');TY.forEach((t,i)=>{if(i===me.type)return;const b=btn('',null,()=>act({a:'type',type:i},()=>`${t[0]}に変えました。`),me.coins+pend()<TYPE_COST),dd=el('i','dot');dd.style.background=t[1];b.append(dd,el('span','',t[0]),el('small','',S.shops.filter(s=>s.t===i).length+'軒'));g3.append(b)});d.append(g3);
@@ -119,14 +123,16 @@ export function start(api,GM){
   bye(){return[head('お店をたたむ',()=>show('shop')),el('p','','お店とコインがなくなり、家が空き家に戻ります。元には戻せません。'),btn('go','やめる',async()=>{const r=await act({a:'bye'});if(r&&r.ok){tok=null;me=null;store.set(null);api.setShops(S.shops,0);view=null;msg='';draw(-1)}}),btn('sb','やめない',()=>show('shop')),say()]},
   // ほかの人の店
   other(){const s=other&&shopOf(other);if(!s)return[head('お店'),el('p','','この店は閉まっています。')];const q=[head(`${nick(s.na,s.nb)}の${TY[s.t][0]}`),el('p','res',`${areaName(s.a)}　大きさ ${s.lv}`)];
-   if(tok&&me&&!me.out){const did=me.seen.includes(s.id);q.push(btn('go',did?'今日はもう買い物しました':`ここで買い物する(今日はあと${me.visits}回)`,()=>act({a:'visit',to:s.id},()=>'買い物しました。5コインもらいました。'),did||me.visits<1),say())}
-   else if(!tok)q.push(el('p','','お店をひらくと、ここで買い物できます。'),btn('go','お店をひらく',()=>show('join'),!info.join));return q},
+   if(tok&&me&&!me.out){const did=me.seen.includes(s.id);q.push(btn('go',did?'今日はもう買い物しました':`ここで買い物する(今日はあと${me.visits}回)`,()=>act({a:'visit',to:s.id},()=>'買い物しました。5コインもらいました。'),did||me.visits<1),say());
+    if(hop(me.visits>0,s.id))q.push(hopBtn(me.visits>0?'まだ買い物していないお店へ行く':'ほかのお店を見に行く',me.visits>0,s.id,''))}
+   else if(!tok)q.push(el('p','','お店をひらくと、ここで買い物できます。'),btn('go','お店をひらく',()=>show('join'),!info.join));
+   if(!(tok&&me&&!me.out)&&hop(false,s.id))q.push(hopBtn('ほかのお店を見に行く',false,s.id,''));return q},
   // 空き家
   empty(){const h=empty;if(!h)return null;const q=[head(`県民${nf(h[2])}号の家`),el('p','',`${areaName(h[0])}の家です。この家の県民は、まだ名乗り出ていません。`)];
    if(tok&&me){const wait=me.move>0&&!me.out&&!me.gone;q.push(btn('go','ここへ引っ越す',async()=>{const r=await act({a:'move',area:h[0],house:h[1]},()=>'引っ越しました。');if(r&&r.ok&&me){view='shop';top=true;api.flyHome(me.area,me.house);draw(-1)}},wait),el('p','res',wait?'引っ越しは6時間に1回までです。':''),say())}
    else if(!tok)q.push(btn('go','ここを自分の家にして、お店をひらく',()=>{draft={area:h[0],house:h[1]};show('join')},!info.join));return q},
   // みんなの店
-  all(){return[head('みんなの店'),el('p','',`いま${nf(S.shops.length)}軒のお店がひらいています。町でお店を押すと、だれの店か見られます。`),...fund(false),...ranks()]}};
+  all(){return[head('みんなの店'),el('p','',`いま${nf(S.shops.length)}軒のお店がひらいています。町でお店を押すと、だれの店か見られます。`),...(hop(false,0)?[hopBtn('どこかのお店を見に行く',false,0,'')]:[]),...fund(false),...ranks()]}};
  const fund=can=>{const F=S.fund,q=[el('h3','','みんなの計画')];if(!F.goal){q.push(el('p','',ERR.done));return q}const p=el('p','');p.append(el('b','',FUND[F.i]||'次の計画'),`　${nf(F.have)} / ${nf(F.goal)} コイン`);q.push(p,bar(F.have,F.goal));
   if(can&&me){const g=el('div','chips');for(const n of[10,100,1000])g.append(btn('',`${nf(n)}コイン寄付する`,()=>act({a:'give',n},()=>`${nf(n)}コインを寄付しました。`),me.coins<n));q.push(g)}
   if(F.done.length)q.push(el('p','res','達成した計画: '+F.done.map(i=>FUND[i]||'').filter(Boolean).join('、')));return q};
