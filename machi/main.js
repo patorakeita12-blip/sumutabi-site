@@ -47,7 +47,7 @@ const X=i=>((i+m.cx+.5)/m.w-.5)*TW-.35,Zz=j=>((j+m.cy+.5)/m.h-.5)*TH-.9; // çœŒã
 const gi=x=>((x+.35)/TW+.5)*m.w-.5-m.cx,gj=z=>((z+.9)/TH+.5)*m.h-.5-m.cy;
 const raw=(x,z)=>{const u=cl(gi(x),0,m.cw-1.01),v=cl(gj(z),0,m.ch-1.01),i=u|0,j=v|0,a=u-i,b=v-j,q=(i,j)=>hh[j*m.cw+i];return((q(i,j)*(1-a)+q(i+1,j)*a)*(1-b)+(q(i,j+1)*(1-a)+q(i+1,j+1)*a)*b)/8*VX};
 const K=.16,Z0=3.2,PT=1.45,PX=.95;
-for(const a of D.areas){a.x=((a.lon+180)/360*n-m.x0)/m.tx*TW-TW/2-.35;a.z=((1-Math.asinh(Math.tan(a.lat*Math.PI/180))/Math.PI)/2*n-m.y0)/m.ty*TH-TH/2-.9;a.y=raw(a.x,a.z)+.015;
+for(const a of D.areas){a.x=((a.lon+180)/360*n-m.x0)/m.tx*TW-TW/2-.35;a.z=((1-Math.asinh(Math.tan(a.lat*Math.PI/180))/Math.PI)/2*n-m.y0)/m.ty*TH-TH/2-.9;a.y=raw(a.x,a.z)+.015;if(a.low)a.y=base.y+.03;
  const land=D.buildings.some(b=>b.area==a.id&&b.type=='station')&&!a.base,spa=D.buildings.some(b=>b.area==a.id&&b.type=='onsen');a.z0=a.base?Z0:land?2.05:.3;a.k=K;a.e=1;a.nb=0;a.cols=Math.max(1,Math.ceil(Math.sqrt(a.max/(spa?6:2.4))));a.rows=Math.max(1,Math.ceil(a.max/(a.cols*2)));
  const ski=D.buildings.some(b=>b.area==a.id&&b.type=='ski');const show=D.buildings.filter(b=>b.area==a.id&&MD.SHOW[b.type]&&b.type!='ski');let back=a.base?-2.3:land?-1.6:-1.0,front=a.z0+a.rows*PT+(a.base?4.1:0);for(const b of show)front=Math.max(front,b.at[2]+2.2);
  if(a.base&&a.max>200){let best=null;for(let k=K;k>.02&&!best;k-=.001)for(let c=5;c<60;c++){if(k*(c*PX+.6)>1.2)break;const nf=Math.floor((3.3/k-a.z0-4.1)/PT),nb=Math.max(0,Math.floor((1.5/k-4.6)/PT)+1);if(nf>0&&(nf+nb)*2*c>=a.max&&(!best||c<best.c))best={k,c,nf,nb}}
