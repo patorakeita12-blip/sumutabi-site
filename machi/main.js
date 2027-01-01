@@ -14,7 +14,7 @@ for(const a of D.areas){a.max=Math.max(...D.days.map((_,d)=>pop(d,a.id)));a.no=[
 {let n=0;D.days.forEach((_,d)=>{for(const a of D.areas)while(a.no.length<pop(d,a.id))a.no.push({n:++n,d})})}
 
 // ゲーム(game.js)が説明欄に出すもの。card=いまのようすの上の札、view=欄をまるごと使う画面。ゲームが読めなくても町は動く
-const GM={card:null,view:null,bub:null,sel:null,day:null,tick:null};
+const GM={card:null,view:null,bub:null,sel:null,day:null,tick:null,lod:null,note:null};
 // ---- 下の説明欄(3Dが動かない環境でも読める) ----
 function panel(){
  const LD=D.days.length-1,past=$('past');$('nowb').setAttribute('aria-pressed',day==LD);$('nowb').onclick=()=>{day=LD;sync()};
@@ -34,7 +34,7 @@ function panel(){
   if(d.budget)q.push(el('p','voice',`県の予算　${d.budget}`),el('p','res',d.budgetNote));D.votes.filter(v=>v.day<=day).sort((a,b)=>b.day-a.day).forEach(v=>{const s=el('section','vt'),done=!v.open&&v.day<day;if(done&&tl){q.push(tl);tl=null}s.append(el('h3','',(done?'':'投票中　')+v.title));
    if(done){const m=Math.max(1,...v.options.map(o=>o.n));v.options.forEach(o=>{const r=el('div','op'+(o.win?' win':'')),b=el('span','b'),i=el('i');i.style.width=o.n/m*100+'%';b.append(i);r.append(el('span','',o.name),b,el('span','',o.n+'票'));s.append(r)});s.append(el('p','res',v.result))}
    else{const c=el('div','cand');v.options.forEach(o=>{if(!o.area){c.append(el('span','voice',o.name));return}const b=el('button','',o.name);b.type='button';b.onclick=()=>go(o.area,o.spot);c.append(b)});s.append(c);if(v.open)s.append(el('p','res',v.result))}q.push(s)});if(tl)q.push(tl);
-  const t=el('details');t.append(el('summary','','この町について'));for(const x of['YouTubeの企画「長野県首都計画」で、チャンネル登録1人につき家が1軒建ち、コメントの投票で次につくるものが決まります。',`人数と票は${D.updated}時点です。`,'企画の中だけの町です。実際の行政や施設とは関係ありません。建物は簡略化しています。','地形は国土地理院の標高タイル、道路と線路の道すじは国土地理院のベクトルタイル、県境と日本列島の形はNatural Earthのデータを加工して作成しています。'])t.append(el('p','',x));const p=el('p'),l=el('a','','すむたびのホームへ');l.href='https://sumutabi.jp/';p.append(l);const gp=el('p'),ga=el('a','','Google アナリティクス');ga.href='https://policies.google.com/technologies/partner-sites?hl=ja';gp.style.fontSize='11px';gp.append('アクセス数の計測に',ga,'（Cookie）を使っています');t.append(p,gp);q.push(t)}
+  const t=el('details');t.append(el('summary','','この町について'));for(const x of['YouTubeの企画「長野県首都計画」で、チャンネル登録1人につき家が1軒建ち、コメントの投票で次につくるものが決まります。',`人数と票は${D.updated}時点です。`,'企画の中だけの町です。実際の行政や施設とは関係ありません。建物は簡略化しています。','地形は国土地理院の標高タイル、道路と線路の道すじは国土地理院のベクトルタイル、県境と日本列島の形はNatural Earthのデータを加工して作成しています。'])t.append(el('p','',x));if(GM.note)t.append(el('p','',GM.note));const p=el('p'),l=el('a','','すむたびのホームへ');l.href='https://sumutabi.jp/';p.append(l);const gp=el('p'),ga=el('a','','Google アナリティクス');ga.href='https://policies.google.com/technologies/partner-sites?hl=ja';gp.style.fontSize='11px';gp.append('アクセス数の計測に',ga,'（Cookie）を使っています');t.append(p,gp);q.push(t)}
  B.replaceChildren(...q);B.scrollTop=0}
 let shown=0;const cnt=()=>{const to=D.days[day].residents,f=shown,t0=performance.now();cancelAnimationFrame(cnt.r);if(calm){$('n').textContent=shown=to;return}const k=()=>{const u=ss(0,900,performance.now()-t0);shown=Math.round(mix(f,to,u));$('n').textContent=shown.toLocaleString('ja-JP');if(u<1)cnt.r=requestAnimationFrame(k)};k()};
 const vis=()=>{const v=D.days[day].visitors;$('vp').hidden=!v;$('v').textContent=(v||0).toLocaleString('ja-JP')};let sync=()=>{panel();cnt();vis()},go=id=>{area=id;panel()};
@@ -397,6 +397,7 @@ const step=(o,on,t,dt)=>{if(calm)return on?1:0;if(t<o.at)return o.u||0;o.u=cl((o
 let run=false,last=0,idle=0;const wake=()=>{idle=0;if(!run&&!document.hidden){run=true;last=performance.now();requestAnimationFrame(tick)}};
 for(const h of homes){h.pa=new T.Color(PC[(h.id*5+2)%8]);h.pb=new T.Color(HC[h.hc]);h.av=[]}AVS.forEach((v,i)=>v.h.av.push(i));for(const q of[...HP.values(),...YP.values(),...PP.values()])q.count=0;
 // 家を置く。細かい形で描く家(hi)は種類ごとのまとまりへ、それ以外は壁と屋根だけの形で
+const TOPS=new Map(),topOf=v=>{let y=TOPS.get(v);if(y==null){const g=HG.get(v)||HM.house(v);g.computeBoundingBox();TOPS.set(v,y=g.boundingBox.max.y)}return y}; // 家の形ごとの高さ(ふきだしを屋根の上に出す)
 let dirtyM=0;const place=h=>{const a=h.a,s=Math.max(h.k,.0001),r=a.turn+h.ry;dirtyM=1;
  M.compose(v0.set(h.wx,h.wy,h.wz),q0.setFromAxisAngle(up,r),s0.setScalar(h.hi?1e-7:s*h.sc*K));LP.get(h.ty).setMatrixAt(h.li,M);
  const[tx,tz]=a.W(h.l.x,h.l.z);M.compose(v0.set(tx,h.wy,tz),q0.setFromAxisAngle(up,a.turn),s0.setScalar(s*K));TIL.setMatrixAt(h.id,M);
@@ -456,7 +457,7 @@ function tick(t){const dt=Math.min(60,t-last);last=t;
   L.push({p,w,h,c:c.map(([x,y,z,dn])=>({x,Y:dn?y+8:y-h-6,dn,ok:z<1&&x>-40&&x<vw+40&&y>-40&&y<vh+40})),pri:p.o?1e9:(p.v?1e6:0)+(p.n||0)})}
  L.sort((a,b)=>b.pri-a.pri);for(const q of L){const b=q.p.b;let hit=null;for(const c of q.c){const g=q.p.show===c.dn?0:5,r=[c.x-q.w/2,c.x+q.w/2,c.Y,c.Y+q.h];if(c.ok&&!box.some(o=>r[0]<o[1]+g&&r[1]>o[0]-g&&r[2]<o[3]+g&&r[3]>o[2]-g)&&!(eb&&(q.p.o||q.p.a!==base)&&r[0]<eb[1]&&r[1]>eb[0]&&r[2]<eb[3]&&r[3]>eb[2])){hit=c;box.push(r);break}}
   q.p.show=hit?hit.dn:null;b.style.visibility=hit?'':'hidden';if(hit){if(!q.p.o&&b.classList.contains('below')!=!!hit.dn)b.classList.toggle('below',!!hit.dn);b.style.transform=`translate(${(hit.x-q.w/2).toFixed(1)}px,${hit.Y.toFixed(1)}px)`}}
- if(sel&&sel.k>.5){if(sel.shop&&day==LD){const[x,z]=sel.a.W(sel.x+.2,sel.z+.66);v0.set(x,sel.wy+.7*K,z)}else if(sel.hi&&sel.pw)v0.set(sel.pw[0],sel.pw[1]+.38*K,sel.pw[2]);else{const[x,z]=sel.a.W(sel.x,sel.z+.62);v0.set(x,sel.wy+.42*K,z)}const[x,y]=pr(v0.x,v0.y,v0.z);bub.hidden=false;bub.style.transform=`translate(${cl(x-bub.offsetWidth/2,8,Math.max(8,vw-bub.offsetWidth-8)).toFixed(1)}px,${(y-bub.offsetHeight-4).toFixed(1)}px)`}else if(botT&&t-botT<9000){bot.localToWorld(v0.set(0,1.25,0));const[x,y]=pr(v0.x,v0.y,v0.z);bub.hidden=false;bub.style.transform=`translate(${cl(x-bub.offsetWidth/2,8,Math.max(8,vw-bub.offsetWidth-8)).toFixed(1)}px,${(y-bub.offsetHeight-4).toFixed(1)}px)`}else bub.hidden=true;
+ if(sel&&sel.k>.5){if(sel.shop&&day==LD)v0.set(sel.wx,sel.wy+(topOf(sel.ty)*sel.sc+.08)*K,sel.wz);else if(sel.hi&&sel.pw)v0.set(sel.pw[0],sel.pw[1]+.38*K,sel.pw[2]);else{const[x,z]=sel.a.W(sel.x,sel.z+.62);v0.set(x,sel.wy+.42*K,z)}const[x,y]=pr(v0.x,v0.y,v0.z);bub.hidden=false;bub.style.transform=`translate(${cl(x-bub.offsetWidth/2,8,Math.max(8,vw-bub.offsetWidth-8)).toFixed(1)}px,${(y-bub.offsetHeight-4).toFixed(1)}px)`}else if(botT&&t-botT<9000){bot.localToWorld(v0.set(0,1.25,0));const[x,y]=pr(v0.x,v0.y,v0.z);bub.hidden=false;bub.style.transform=`translate(${cl(x-bub.offsetWidth/2,8,Math.max(8,vw-bub.offsetWidth-8)).toFixed(1)}px,${(y-bub.offsetHeight-4).toFixed(1)}px)`}else bub.hidden=true;
  idle+=dt;if(document.hidden||calm&&idle>1200&&!fly&&!mv){run=false;return}requestAnimationFrame(tick)}
 document.addEventListener('visibilitychange',wake);
 new ResizeObserver(()=>{size();if(!fly&&!mvd)to(area,true,spot);wake()}).observe($('c'));
@@ -465,22 +466,34 @@ new ResizeObserver(()=>{size();if(!fly&&!mvd)to(area,true,spot);wake()}).observe
  const SG=[...Array(8)].map((_,i)=>[MD.stall(i),MD.stallLo(i)]),SI=[],SL=[];let SHOPS=[],cap=0,mine=null;
  const mk=new MD.Kit().add(new T.ConeGeometry(.085,.15,4),'#ffd93b',0,.075,0,{rx:Math.PI}).add(new T.SphereGeometry(.05,8,6),'#ffd93b',0,.2,0).geo(),mark=mesh(mk,S);mark.visible=mark.castShadow=mark.receiveShadow=false;
  const stAt=h=>h.a.W(h.x+.2,h.z+.66);
+ // 家の形: お店をひらいた人がえらんだ形に建てかえる(ht。-1 は建ったときの形のまま)。見せるのは「いまのようす」だけで、前の日は建ったときの形
+ // 形ごとのまとまり(LP=軽い形、HP=細かい形)は数が決まっているので、足りなくなった形だけ作り直し、全部の家を置き直す
+ const KN=15;for(const h of homes)h.ty0=h.ty;
+ const retype=()=>{let ch=0;for(const h of homes){const s=h.shop,w=day==LD&&s&&s.ht>=0&&s.ht<KN?s.ht:h.ty0;if(w!==h.ty){h.ty=w;ch=1}}if(!ch)return;
+  const n={};for(const h of homes)h.li=n[h.ty]=(n[h.ty]??-1)+1;
+  for(const k in n){const v=+k,c=n[k]+1,c2=Math.min(c,CAP);let q=LP.get(v);
+   if(!q||q.instanceMatrix.count<c){if(q){S.remove(q);q.geometry.dispose();q.dispose()}q=inst(HM.houseLo(v),Math.min(homes.length,c+8+(c>>1)));LP.set(v,q)}
+   q=HP.get(v);if(!q||q.instanceMatrix.count<c2){if(q){S.remove(q);q.geometry.dispose();q.dispose()}if(!HG.has(v))HG.set(v,HM.house(v));q=inst(HG.get(v).clone(),Math.min(CAP,c2+8+(c2>>1)));HP.set(v,q)}}
+  for(const[v,q]of LP)q.count=n[v]==null?0:n[v]+1;
+  for(const h of homes){const q=LP.get(h.ty).geometry.attributes;q.cA.setXYZ(h.li,h.ra.r,h.ra.g,h.ra.b);q.cB.setXYZ(h.li,h.wa.r,h.wa.g,h.wa.b)}for(const q of LP.values())q.geometry.attributes.cA.needsUpdate=q.geometry.attributes.cB.needsUpdate=true;
+  // 細かい形の割りあてを白紙にもどしてから置き直す(古い番号のまま、別の形のまとまりへ書かないように)
+  for(const h of HI)h.hi=0;HI=[];for(const q of[...HP.values(),...YP.values(),...PP.values()])q.count=0;for(const h of homes)place(h);lodAt=-1e9;lodP.x=1e9;lod(performance.now());wake()};
  // 屋台を置く。細かい形は、家が細かい形で描かれているところだけ
  const lay=()=>{const on=day==LD;for(const q of SI)q.count=0;for(const q of SL)q.count=0;
   for(const s of SHOPS){const h=s.h;if(!on||!h.on)continue;const q=(h.hi?SI:SL)[s.t],[x,z]=stAt(h);M.compose(v0.set(x,h.wy,z),q0.setFromAxisAngle(up,h.a.turn),s0.setScalar(K*(.9+.035*s.lv)));q.setMatrixAt(q.count++,M)}
   for(const q of SI)q.instanceMatrix.needsUpdate=true;for(const q of SL)q.instanceMatrix.needsUpdate=true;wake()};
- // list: [{id,a,i,t,lv}]。町にない家の分は出さない
- const setShops=(list,my)=>{const L=list.filter(s=>HB[s.a]&&HB[s.a][s.i]);if(L.length>cap){for(const q of[...SI,...SL]){S.remove(q);q.dispose()}SI.length=SL.length=0;cap=Math.max(64,L.length*2);for(let i=0;i<8;i++)for(const[A,j]of[[SI,0],[SL,1]]){const q=inst(SG[i][j],cap,mat);q.count=0;A.push(q)}}
+ // list: [{id,a,i,t,lv,ht}]。町にない家の分は出さない。渡された物には書きこまず、写しを持つ
+ const setShops=(list,my)=>{const L=list.filter(s=>HB[s.a]&&HB[s.a][s.i]).map(s=>({...s}));if(L.length>cap){for(const q of[...SI,...SL]){S.remove(q);q.dispose()}SI.length=SL.length=0;cap=Math.max(64,L.length*2);for(let i=0;i<8;i++)for(const[A,j]of[[SI,0],[SL,1]]){const q=inst(SG[i][j],cap,mat);q.count=0;A.push(q)}}
   const was=new Set();for(const s of SHOPS){was.add(s.h);s.h.shop=null}SHOPS=L;mine=null;for(const s of L){s.h=HB[s.a][s.i];s.h.shop=s;if(s.id===my)mine=s;was.has(s.h)?was.delete(s.h):was.add(s.h)}
-  for(const h of was)if(h.k>.01)place(h);lay()};
+  retype();for(const h of was)if(h.k>.01)place(h);lay()};
  // 家へ飛ぶ
  const flyHome=(a,i)=>{const h=HB[a]&&HB[a][i];if(!h)return false;area=h.a.id;spot=null;panel();label();labelP();$('all').hidden=false;mvd=false;want=null;vel=[0,0,0,0];
   const v={t:new T.Vector3(h.wx,h.wy,h.wz),d:dist(5.5*K,4.5*K),p:1.02,z:.3},o=cam.position.clone().sub(O.target),d=o.length();let z=Math.atan2(o.x,o.z);z=v.z+Math.atan2(Math.sin(z-v.z),Math.cos(z-v.z));
   if(calm)put(v.t,v.d,v.p,v.z);else fly={t0:performance.now(),T:1700,a:{t:O.target.clone(),d,p:Math.acos(cl(o.y/d,-1,1)),z},b:v};sel=h;bub.textContent=bubT(h);wake();return true};
- GM.day=GM.lod=lay;
+ GM.lod=lay;GM.day=()=>{retype();lay()};
  GM.tick=(t,dt,D0)=>{const v=D0<1.6&&day==LD;for(const q of SI){q.visible=v;q.castShadow=D0<.15}for(const q of SL){q.visible=v;q.castShadow=D0<.15}
   if(mine&&v&&mine.h.on&&sel!==mine.h){const h=mine.h,[x,z]=stAt(h),s=K*Math.max(1,D0/.09);mark.visible=true;mark.position.set(x,h.wy+(.62+.05*Math.sin(t/260))*K,z);mark.rotation.y=t/700;mark.scale.setScalar(s)}else mark.visible=false};
- const api={el,$,D,A,LD,pop:id=>pop(LD,id),has:(a,i)=>!!(HB[a]&&HB[a][i]),key:h=>[h.a.id,h.i,h.no.n],setShops,flyHome,go:(i,s)=>go(i,s),panel:()=>{panel();wake()},unsel:()=>{sel=null},area:()=>area,day:()=>day};
- import('./game.js?v=1').then(m=>m.start(api,GM)).catch(e=>console.warn('ゲームなし',e))}
+ const api={v:2,el,$,D,A,LD,pop:id=>pop(LD,id),has:(a,i)=>!!(HB[a]&&HB[a][i]),ty0:(a,i)=>HB[a]&&HB[a][i]?HB[a][i].ty0:-1,key:h=>[h.a.id,h.i,h.no.n],setShops,flyHome,go:(i,s)=>go(i,s),panel:()=>{panel();wake()},unsel:()=>{sel=null},area:()=>area,day:()=>day};
+ import('./game.js?v=2').then(m=>m.start(api,GM)).catch(e=>console.warn('ゲームなし',e))}
 S.updateMatrixWorld(true);size();to(null,true);$('msg').hidden=true;sync();window.__town={cam,O,A,S,K,homes,ROAD,RAIL,live,go:(i,s)=>go(i,s),cur,hit,look:(x,z,d)=>{const c=cur();c.t.x=x;c.t.z=z;c.d=d;fly=null;set(c)},get dpr(){return dpr},get hi(){return HI.length},day:d=>{day=d;sync()},R,lots:()=>({v:1,lots:Object.fromEntries(D.areas.map(a=>[a.id,[...a.lots.map(l=>l.c+','+l.r),...a.tail.map(q=>q[0]+','+q[1])].join(' ')]))}),fresh:()=>Object.fromEntries(D.areas.map(a=>[a.id,a.fresh]))};
 }
