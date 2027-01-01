@@ -64,20 +64,23 @@
 <div>
 <div class="pj">
 <article>
-<p class="k"><b>宿</b><i>STAY</i></p>
+<a class="k" href="yaoya.html"><b>宿</b><i>STAY</i></a>
 <a href="yaoya.html"><img class="ph" src="img/facade_sky.jpg" alt="元八百屋の外観" style="aspect-ratio:4/3"></a>
 <h3><a href="yaoya.html">やおやのつづき</a></h3>
 <p>元八百屋を、ココソライエと学生が「暮らすように泊まれる宿」にします。</p>
 </article>
 <article>
-<p class="k"><b>体験</b><i>EXPERIENCE</i></p>
-<a href="experience.html"><img class="ph" src="gacha/kv.svg" alt="ガチャガチャの機械のイラスト" style="aspect-ratio:4/3"></a>
+<a class="k" href="experience.html"><b>体験</b><i>EXPERIENCE</i></a>
+<div class="ss" data-slides aria-roledescription="スライドショー" aria-label="まちの体験">
+<a class="on" href="gacha.html"><img class="ph" src="gacha/kv.svg" alt="ガチャガチャの機械のイラスト"><span>松本ランチガチャ</span></a>
+<a href="machi/index.html"><img class="ph" src="machi/thumb.jpg" alt="3Dの松本城と、色とりどりの家が並ぶ城下町"><span>みんなでつくる首都の町</span></a>
+</div>
 <h3><a href="experience.html">まちの体験</a></h3>
-<p>松本ランチガチャなど、学生がつくる体験をふやしていきます。</p>
+<p>松本ランチガチャや、みんなでつくる首都の町など、学生がつくる体験をふやしていきます。</p>
 </article>
 <article>
-<p class="k"><b>つながり</b><i>COMMUNITY</i></p>
-<div class="blank">Coming soon</div>
+<a class="k" href="projects.html#community"><b>つながり</b><i>COMMUNITY</i></a>
+<a class="blank" href="projects.html#community">Coming soon</a>
 <h3>準備中</h3>
 </article>
 </div>
@@ -117,5 +120,6 @@ for(const d of document.querySelectorAll('.dd')){
 document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.dd,.sp'))if(!d.contains(e.target))d.open=false});
 }
 </script>
+<script src="slides.js"></script>
 </body>
 </html>

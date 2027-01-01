@@ -56,22 +56,25 @@
 <section class="sec" style="padding-top:0"><div class="wrap">
 <div class="pj">
 <article>
-<p class="k"><b>宿</b><i>STAY</i></p>
+<a class="k" href="yaoya.html"><b>宿</b><i>STAY</i></a>
 <a href="yaoya.html"><img class="ph" src="img/facade_sky.jpg" alt="元八百屋の外観" style="aspect-ratio:4/3"></a>
 <h3><a href="yaoya.html">やおやのつづき</a></h3>
 <p>近所の人が毎日立ち寄っていた八百屋を、「暮らすように泊まれる宿」にします。移住を考える人が、住む前に松本の暮らしを試せる場所です。ココソライエが建物を残し、学生のチームが企画と運営を担います。</p>
 <p style="margin-top:auto"><a class="more" href="yaoya.html">くわしく見る</a></p>
 </article>
 <article>
-<p class="k"><b>体験</b><i>EXPERIENCE</i></p>
-<a href="experience.html"><img class="ph" src="gacha/kv.svg" alt="ガチャガチャの機械のイラスト" style="aspect-ratio:4/3"></a>
+<a class="k" href="experience.html"><b>体験</b><i>EXPERIENCE</i></a>
+<div class="ss" data-slides aria-roledescription="スライドショー" aria-label="まちの体験">
+<a class="on" href="gacha.html"><img class="ph" src="gacha/kv.svg" alt="ガチャガチャの機械のイラスト"><span>松本ランチガチャ</span></a>
+<a href="machi/index.html"><img class="ph" src="machi/thumb.jpg" alt="3Dの松本城と、色とりどりの家が並ぶ城下町"><span>みんなでつくる首都の町</span></a>
+</div>
 <h3><a href="experience.html">まちの体験</a></h3>
-<p>観光地をまわるのではなく、町のふだんの暮らしに入っていくための体験を、学生がつくっています。第1弾は「松本ランチガチャ」です。</p>
+<p>観光地をまわるのではなく、町のふだんの暮らしに入っていくための体験を、学生がつくっています。いまは「松本ランチガチャ」と「みんなでつくる首都の町」があります。</p>
 <p style="margin-top:auto"><a class="more" href="experience.html">体験を見る</a></p>
 </article>
 <article>
-<p class="k"><b>つながり</b><i>COMMUNITY</i></p>
-<div class="blank">Coming soon</div>
+<a class="k" href="#community"><b>つながり</b><i>COMMUNITY</i></a>
+<a class="blank" href="#community">Coming soon</a>
 <h3>準備中</h3>
 <p>泊まった人、移住してきた人、関わった学生が、長野で暮らす人どうしでつながっていける場を準備しています。</p>
 <p style="margin-top:auto"><a class="more" href="#community">くわしく見る</a></p>
@@ -109,5 +112,6 @@ for(const d of document.querySelectorAll('.dd')){
 document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.dd,.sp'))if(!d.contains(e.target))d.open=false});
 }
 </script>
+<script src="slides.js"></script>
 </body>
 </html>

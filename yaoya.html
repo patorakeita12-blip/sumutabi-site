@@ -25,9 +25,10 @@
 <header class="top">
 <a class="logo min" href="yaoya.html" style="letter-spacing:.12em;display:flex;align-items:center;gap:8px"><img src="img/mark-yaoya.png" alt="" style="height:36px;width:auto">やおやのつづき</a>
 <nav>
-<a href="#about">この宿のこと</a>
-<a href="#room">お部屋・設備</a>
 <a href="#price">料金・ご予約</a>
+<a href="#room">お部屋・設備</a>
+<a href="#near">清水のまわり</a>
+<a href="#about">この宿のこと</a>
 <a href="#access">アクセス</a>
 <details class="dd"><summary>プロジェクト</summary><div class="menu">
 <a href="yaoya.html"><small>宿</small><b>やおやのつづき</b><i>STAY</i></a>
@@ -50,6 +51,89 @@
 <h1 class="v">暮らすように、泊まる。</h1>
 <figure class="art"><img class="ph" src="img/facade.jpg" alt="松本市清水の元八百屋の外観。2階建ての白い壁に瓦屋根、1階は店先のガラス戸"></figure>
 </section>
+
+<style>
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.pr .box{border-top:1px solid var(--ink);padding-top:22px}
+.pr h3{font-size:19px;margin-bottom:.6em}
+.pr .big{font-family:"Shippori Mincho",serif;font-size:clamp(26px,3vw,34px);margin:.2em 0 .4em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--line);color:var(--sub);letter-spacing:.12em}
+@media(max-width:720px){.pr{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="price"><div class="wrap sec2">
+<p class="lab v">料金・ご予約</p>
+<div class="pr">
+<div class="box"><h3>料金</h3><p class="big">Coming soon</p><p style="color:var(--sub)">1泊あたりの料金、連泊の料金は準備中です。</p></div>
+<div class="box"><h3>ご予約</h3><p class="big">Coming soon</p><p style="color:var(--sub)">2027年3月のオープンを予定しています。ご予約の受付方法は、決まりしだいこのページでお知らせします。</p><span class="btn" aria-disabled="true">予約受付は準備中です</span></div>
+</div>
+</div></section>
+
+<style>
+.room{background:var(--pale)}
+.sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+.sp div{padding:22px 18px 22px 0;border-bottom:1px solid var(--line)}
+.sp dt{color:var(--sub);font-size:13px;margin-bottom:6px}
+.sp dd{margin:0;font-family:"Shippori Mincho",serif;font-size:18px}
+.room .note{margin-top:24px;color:var(--sub);font-size:14px}
+@media(max-width:860px){.sp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec room" id="room"><div class="wrap sec2">
+<p class="lab v">お部屋・設備</p>
+<div>
+<h2 style="font-size:clamp(22px,2.6vw,28px);margin-bottom:1.2em">暮らしを体験できる宿に。</h2>
+<dl class="sp" style="margin:0">
+<div><dt>泊まり方</dt><dd>準備中</dd></div>
+<div><dt>オープン</dt><dd>2027年3月（予定）</dd></div>
+<div><dt>事業主体</dt><dd>株式会社ココソライエ</dd></div>
+<div><dt>企画・運営</dt><dd>すむたび</dd></div>
+<div><dt>設計・監修</dt><dd>リスと設計室</dd></div>
+<div><dt>定員</dt><dd>準備中</dd></div>
+<div><dt>間取り</dt><dd>準備中</dd></div>
+<div><dt>チェックイン／アウト</dt><dd>準備中</dd></div>
+<div><dt>キッチン</dt><dd>準備中</dd></div>
+<div><dt>お風呂</dt><dd>準備中</dd></div>
+<div><dt>Wi-Fi</dt><dd>準備中</dd></div>
+<div><dt>駐車場</dt><dd>準備中</dd></div>
+</dl>
+<p class="note">改修が終わりしだい、お部屋の写真とくわしい設備をお知らせします。</p>
+</div>
+</div></section>
+
+<style>
+.nr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.nr div{border-top:1px solid var(--line);padding-top:18px}
+.nr h3{font-size:18px;margin-bottom:.4em}
+.nr p{color:var(--sub);margin:0 0 .8em}
+@media(max-width:720px){.nr{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="near"><div class="wrap sec2">
+<p class="lab v">清水のまわり</p>
+<div>
+<p style="max-width:40em">泊まる人に紹介したい、近所の店や場所の案内を、学生と町の人でつくっています。</p>
+<div class="nr">
+<div><h3>買う</h3><p>近所の食料品店や、地元の人が通う店。</p><span class="soon">Coming soon</span></div>
+<div><h3>食べる</h3><p>学生が通って選んだお店から、昼ごはんをガチャで決められます。</p><a class="more" href="gacha.html">松本ランチガチャ</a></div>
+<div><h3>歩く</h3><p>湧き水や、朝の散歩にいい道。</p><span class="soon">Coming soon</span></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.who{display:grid;gap:0}
+.who div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
+.who div:first-child{border-top:1px solid var(--line)}
+.who h3{font-size:19px}
+.who p{margin:0;color:var(--sub)}
+@media(max-width:720px){.who div{grid-template-columns:1fr}}
+</style>
+<section class="sec pale" id="stay"><div class="wrap sec2">
+<p class="lab v">こんな方に</p>
+<div class="who">
+<div><h3>移住を考えている人へ</h3><p>駅前でも観光地でもない、住宅街の家に泊まれます。買い物、銭湯、朝の散歩。住んだらどうなるかを、数日の暮らしで確かめられます。</p></div>
+<div><h3>ひとり、ふたりの滞在に</h3><p>移住や二拠点暮らしを考えている人にも。仕事をしながら、松本の日常を過ごしてみてください。</p></div>
+<div><h3>旅で訪れる人へ</h3><p>運営する学生が、近所のおすすめの店や場所を案内します。地元の人が通う松本を味わえます。</p></div>
+</div>
+</div></section>
 
 <style>
 .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -91,90 +175,6 @@
 .band2 p{position:absolute;left:max(5vw,20px);bottom:28px;margin:0;color:#fff;font-family:"Shippori Mincho",serif;font-size:clamp(18px,2.2vw,24px);text-shadow:0 1px 12px rgba(0,0,0,.5)}
 </style>
 <section class="band2"><img class="ph" src="img/team.jpg" alt="ブルーシートを敷いた室内で、何人かが並んで壁に漆喰を塗っている後ろ姿"><p>壁の漆喰は、みんなで塗りました。</p></section>
-
-<style>
-.who{display:grid;gap:0}
-.who div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-bottom:1px solid var(--line)}
-.who div:first-child{border-top:1px solid var(--line)}
-.who h3{font-size:19px}
-.who p{margin:0;color:var(--sub)}
-@media(max-width:720px){.who div{grid-template-columns:1fr}}
-</style>
-<section class="sec" id="stay"><div class="wrap sec2">
-<p class="lab v">こんな方に</p>
-<div class="who">
-<div><h3>移住を考えている人へ</h3><p>駅前でも観光地でもない、住宅街の家に泊まれます。買い物、銭湯、朝の散歩。住んだらどうなるかを、数日の暮らしで確かめられます。</p></div>
-<div><h3>ひとり、ふたりの滞在に</h3><p>移住や二拠点暮らしを考えている人にも。仕事をしながら、松本の日常を過ごしてみてください。</p></div>
-<div><h3>旅で訪れる人へ</h3><p>運営する学生が、近所のおすすめの店や場所を案内します。地元の人が通う松本を味わえます。</p></div>
-</div>
-</div></section>
-
-<style>
-.room{background:var(--pale)}
-.sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
-.sp div{padding:22px 18px 22px 0;border-bottom:1px solid var(--line)}
-.sp dt{color:var(--sub);font-size:13px;margin-bottom:6px}
-.sp dd{margin:0;font-family:"Shippori Mincho",serif;font-size:18px}
-.room .note{margin-top:24px;color:var(--sub);font-size:14px}
-@media(max-width:860px){.sp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="sec room" id="room"><div class="wrap sec2">
-<p class="lab v">お部屋・設備</p>
-<div>
-<h2 style="font-size:clamp(22px,2.6vw,28px);margin-bottom:1.2em">暮らしを体験できる宿に。</h2>
-<dl class="sp" style="margin:0">
-<div><dt>泊まり方</dt><dd>準備中</dd></div>
-<div><dt>オープン</dt><dd>2027年3月（予定）</dd></div>
-<div><dt>事業主体</dt><dd>株式会社ココソライエ</dd></div>
-<div><dt>企画・運営</dt><dd>すむたび</dd></div>
-<div><dt>設計・監修</dt><dd>リスと設計室</dd></div>
-<div><dt>定員</dt><dd>準備中</dd></div>
-<div><dt>間取り</dt><dd>準備中</dd></div>
-<div><dt>チェックイン／アウト</dt><dd>準備中</dd></div>
-<div><dt>キッチン</dt><dd>準備中</dd></div>
-<div><dt>お風呂</dt><dd>準備中</dd></div>
-<div><dt>Wi-Fi</dt><dd>準備中</dd></div>
-<div><dt>駐車場</dt><dd>準備中</dd></div>
-</dl>
-<p class="note">改修が終わりしだい、お部屋の写真とくわしい設備をお知らせします。</p>
-</div>
-</div></section>
-
-<style>
-.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
-.pr .box{border-top:1px solid var(--ink);padding-top:22px}
-.pr h3{font-size:19px;margin-bottom:.6em}
-.pr .big{font-family:"Shippori Mincho",serif;font-size:clamp(26px,3vw,34px);margin:.2em 0 .4em}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border:1px solid var(--line);color:var(--sub);letter-spacing:.12em}
-@media(max-width:720px){.pr{grid-template-columns:1fr}}
-</style>
-<section class="sec" id="price"><div class="wrap sec2">
-<p class="lab v">料金・ご予約</p>
-<div class="pr">
-<div class="box"><h3>料金</h3><p class="big">Coming soon</p><p style="color:var(--sub)">1泊あたりの料金、連泊の料金は準備中です。</p></div>
-<div class="box"><h3>ご予約</h3><p class="big">Coming soon</p><p style="color:var(--sub)">2027年3月のオープンを予定しています。ご予約の受付方法は、決まりしだいこのページでお知らせします。</p><span class="btn" aria-disabled="true">予約受付は準備中です</span></div>
-</div>
-</div></section>
-
-<style>
-.near{background:var(--pale)}
-.nr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
-.nr div{border-top:1px solid var(--line);padding-top:18px}
-.nr h3{font-size:18px;margin-bottom:.4em}
-.nr p{color:var(--sub);margin:0 0 .8em}
-@media(max-width:720px){.nr{grid-template-columns:1fr}}
-</style>
-<section class="sec near"><div class="wrap sec2">
-<p class="lab v">清水のまわり</p>
-<div>
-<p style="max-width:40em">泊まる人に紹介したい、近所の店や場所の案内を、学生と町の人でつくっています。</p>
-<div class="nr">
-<div><h3>買う</h3><p>近所の食料品店や、地元の人が通う店。</p><span class="soon">Coming soon</span></div>
-<div><h3>食べる</h3><p>学生が通って選んだお店から、昼ごはんをガチャで決められます。</p><a class="more" href="gacha.html">松本ランチガチャ</a></div>
-<div><h3>歩く</h3><p>湧き水や、朝の散歩にいい道。</p><span class="soon">Coming soon</span></div>
-</div>
-</div>
-</div></section>
 
 <style>
 .ac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}

@@ -127,3 +127,14 @@ figcaption{font-size:13px;color:var(--sub);margin-top:10px;letter-spacing:.08em}
 .ex .blank{background:var(--pale);display:grid;place-items:center;color:var(--sub);font-family:"Shippori Mincho",serif;letter-spacing:.2em}
 @media(max-width:760px){.ex{grid-template-columns:1fr}.ex:nth-child(even) .exi{order:0}}
 .dd .menu a.sub{padding:0 18px 12px;margin-top:-4px}.dd .menu a.sub b{font-size:13px;color:var(--sub);border-left:1px solid var(--line);padding-left:12px}.dd .menu a.sub:hover b{color:var(--green)}
+.pj a.k:hover b{color:var(--green)}
+.pj a.blank:hover{color:var(--green)}
+.ss{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg)}
+.ss>a{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.ss>a.on{opacity:1;visibility:visible}
+.ss>a img{width:100%;height:100%}
+.ss>a span{position:absolute;left:0;bottom:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.6;padding:8px 14px 6px 0}
+.ss .dots{position:absolute;right:4px;bottom:0;display:flex}
+.ss .dots button{width:32px;height:36px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.ss .dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid #222220}
+.ss .dots button[aria-current=true]::before{background:#222220;border-color:#fff}
