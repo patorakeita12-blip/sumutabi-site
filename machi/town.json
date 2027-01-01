@@ -159,26 +159,6 @@
    "about": "飯田市に住みたいと書いてくれた人が住んでいます。"
   },
   {
-   "id": "togakushi",
-   "name": "戸隠",
-   "lon": 138.075,
-   "lat": 36.745,
-   "turn": 0.1,
-   "plan": true,
-   "voices": [],
-   "about": "忍者の里、戸隠の山にスキー場をつくる案です。"
-  },
-  {
-   "id": "norikura",
-   "name": "乗鞍",
-   "lon": 137.64,
-   "lat": 36.115,
-   "turn": 0.1,
-   "plan": true,
-   "voices": [],
-   "about": "いちばん上が標高2000mの、乗鞍の山にスキー場をつくる案です。"
-  },
-  {
    "id": "neba",
    "name": "根羽村",
    "lon": 137.6,
@@ -431,34 +411,30 @@
    "why": "湖のほとりでひと休み"
   },
   {
-   "type": "ski",
-   "id": "ski-togakushi",
-   "style": "a",
-   "area": "togakushi",
+   "type": "suwataisha",
+   "area": "suwa",
    "at": [
+    -2.2,
     0,
-    0,
-    0
+    4.6
    ],
    "planDay": 5,
-   "tag": "A 長野市側のスキー場",
-   "name": "A 長野市側のスキー場",
-   "why": "忍者の里、戸隠の山"
+   "tag": "A 諏訪大社",
+   "name": "A 諏訪大社",
+   "why": "4本の御柱と大きなしめ縄"
   },
   {
-   "type": "ski",
-   "id": "ski-norikura",
-   "style": "b",
-   "area": "norikura",
+   "type": "zenkoji",
+   "area": "nagano",
    "at": [
+    3.1,
     0,
-    0,
-    0
+    3.3
    ],
    "planDay": 5,
-   "tag": "B 松本側のスキー場",
-   "name": "B 松本側のスキー場",
-   "why": "標高2000m、乗鞍の山"
+   "tag": "B 善光寺",
+   "name": "B 善光寺",
+   "why": "煙ののぼる香炉と大きなお堂"
   }
  ],
  "votes": [
@@ -550,19 +526,19 @@
   },
   {
    "day": 5,
-   "title": "スキー場をつくりたい！！どっち？",
+   "title": "初詣の観光地をつくりたい！！どっち？",
    "open": true,
    "options": [
     {
-     "name": "A 長野市側",
-     "area": "togakushi",
-     "spot": "ski-togakushi",
+     "name": "A 諏訪大社",
+     "area": "suwa",
+     "spot": "suwataisha",
      "n": 0
     },
     {
-     "name": "B 松本側",
-     "area": "norikura",
-     "spot": "ski-norikura",
+     "name": "B 善光寺",
+     "area": "nagano",
+     "spot": "zenkoji",
      "n": 0
     }
    ],
