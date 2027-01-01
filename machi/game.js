@@ -51,7 +51,7 @@ export function start(api,GM){
  const show=v=>{const f=fidx()>=0;view=v;msg='';top=true;codeT='';if(v!='shop')dOpen=false;if(!v){other=empty=null;api.unsel()}draw(-1);if(f){const h=B().querySelector(v?'h2':'.gm button');if(h){if(v)h.tabIndex=-1;h.focus({preventScroll:true})}}};
  // うしろで読み直したときの書き直し: 文字を打っている最中は待ち、読んでいる場所も動かさない
  const soft=()=>{const a=document.activeElement,b=B();if(a&&a.tagName=='INPUT'&&b.contains(a))return;const y=b.scrollTop,i=fidx();api.panel();b.scrollTop=y;refocus(i)};
- const setS=s=>{const c=cleanS(s,okA);if(!c)return;S=c;api.setShops(S.shops,tok?tok.id:0)};
+ const setS=s=>{const c=cleanS(s,okA);if(!c)return;S=c;api.setShops(S.shops,tok?tok.id:0);if(api.setDone)api.setDone(S.fund.done)};
  const done=r=>{if(r.me){const m=cleanMe(r.me,okA);if(m)me=m}if(r.s)setS(r.s);if(Array.isArray(r.top)&&S)S.top=cleanS({shops:[],top:r.top},okA).top};
  // 操作を1つ送る。返事が来るまで押せない
  const act=async(body,ok)=>{if(busy||!tok)return null;const fi=fidx(),v0=view;busy=true;msg='';draw(-1);const r=await call({...body,id:tok.id,k:tok.k});busy=false;
@@ -59,7 +59,7 @@ export function start(api,GM){
  // 町の店の一覧と、自分の店のようす。はじめに読めなかったときは、間をあけて読み直す
  // 読み直しても中身が同じなら、画面は書き直さない(押そうとしたボタンが入れかわらないように)
  let fp=0,fw=0;const sig=()=>JSON.stringify([S&&[S.shops,S.fund,S.top,S.don],info,off,lost,me&&{...me,at:0,pend:0,move:me.move>0}]);
- const pull=async()=>{const r=await call(null),g=sig();if(r.ok){fp=0;off=false;info={vis:num(r.vis),join:r.join?1:0,code:r.code?1:0};setS(r.s)}else if(r.e=='off'){off=true;S=null;api.setShops([],0)}else if(!S&&fp<5)setTimeout(pull,3000*2**fp++);if(sig()!==g)soft()};
+ const pull=async()=>{const r=await call(null),g=sig();if(r.ok){fp=0;off=false;info={vis:num(r.vis),join:r.join?1:0,code:r.code?1:0};setS(r.s)}else if(r.e=='off'){off=true;S=null;api.setShops([],0);if(api.setDone)api.setDone([])}else if(!S&&fp<5)setTimeout(pull,3000*2**fp++);if(sig()!==g)soft()};
  const who=async()=>{if(!tok)return;const t=tok,r=await call({a:'me',id:t.id,k:t.k});if(tok!==t)return;const g=sig();if(r.ok){fw=0;lost='';done(r)}else if(r.e=='auth'||r.e=='ban'){me=null;lost=err(r.e);if(view=='shop'||view=='bye'||view=='join'&&draft&&draft.move)view=null}else if(!me&&fw<5)setTimeout(who,3000*2**fw++);if(sig()!==g)soft()};
  // 家をゆずったあと(out)と、町の人数が変わって家がなくなったあと(gone)は、住む家をえらび直す
  const away=()=>me.out?'しばらく来なかったので、お店を閉めて家をゆずりました。コインと店の大きさは、そのまま残っています。':me.gone?'町の人数が変わって、住んでいた家がなくなりました。新しい家をえらんでください。':'';
@@ -133,9 +133,12 @@ export function start(api,GM){
    else if(!tok)q.push(btn('go','ここを自分の家にして、お店をひらく',()=>{draft={area:h[0],house:h[1]};show('join')},!info.join));return q},
   // みんなの店
   all(){return[head('みんなの店'),el('p','',`いま${nf(S.shops.length)}軒のお店がひらいています。町でお店を押すと、だれの店か見られます。`),...(hop(false,0)?[hopBtn('どこかのお店を見に行く',false,0,'')]:[]),...fund(false),...ranks()]}};
- const fund=can=>{const F=S.fund,q=[el('h3','','みんなの計画')];if(!F.goal){q.push(el('p','',ERR.done));return q}const p=el('p','');p.append(el('b','',FUND[F.i]||'次の計画'),`　${nf(F.have)} / ${nf(F.goal)} コイン`);q.push(p,bar(F.have,F.goal));
-  if(can&&me){const g=el('div','chips');for(const n of[10,100,1000])g.append(btn('',`${nf(n)}コイン寄付する`,()=>act({a:'give',n},()=>`${nf(n)}コインを寄付しました。`),me.coins<n));q.push(g)}
-  if(F.done.length)q.push(el('p','res','達成した計画: '+F.done.map(i=>FUND[i]||'').filter(Boolean).join('、')));return q};
+ const fund=can=>{const F=S.fund,q=[el('h3','','みんなの計画')],
+   // 達成した計画の名前と、ごほうびを見に行くボタン(0番は松本城の花火)
+   end=()=>{if(F.done.length)q.push(el('p','res','達成した計画: '+F.done.map(i=>FUND[i]||'').filter(Boolean).join('、')));if(F.done.includes(0)&&api.setDone)q.push(btn('sb','松本城の花火を見に行く',()=>{api.fire?api.fire():api.go(api.base)}));return q};
+  if(!F.goal){q.push(el('p','',ERR.done));return end()}const p=el('p','');p.append(el('b','',FUND[F.i]||'次の計画'),`　${nf(F.have)}\u00a0/\u00a0${nf(F.goal)}\u00a0コイン`);q.push(p,bar(F.have,F.goal));
+  if(can&&me){const g=el('div','chips');for(const n of[10,100,1000])g.append(btn('',`${nf(n)}コイン寄付する`,()=>{const d0=S.fund.done.length;return act({a:'give',n},()=>S.fund.done.length>d0?`みんなの計画「${FUND[S.fund.done[S.fund.done.length-1]]||'計画'}」を達成しました！`:`${nf(n)}コインを寄付しました。`)},me.coins<n));q.push(g)}
+  return end()};
  const ranks=()=>{const q=[],list=(t,L,u)=>{if(!L.length)return;q.push(el('h3','',t));const ul=el('ul','li');L.forEach(([id,v],i)=>{const s=shopOf(id);if(!s)return;const li=el('li');li.append(el('b','',`${i+1}　${nick(s.na,s.nb)}`),el('span','',`${nf(v)}${u}`));ul.append(li)});q.push(ul)};list('売上の多い店',S.top,'コイン');list('寄付の多いお店',S.don,'コイン');return q};
  const join=async()=>{if(busy)return;busy=true;msg='';draw(-1);const k=store.wait()||newKey();store.hold(k);
   const r=await call({a:'join',na:draft.na,nb:draft.nb,type:draft.type,area:draft.area,ht:draft.ht,k,...(draft.house!=null?{house:draft.house}:{}),...(draft.code?{code:String(draft.code).slice(0,40)}:{})});busy=false;
