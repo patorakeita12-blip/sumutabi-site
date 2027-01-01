@@ -153,3 +153,39 @@ export function nakamachi(plan){const k=new Kit();k.rb(9.4,.02,.38,'#dccfb2',0,.
   for(const e of[-1,1]){k.add(new T.CylinderGeometry(.05,.036,.08,10),e*(i%2*2-1)>0?'#c9744f':'#4f7fb5',x+e*.44,.06,.5).puff(.065,'#5fb350',x+e*.44,.14,.5);for(let q=0;q<4;q++)k.add(new T.SphereGeometry(.015,6,5),['#ff6f91','#ffd24a','#ffffff','#b98be8'][(q+i)%4],x+e*.44+Math.cos(q*1.6)*.05,.18,.5+Math.sin(q*1.6)*.05)}}
  // 井戸
  k.add(new T.CylinderGeometry(.13,.14,.16,14),'#b0a999',-.62,.09,.2).add(new T.CylinderGeometry(.1,.1,.02,14),'#5fb4e8',-.62,.17,.2);for(const s of[-1,1])k.box(.025,.42,.025,'#7a5636',-.62+s*.15,.02,.2);kawara(k,.42,.3,.1,-.62,.44,.2,'#7a5236','#64412a');k.add(new T.CylinderGeometry(.035,.03,.05,10),'#b98652',-.62,.3,.2);return k.geo()}
+
+// 湯気のでる所。n=つぶの数 h=のぼる高さ w=ひろがり s=大きさ v=はやさ gush=噴き出す湯
+export const STEAM={onsen:[{x:0,y:.1,z:.35,n:12,h:.9,w:.55,s:1,v:.22},{x:-.55,y:.1,z:.12,n:70,h:2.1,w:.6,s:.8,v:.5,gush:1}],power:[{x:-.42,y:1.22,z:-.2,n:6,h:.8,w:.06,s:1,v:.3},{x:-.12,y:1.22,z:-.2,n:6,h:.8,w:.06,s:1,v:.34}],ashiyu:[{x:0,y:.16,z:0,n:8,h:.45,w:.5,s:.6,v:.25}]};
+// 温泉発電所。湯の熱で羽根車をまわす
+export function power(){const k=new Kit(),W='#f4f7f8',T1='#178a8a',S='#ffffff',O='#ff8a1f',D='#23303c',Y='#ffd34d';
+ k.rb(1.9,.03,1.5,'#cfc6b2',0,-.005,.1,.012).rb(1.35,.6,.7,W,0,.02,0,.015).box(1.37,.12,.72,T1,0,.03,0);
+ k.add(gable(1.5,.84,.3,.05),T1,0,.6,0).add(tri(.68,.28,1.33),W,0,.6,0);k.add(gable(1.3,.78,.3,.03),S,0,.66,0);
+ k.add(new T.CylinderGeometry(.25,.25,.05,30),O,.36,.3,.36,{rx:Math.PI/2}).add(new T.CylinderGeometry(.215,.215,.056,30),D,.36,.3,.362,{rx:Math.PI/2});
+ k.box(.24,.38,.03,D,-.5,.03,.355);for(const x of[-.2,.02])k.rb(.17,.19,.03,D,x,.23,.35,.006).rb(.14,.16,.03,'#ffe7a0',x,.245,.357,.006);
+ for(const x of[-.5,.5])k.box(.035,.5,.035,D,x,.7,.12);k.rb(1.46,.38,.05,S,0,.95,.125,.012);
+ for(const x of[-.42,-.12])k.cyl(.07,.085,.5,W,x,.75,-.2).cyl(.077,.077,.09,O,x,1.12,-.2);
+ const cv=new T.CatmullRomCurve3([[1.0,.02,.55],[1.0,.3,.4],[.95,.34,.1],[.8,.3,-.05],[.6,.3,-.08]].map(q=>new T.Vector3(...q)));k.add(new T.TubeGeometry(cv,26,.05,10),O);k.add(new T.TorusGeometry(.055,.018,8,16),'#9aa6b2',.97,.33,.2);
+ // 電球の柱
+ k.cyl(.025,.035,1.5,D,-.92,0,.3).cyl(.06,.06,.08,'#9aa6b2',-.92,1.44,.3);k.add(new T.SphereGeometry(.13,18,14),Y,-.92,1.6,.3);for(let i=1;i<7;i++){const f=i/7;k.add(new T.SphereGeometry(.035,8,6),Y,mixr(-.92,-.1,f),mixr(1.46,1.4,f)-.3*Math.sin(f*Math.PI),mixr(.3,.14,f))}
+ return k.geo()}
+export function fan(){const k=new Kit();for(let i=0;i<6;i++){const a=i*Math.PI/3;k.add(new T.BoxGeometry(.075,.17,.02),'#6fd3e6',-Math.sin(a)*.11,Math.cos(a)*.11,0,{rz:a})}return k.add(new T.SphereGeometry(.045,12,10),'#ffffff',0,0,.01).geo()}
+// 足湯。屋根の下の長い湯ぶねに、ならんで足をつける
+export function ashiyu(){const k=new Kit(),W='#9a6a3c',D='#6b4a30';k.rb(2.0,.03,1.1,'#d9cdb4',0,-.005,0,.012).rb(1.5,.12,.36,D,0,.01,0,.015).box(1.4,.015,.26,'#7fd3d8',0,.125,0);for(const s of[-1,1]){k.rb(1.6,.05,.17,'#c39a63',0,.13,s*.31,.012);for(const x of[-.7,0,.7])k.box(.05,.13,.13,D,x,0,s*.31)}
+ for(const x of[-.86,.86])for(const z of[-.42,.42])k.box(.05,.74,.05,D,x,0,z);k.add(gable(2.0,1.14,.24,.045),'#4f5765',0,.72,0);
+ const P=['#e74c3c','#3f97d8','#f5a02d','#9b6bc4','#3fbf74'],H=['#33241c','#8a5a34','#20201f'];[[-.5,-1],[-.15,-1],[.3,-1],[-.35,1],[.1,1],[.5,1]].forEach(([x,s],i)=>{const z=s*.3;k.add(new T.CapsuleGeometry(.06,.1,4,10),P[i%5],x,.3,z).add(new T.SphereGeometry(.07,14,10),'#ffe0c2',x,.46,z).add(new T.SphereGeometry(.073,14,10,0,7,0,1.5),H[i%3],x,.468,z-.004);for(const e of[-1,1]){k.add(new T.CapsuleGeometry(.018,.12,3,6),'#ffe0c2',x+e*.03,.2,z-s*.13,{rx:s*.5});k.add(new T.SphereGeometry(.009,6,5),'#222222',x+e*.026,.462,z-s*.067)}});return k.geo()}
+// スキー場。a=戸隠(鳥居、忍者) b=乗鞍(高い峰、雲、ライチョウ)
+export function ski(plan,kind){const k=new Kit(),B=kind=='b',r=rng(B?83:71),TP=B?2.15:1.6,cx=z=>.28*Math.sin(z*1.5+(B?2:0)),sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+ const H=(x,z)=>{const u=Math.min(1,Math.max(0,(1.1-z)/2.9)),e=1-sm((Math.abs(x)-1.1)/.95),b=1-sm((-z-1.75)/.75),d=Math.abs(x-cx(z));return(TP*u**1.15+.22*sm((d-.45)/.5)*u+(B?.35*Math.exp(-((x-.2)**2+(z+1.75)**2)*5):0))*e*b+.02};
+ const N=34,p=[];for(let i=0;i<N;i++)for(let j=0;j<N;j++){const q=(a,b)=>{const x=-2.1+4.2*a/N,z=-2.55+4.15*b/N;return[x,H(x,z),z]};p.push(...q(i,j),...q(i,j+1),...q(i+1,j+1),...q(i,j),...q(i+1,j+1),...q(i+1,j))}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.computeVertexNormals();k.add(g,'#f7fbff');
+ // リフト
+ const L=[.95,.25,-.45,-1.15,-1.7],lx=x=>-.72;let pr;for(const z of L){const y=H(lx(z),z);k.box(.05,.62,.05,'#3f6fc4',lx(z),y,z).box(.34,.035,.05,'#3f6fc4',lx(z),y+.6,z);if(pr)for(const s of[-1,1]){const a=new T.Vector3(lx(z)+s*.15,pr[0]+.63,pr[1]),b=new T.Vector3(lx(z)+s*.15,y+.63,z);k.add(new T.TubeGeometry(new T.CatmullRomCurve3([a,b]),1,.007,5),'#333a46');const c=a.lerp(b,s>0?.35:.7);k.box(.01,.16,.01,'#333a46',c.x,c.y-.16,c.z).rb(.15,.03,.08,'#f2b632',c.x,c.y-.2,c.z,.008).rb(.15,.1,.02,'#f2b632',c.x,c.y-.19,c.z+.04,.008)}pr=[y,z]}
+ // 山小屋
+ k.rb(.62,.34,.44,'#a8764a',1.02,H(1.02,1.0),1.0,.015);k.add(gable(.78,.6,.24,.05),B?'#c9483a':'#2f6f5a',1.02,H(1.02,1)+.34,1.0);if(!plan)for(const s of[-1,1])k.rb(.14,.13,.02,'#ffe7a0',1.02+s*.17,H(1.02,1)+.13,1.225,.006);
+ for(const[x,z]of[[.7,-.9],[1.05,-.5],[.95,-1.35],[1.3,-.05],[-1.2,-.7],[-1.25,-1.3],[-1.4,0],[1.45,.5],[-1.3,.7]]){const y=H(x,z),s=.8+r()*.4;k.cyl(.02,.025,.1,'#6b4a30',x,y,z,{seg:6});for(let i=0;i<3;i++)k.add(new T.ConeGeometry((.15-.035*i)*s,.2*s,7),i==2?'#ffffff':'#2f7a4d',x,y+(.17+.11*i)*s,z)}
+ for(const[z,c]of[[.55,'#d8432e'],[0,'#2f6fc0'],[-.6,'#d8432e'],[-1.1,'#2f6fc0']])for(const s of[-1,1]){const x=cx(z)+s*.42,y=H(x,z);k.cyl(.007,.007,.2,'#333a46',x,y,z,{seg:5}).box(.1,.07,.008,c,x+.05,y+.13,z)}
+ if(B){for(const[x,y,z,q]of[[-1.35,1.25,-1.5,.2],[-1.05,1.15,-1.35,.15],[1.5,1.35,-1.2,.2],[1.2,1.25,-1.05,.14]])k.puff(q,'#ffffff',x,y,z,{sy:.6});const x=.35,z=.85,y=H(x,z);k.puff(.1,'#ffffff',x,y+.09,z,{sz:1.3}).puff(.06,'#ffffff',x,y+.21,z+.09).box(.035,.014,.02,'#d8432e',x,y+.255,z+.1)}
+ else{const z=1.15,y=H(0,z),R='#d8362e';for(const s of[-1,1])k.cyl(.035,.04,.72,R,s*.34,y,z);k.rb(1.0,.07,.1,R,0,y+.7,z,.01).rb(1.08,.035,.12,'#33373f',0,y+.77,z,.01).box(.78,.05,.06,R,0,y+.54,z);const a=cx(.3),b=H(a,.3);k.add(new T.CapsuleGeometry(.05,.09,4,8),'#2b2f3a',a,b+.13,.3).add(new T.SphereGeometry(.06,12,9),'#2b2f3a',a,b+.27,.3).box(.08,.025,.02,'#ffe0c2',a,b+.262,.35);for(const s of[-1,1])k.box(.03,.012,.34,'#ffc531',a+s*.035,b+.01,.32)}
+ return k.geo()}
+// お正月の門松と鏡もち
+export function shogatsu(){const k=new Kit();for(const s of[-1,1]){const x=s*.46;k.cyl(.15,.16,.2,'#c9a25f',x,.02,0).cyl(.163,.168,.035,'#d8362e',x,.08,0);[[0,0,.52],[.07,.03,.42],[-.07,.03,.35]].forEach(([a,b,h])=>k.cyl(.042,.042,h,'#6fb04a',x+a,.18,b).add(new T.CylinderGeometry(.036,.036,.01,12),'#e9f2c8',x+a,.18+h,b));for(let i=0;i<7;i++){const a=i*.9;k.add(new T.ConeGeometry(.06,.16,6),'#2f7a4d',x+Math.cos(a)*.12,.27,Math.sin(a)*.12)}for(const e of[-.07,0,.07])k.puff(.032,e?'#d8362e':'#ffffff',x+e,.25,.15)}
+ k.rb(.42,.05,.32,'#c39a63',1.68,.16,-.05,.01).rb(.28,.15,.22,'#d9b07a',1.68,.02,-.05,.01);k.puff(.15,'#fffdf6',1.68,.27,-.05,{sy:.55}).puff(.11,'#fffdf6',1.68,.38,-.05,{sy:.55}).puff(.06,'#e2332b',1.68,.48,-.05).cyl(.006,.006,.05,'#6b4a30',1.68,.53,-.05,{seg:5});return k.geo()}
