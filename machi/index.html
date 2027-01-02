@@ -126,6 +126,26 @@ details a{color:#1b56b8}
 .body p.code{font:700 14px/1.5 ui-monospace,Menlo,monospace;background:#efeadb;border-radius:10px;padding:8px 10px;word-break:break-all;-webkit-user-select:all;user-select:all}
 .body input{font:inherit;width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:4px 12px;background:#fff;color:var(--ink);margin-top:6px}
 .body input:focus-visible{outline:3px solid #1b63d8;outline-offset:1px}
+/* 部屋(room.js)。部屋を見ている間は、町の札と日の切りかえをかくす */
+.rm #pins,.rm #all,.rm .days{display:none}
+.tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.tri .go,.tri .sb{font-size:14px;line-height:1.3;padding:6px 4px}
+.rb{display:flex;gap:8px;flex:none}.go.mini,.sb.mini{width:auto;margin:0;min-height:44px;padding:6px 14px;white-space:nowrap}
+.ip{display:block;flex:none;background:url(items.webp?v=1) 0 0 no-repeat}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pad .sb{margin:0;padding:0;font-size:21px;font-weight:900}.pad .sb:nth-child(n+5){grid-column:span 2;font-size:15px}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.strip button{flex:none;width:78px;border-radius:12px;background:#efeadb;font-weight:700;font-size:11px;line-height:1.3;padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center;position:relative}
+.strip small{position:absolute;right:4px;top:4px;background:var(--red);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;font-weight:900;line-height:18px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.tabs button{min-height:40px;border-radius:10px;background:#efeadb;font-weight:700;font-size:13px;white-space:nowrap}.tabs button[aria-pressed=true]{background:var(--yel);font-weight:900}
+.its{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin-top:8px}
+.its button{border-radius:12px;background:#efeadb;font-weight:700;font-size:11px;line-height:1.3;padding:3px 2px 6px;display:flex;flex-direction:column;align-items:center;min-height:118px}
+.its small{margin-top:auto;padding-top:2px;color:var(--sub);font-weight:500;font-size:11px;white-space:nowrap}.its .lk .ip{opacity:.38}.its .lk small{color:#9a5a2c;font-weight:700}
+.strip button[disabled],.its button[disabled],.tabs button[disabled]{opacity:.45;cursor:default}
+.det{display:flex;gap:12px;align-items:center;background:#eaf4fb;border-radius:14px;padding:8px 12px;margin-top:8px}.det div{display:flex;flex-direction:column;font-size:13px;color:var(--sub)}.det b{font-size:18px;line-height:1.35;color:var(--ink);font-weight:900;margin-bottom:2px}
+.rbub{position:fixed;z-index:1;text-align:center}.rbub::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+details.put{margin-top:12px;font-size:14px;color:var(--ink)}
+@keyframes pop{0%{transform:scale(.55)}55%{transform:scale(1.14)}100%{transform:scale(1)}}.ip.pop{animation:pop .5s ease-out}@media(prefers-reduced-motion:reduce){.ip.pop{animation:none}}
+.lnk{text-align:left;color:#1b56b8;min-height:32px}.li .lnk b{text-decoration:underline;text-underline-offset:3px}
 </style>
 <script src="../ga.js"></script>
 </head>
@@ -139,6 +159,6 @@ details a{color:#1b56b8}
 <div class="days" role="group" aria-label="いつの町を見るか"><button type="button" id="nowb" aria-pressed="true">いまのようす</button><select id="past" aria-label="前の町を見る"></select></div>
 <div class="body" id="body"></div>
 </section>
-<script type="module" src="main.js?v=14"></script>
+<script type="module" src="main.js?v=15"></script>
 </body>
 </html>

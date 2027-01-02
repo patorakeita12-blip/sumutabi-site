@@ -365,24 +365,30 @@ const turn=(dx,dy)=>{const c=cur(),k=3.8/vh;c.z-=dx*k;c.p-=dy*k;set(c)};
  // 指を離したあとのすべりは、最後の0.1秒の速さで決める
  const note=(t,v)=>{log.push([t,...v]);while(log.length&&t-log[0][0]>100)log.shift()},glide=t=>{const l=log.filter(q=>t-q[0]<100),T1=Math.max(50,l.length?t-l[0][0]:0);log=[];return calm||l.length<2?[0,0,0,0]:[1,2,3,4].map(i=>l.reduce((a,q)=>a+q[i],0)/T1)};
  const stop=()=>{if(fly){want=null;const c=cur();if(mvd)want=c;fly=null}vel=[0,0,0,0]},pair=()=>{const[a,b]=[...F.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,l:Math.max(24,Math.hypot(a.x-b.x,a.y-b.y)),a:Math.atan2(b.y-a.y,b.x-a.x),tw:0,on:false,mode:'',sx:0,sy:0,l0:0}};
- map.addEventListener('pointerdown',e=>{if(!F.size)far=false;if(e.pointerType!='touch'&&e.target!=$('c'))return;if(!F.size){lock=false;log=[]}F.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.pointerType=='touch'||e.button==2||e.button==1||e.shiftKey});stop();if(F.size==2){two=pair();lock=far=true}});
+ map.addEventListener('pointerdown',e=>{if(!F.size)far=false;if(e.pointerType!='touch'&&e.target!=$('c'))return;if(!F.size){lock=false;log=[]}const alt=e.pointerType!='touch'&&(e.button==2||e.button==1||e.shiftKey);F.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.pointerType=='touch'||alt,alt});
+  // 部屋を見ている間は、指の動きを部屋へ渡す(1本指=回す・家具を動かす、2本指=寄る・ずらす、たたく=えらぶ。マウスは右ボタンかShiftでずらす)
+  if(ST){if(F.size==1){if(!alt)ST.down(e.clientX,e.clientY)}else{ST.cancel();two=pair();lock=far=true}wake();return}
+  stop();if(F.size==2){two=pair();lock=far=true}});
  addEventListener('pointermove',e=>{const f=F.get(e.pointerId);if(!f)return;const dx=e.clientX-f.x,dy=e.clientY-f.y,t=e.timeStamp;
-  if(F.size==1&&!lock&&!far){if(Math.hypot(dx,dy)<=8)return;far=true;f.x=e.clientX;f.y=e.clientY;return}
-  f.x=e.clientX;f.y=e.clientY;if(F.size==1&&!lock){if(f.pan){const v=slide(f.x-dx,f.y-dy,f.x,f.y);note(t,[...v,0,0])}else{turn(dx,dy);note(t,[0,0,dx,dy])}}
+  if(F.size==1&&!lock&&!far){if(Math.hypot(dx,dy)<=8)return;far=true;f.x=e.clientX;f.y=e.clientY;if(ST){if(!f.alt)ST.move(0,0,f.x,f.y);wake()}return}
+  f.x=e.clientX;f.y=e.clientY;if(ST){if(F.size==1&&!lock){if(f.alt)ST.pinch(1,dx,dy);else ST.move(dx,dy,f.x,f.y)}else if(F.size==2&&two){const n=pair();ST.pinch(n.l/two.l,n.x-two.x,n.y-two.y);two=n}wake();return}
+  if(F.size==1&&!lock){if(f.pan){const v=slide(f.x-dx,f.y-dy,f.x,f.y);note(t,[...v,0,0])}else{turn(dx,dy);note(t,[0,0,dx,dy])}}
   else if(F.size==2&&two){const n=pair();let a=n.a-two.a;a=Math.atan2(Math.sin(a),Math.cos(a));n.tw=two.tw+a;n.on=two.on||Math.abs(n.tw)>.2;n.sx=two.sx+n.x-two.x;n.sy=two.sy+n.y-two.y;n.l0=two.l0||two.l;n.mode=two.mode;
    // はじめの動きで、傾けるのか、寄る・動かすのかを決める
    if(!n.mode){if(Math.abs(n.l-n.l0)>14||Math.abs(n.tw)>.14||Math.abs(n.sx)>14)n.mode='move';else if(Math.abs(n.sy)>16)n.mode='tilt';else{two={...n,x:two.x,y:two.y,l:two.l,a:two.a,tw:two.tw,sx:two.sx,sy:two.sy};return}}
    if(n.mode=='tilt'){turn(0,n.y-two.y);note(t,[0,0,0,n.y-two.y]);two=n;return}set(about(two.x,two.y,two.l/n.l,two.on?a:0));const v=slide(two.x,two.y,n.x,n.y);note(t,[...v,0,0]);two=n}});
- const end=e=>{if(!F.delete(e.pointerId))return;if(F.size<2)two=null;if(F.size==2){two=pair();return}if(F.size)return;vel=far?glide(e.timeStamp):[0,0,0,0];wake();if(far||e.type!='pointerup'||e.target!=$('c')||e.button)return;
+ const end=e=>{if(!F.delete(e.pointerId))return;if(F.size<2)two=null;if(F.size==2){two=pair();return}if(F.size)return;
+  if(ST){ST.up(!far&&e.type=='pointerup'&&e.target==$('c')&&!e.button?[e.clientX,e.clientY]:null);tap=null;wake();return}
+  vel=far?glide(e.timeStamp):[0,0,0,0];wake();if(far||e.type!='pointerup'||e.target!=$('c')||e.button)return;
   const t=e.timeStamp,x=e.clientX,y=e.clientY;if(tap&&t-tap.t<350&&Math.hypot(x-tap.x,y-tap.y)<34){tap=null;const b=fix(about(x,y,.5,0));const a=cur();mvd=true;$('all').hidden=false;if(calm)set(b);else fly={t0:performance.now(),T:420,a,b};wake()}else{tap={t,x,y};pick(x,y)}};
  addEventListener('pointerup',end);addEventListener('pointercancel',end);
  // 札の上から動かし始めたときは、札を押したことにしない
  map.addEventListener('click',e=>{if(far){far=false;e.stopPropagation();e.preventDefault()}},true);
  map.addEventListener('contextmenu',e=>e.preventDefault());
- map.addEventListener('wheel',e=>{e.preventDefault();stop();set(about(e.clientX,e.clientY,Math.exp(cl(e.deltaY*(e.deltaMode?16:1),-120,120)*(e.ctrlKey?.012:.0016)),0))},{passive:false});
+ map.addEventListener('wheel',e=>{e.preventDefault();if(ST){ST.pinch(Math.exp(-cl(e.deltaY*(e.deltaMode?16:1),-120,120)*(e.ctrlKey?.012:.0016)));wake();return}stop();set(about(e.clientX,e.clientY,Math.exp(cl(e.deltaY*(e.deltaMode?16:1),-120,120)*(e.ctrlKey?.012:.0016)),0))},{passive:false});
  // iPhoneで画面そのものが拡大されて、ぼやけるのを防ぐ
  for(const k of['gesturestart','gesturechange'])document.addEventListener(k,e=>e.preventDefault(),{passive:false})}
-$('all').onclick=()=>go(null);$('fold').onclick=()=>{const s=document.querySelector('.sheet'),f=s.classList.toggle('fold');$('fold').setAttribute('aria-expanded',!f);$('fold').textContent=f?'説明をひらく':'説明をたたむ';size();wake()};
+$('all').onclick=()=>go(null);$('fold').onclick=()=>{const s=document.querySelector('.sheet'),f=s.classList.toggle('fold');$('fold').setAttribute('aria-expanded',!f);$('fold').textContent=f?'説明をひらく':'説明をたたむ';size();if(ST)ST.size();wake()};
 // ---- 札 ----
 const pins=D.areas.map(a=>{const b=el('button','pin');b.type='button';b.onclick=()=>go(a.id);$('pins').append(b);return{a,b}}),bub=el('div','bub');bub.hidden=true;$('pins').append(bub);let sel=null,spot=null,botT=0;const plans=D.buildings.filter(b=>b.tag).map(b=>{const e=el('button','pin vote',b.tag);e.type='button';e.onclick=()=>go(b.area,b.id||b.type);$('pins').append(e);return{b:e,o:b,a:{z:b.W(0,0)[1]}}});
 const home=el('button','pin vote');home.type='button';home.hidden=true;home.onclick=()=>go(null);$('pins').append(home);const label=()=>pins.forEach(p=>{const{a,b}=p,n=pop(day,a.id),v=D.buildings.some(b=>b.area==a.id&&b.planDay<=day&&!(b.day<=day)&&!(b.planEnd<=day));b.replaceChildren(document.createTextNode(a.name),el('i','',n||!v?n+'人':'投票中'));b.className='pin'+(v?' vote':'')+(a.below?' below':'');b.hidden=area==a.id||!n&&!v;p.n=n;p.v=v}),labelP=()=>plans.forEach(p=>p.b.hidden=!(area==p.o.area&&day>=p.o.planDay&&!(p.o.day<=day)&&!(p.o.planEnd<=day)));
@@ -401,6 +407,7 @@ const pick=(x,y)=>{RY.setFromCamera(N2.set(x/vw*2-1,1-y/vh*2),cam);const ray=RY.
 // ---- 動き ----
 const back=x=>{x=cl(x);const c=1.7;return x<=0?0:1+(c+1)*(x-1)**3+c*(x-1)**2},M=new T.Matrix4(),v0=new T.Vector3(),q0=new T.Quaternion(),s0=new T.Vector3(),up=new T.Vector3(0,1,0);
 const step=(o,on,t,dt)=>{if(calm)return on?1:0;if(t<o.at)return o.u||0;o.u=cl((o.u||0)+(on?dt/520:-dt/260));return o.u};
+let ST=null; // 部屋など、町のかわりに描く舞台(game.js が api.stage で渡す)。ある間は、町の計算と描画を休む
 let run=false,last=0,idle=0;const wake=()=>{idle=0;if(!run&&!document.hidden){run=true;last=performance.now();requestAnimationFrame(tick)}};
 for(const h of homes){h.pa=new T.Color(PC[(h.id*5+2)%8]);h.pb=new T.Color(HC[h.hc]);h.av=[]}AVS.forEach((v,i)=>v.h.av.push(i));for(const q of[...HP.values(),...YP.values(),...PP.values()])q.count=0;
 // 家を置く。細かい形で描く家(hi)は種類ごとのまとまりへ、それ以外は壁と屋根だけの形で
@@ -417,6 +424,7 @@ let lodAt=0;const HR=24*K,lodP=new T.Vector3(1e9,0,0),lodT=new T.Vector3(),lod=t
  for(const h of near){h.hi=1;const H1=HP.get(h.ty),P1=PP.get(h.pv),a1=H1.geometry.attributes,a3=P1.geometry.attributes;h.s1=H1.count++;h.s2=YP.get(h.yd).count++;h.s3=P1.count++;a1.cA.setXYZ(h.s1,h.ra.r,h.ra.g,h.ra.b);a1.cB.setXYZ(h.s1,h.wa.r,h.wa.g,h.wa.b);a3.cA.setXYZ(h.s3,h.pa.r,h.pa.g,h.pa.b);a3.cB.setXYZ(h.s3,h.pb.r,h.pb.g,h.pb.b)}
  HI=near;for(const h of old)if(!h.hi)place(h);for(const h of near)place(h);for(const q of[...HP.values(),...PP.values()])q.geometry.attributes.cA.needsUpdate=q.geometry.attributes.cB.needsUpdate=true;if(GM.lod)GM.lod()};
 function tick(t){const dt=Math.min(60,t-last);last=t;
+ if(ST){let mv=true;try{mv=ST.tick(t,dt)!==false}catch(e){console.error(e)}R.shadowMap.needsUpdate=true;R.render(ST.S,ST.cam);idle=mv?0:idle+dt;if(document.hidden||idle>1200){run=false;return}requestAnimationFrame(tick);return}
  if(fly){let u=cl((t-fly.t0)/fly.T);u=u*u*u*(u*(6*u-15)+10);const{a,b}=fly,r=b.d/a.d,w=Math.abs(r-1)<.001?u:(Math.pow(r,u)-1)/(r-1); // 引いている間に大きく動き、寄ってからはゆっくり
   put(v0.copy(a.t).lerp(b.t,w).clone(),Math.exp(mix(Math.log(a.d),Math.log(b.d),u)),mix(a.p,b.p,u),mix(a.z,b.z,u));lift=mix(a.l||0,b.l||0,w);if(u>=1){if(mvd)want={...b,t:b.t.clone()};fly=null}}else if(mvd){const c=cur(),e=Math.exp(-dt/260);if(vel.some(v=>Math.abs(v)>1e-7)){c.t.x+=vel[0]*dt;c.t.z+=vel[1]*dt;const k=3.8/vh;c.z-=vel[2]*dt*k;c.p-=vel[3]*dt*k;vel=vel.map(v=>v*e)}
   // 見ている中心を、地面の高さへなめらかに合わせる(花火を見ている間は、lift の分だけ空に上げたまま。花火が終わってから動かすと、地面へもどる)
@@ -468,7 +476,7 @@ function tick(t){const dt=Math.min(60,t-last);last=t;
  if(sel&&sel.k>.5){if(sel.shop&&day==LD)v0.set(sel.wx,sel.wy+(topOf(sel.ty)*sel.sc+.08)*K,sel.wz);else if(sel.hi&&sel.pw)v0.set(sel.pw[0],sel.pw[1]+.38*K,sel.pw[2]);else{const[x,z]=sel.a.W(sel.x,sel.z+.62);v0.set(x,sel.wy+.42*K,z)}const[x,y]=pr(v0.x,v0.y,v0.z);bub.hidden=false;bub.style.transform=`translate(${cl(x-bub.offsetWidth/2,8,Math.max(8,vw-bub.offsetWidth-8)).toFixed(1)}px,${(y-bub.offsetHeight-4).toFixed(1)}px)`}else if(botT&&t-botT<9000){bot.localToWorld(v0.set(0,1.25,0));const[x,y]=pr(v0.x,v0.y,v0.z);bub.hidden=false;bub.style.transform=`translate(${cl(x-bub.offsetWidth/2,8,Math.max(8,vw-bub.offsetWidth-8)).toFixed(1)}px,${(y-bub.offsetHeight-4).toFixed(1)}px)`}else bub.hidden=true;
  idle+=dt;if(document.hidden||calm&&idle>1200&&!fly&&!mv){run=false;return}requestAnimationFrame(tick)}
 document.addEventListener('visibilitychange',wake);
-new ResizeObserver(()=>{size();if(!fly&&!mvd)to(area,true,spot);wake()}).observe($('c'));
+new ResizeObserver(()=>{size();if(ST)ST.size();else if(!fly&&!mvd)to(area,true,spot);wake()}).observe($('c'));
 // ---- ゲーム: 県民がひらいたお店。家の前に屋台を置く。遊びの中身は game.js(読めなくても町は動く) ----
 {const HB={};for(const h of homes)(HB[h.a.id]||(HB[h.a.id]=[]))[h.i]=h;
  const SG=[...Array(8)].map((_,i)=>[MD.stall(i),MD.stallLo(i)]),SI=[],SL=[];let SHOPS=[],cap=0,mine=null;
@@ -538,7 +546,13 @@ new ResizeObserver(()=>{size();if(!fly&&!mvd)to(area,true,spot);wake()}).observe
   fw0=performance.now()+(calm?0:1500);if(calm){lift=v.l;put(v.t,v.d,v.p,v.z)}else fly={t0:performance.now(),T:1700,a:{t:O.target.clone(),d,p:Math.acos(cl(o.y/d,-1,1)),z,l:lift},b:v};wake()};
  GM.tick=(t,dt,D0)=>{fire(t,D0);const v=D0<1.6&&day==LD;for(const q of SI){q.visible=v;q.castShadow=D0<.15}for(const q of SL){q.visible=v;q.castShadow=D0<.15}
   if(mine&&v&&mine.h.on&&sel!==mine.h){const h=mine.h,[x,z]=stAt(h),s=K*Math.max(1,D0/.09);mark.visible=true;mark.position.set(x,h.wy+(.62+.05*Math.sin(t/260))*K,z);mark.rotation.y=t/700;mark.scale.setScalar(s)}else mark.visible=false};
- const api={v:3,el,$,D,A,LD,pop:id=>pop(LD,id),has:(a,i)=>!!(HB[a]&&HB[a][i]),ty0:(a,i)=>HB[a]&&HB[a][i]?HB[a][i].ty0:-1,key:h=>[h.a.id,h.i,h.no.n],setShops,flyHome,setDone:l=>{DONE=new Set(l);fwHave=(FWV||DONE.has(0))&&hasC;wake()},fire:flyFire,base:base.id,go:(i,s)=>go(i,s),panel:()=>{panel();wake()},unsel:()=>{sel=null},area:()=>area,day:()=>day};
- import('./game.js?v=4').then(m=>m.start(api,GM)).catch(e=>console.warn('ゲームなし',e));if(fwHave)setTimeout(flyFire,1500)} // 見本は、開いたらそのまま花火を見る場所へ
+ // 部屋(room.js): 町のかわりに、渡された舞台を同じ画面に描く。null で町にもどる。町の札とふきだしは、その間かくす
+ const stage=st=>{ST=st||null;document.body.classList.toggle('rm',!!ST);size();if(ST)ST.size();else{R.shadowMap.needsUpdate=true;lodP.x=1e9}wake()};
+ // その家に住む人の見た目(部屋に出す人形用): 髪型、服の色、髪の色、家の屋根と壁の色
+ // 説明欄の高さが変わったら(スマホでは3Dの見える広さが変わる)、部屋を収め直す
+ new ResizeObserver(()=>{if(ST){size();ST.size();wake()}}).observe(document.querySelector('.sheet'));
+ const look=(a,i)=>{const h=HB[a]&&HB[a][i];return h?{v:h.pv,ca:'#'+h.pa.getHexString(),cb:'#'+h.pb.getHexString(),ra:'#'+h.ra.getHexString(),wa:'#'+h.wa.getHexString()}:null};
+ const api={v:4,T,Kit:MD.Kit,person:HM.person,mat,stage,look,wake,frame:()=>({vw,vh,fr,off}),el,$,D,A,LD,pop:id=>pop(LD,id),has:(a,i)=>!!(HB[a]&&HB[a][i]),ty0:(a,i)=>HB[a]&&HB[a][i]?HB[a][i].ty0:-1,key:h=>[h.a.id,h.i,h.no.n],setShops,flyHome,setDone:l=>{DONE=new Set(l);fwHave=(FWV||DONE.has(0))&&hasC;wake()},fire:flyFire,base:base.id,go:(i,s)=>go(i,s),panel:()=>{panel();wake()},unsel:()=>{sel=null},area:()=>area,day:()=>day};
+ import('./game.js?v=5').then(m=>m.start(api,GM)).catch(e=>console.warn('ゲームなし',e));if(fwHave)setTimeout(flyFire,1500)} // 見本は、開いたらそのまま花火を見る場所へ
 S.updateMatrixWorld(true);size();to(null,true);$('msg').hidden=true;sync();window.__town={cam,O,A,S,K,homes,ROAD,RAIL,live,go:(i,s)=>go(i,s),cur,hit,look:(x,z,d,p,zz)=>{const c=cur();c.t.x=x;c.t.z=z;c.d=d;if(p!=null)c.p=p;if(zz!=null)c.z=zz;fly=null;set(c)},get dpr(){return dpr},get hi(){return HI.length},day:d=>{day=d;sync()},R,lots:()=>({v:1,lots:Object.fromEntries(D.areas.map(a=>[a.id,[...a.lots.map(l=>l.c+','+l.r),...a.tail.map(q=>q[0]+','+q[1])].join(' ')]))}),fresh:()=>Object.fromEntries(D.areas.map(a=>[a.id,a.fresh]))};
 }
