@@ -1,7 +1,7 @@
-// 長野県首都計画の町: 自分の部屋。お店のコインで家具や家電を買って置く。ほかの人の部屋も見に行ける。
+// 長野県首都計画の町: 自分の部屋。仕事(お店、畑、鉄道)でためたコインで家具や家電を買って置く。ほかの人の部屋も見に行ける。
 // 値段や「持っているか」「重なっていないか」を決めるのは預かる側(Apps Script)で、ここは画面と形だけ。
 // この表が家具のおおもと。預かる側の表(Code.gs の ITEMS)は tools/items.mjs がここから作る。番号は保存されるので、並べかえず、足すときは最後に足す。
-// [名前(| は折ってよい所), なかま(0家具 1家電 2長野 3お店の道具 4ラグ 5かべとゆか), 種類(0家具 1ラグ 2かべ 3ゆか), 幅, 奥行き, 値段, 買える店の大きさ, 買える店の種類(-1=どれでも), 持てる数, くらしの点]
+// [名前(| は折ってよい所), なかま(0家具 1家電 2長野 3仕事の道具 4ラグ 5かべとゆか), 種類(0家具 1ラグ 2かべ 3ゆか), 幅, 奥行き, 値段, 買える大きさ, 買える仕事(-1=どれでも。0〜7お店、8〜11農家、12鉄道), 持てる数, くらしの点]
 //@@IT
 export const IT=[
 ['ざぶとん',0,0,1,1,20,1,-1,4,2],
@@ -59,7 +59,12 @@ export const IT=[
 ['星空の|かべ',5,2,0,0,1000,6,-1,1,50],
 ['たたみの|ゆか',5,3,0,0,300,2,-1,1,15],
 ['タイルの|ゆか',5,3,0,0,300,2,-1,1,15],
-['ふかふかの|じゅうたん',5,3,0,0,500,4,-1,1,25]
+['ふかふかの|じゅうたん',5,3,0,0,500,4,-1,1,25],
+['りんごの|なえ木',3,0,1,1,250,2,8,1,30],
+['石うす',3,0,1,1,250,2,9,1,30],
+['米だわら',3,0,1,1,250,2,10,1,30],
+['ぶどうだな',3,0,1,1,250,2,11,1,30],
+['鉄道|もけい',3,0,1,1,250,2,12,1,30]
 ];
 //@@/IT
 
@@ -217,6 +222,33 @@ export function models(T,Kit){
   k.box(.8,.02,.02,IRON,0,.44,-.09);for(const s of[-1,1])k.box(.02,.2,.02,IRON,s*.39,.25,-.09);
   for(let i=0;i<4;i++){const x=-.27+i*.18;k.rb(.024,.46,.008,'#e8d9a0',x,.22,.0,.003,{rx:-.42});k.add(new T.SphereGeometry(1,12,8),'#ecd29a',x,.58,-.065,{sx:.075,sy:.125,sz:.024,rx:-.42});k.add(new T.SphereGeometry(1,10,6),'#9a5a2c',x,.588,-.05,{sx:.055,sy:.095,sz:.014,rx:-.42})}};
 
+ // ---- 畑と鉄道の道具(その仕事の人だけが買える) ----
+ // りんごのなえ木: 木のはちに、実のなった小さな木と名札
+ m[56]=k=>{k.rb(.62,.24,.62,WD,0,0,0,.04).box(.52,.02,.52,'#6b4a30',0,.226,0).cyl(.035,.05,.52,DK,0,.24,0,{seg:8});
+  for(const[x,y,z,r,c]of[[0,1.0,0,.27,GRN],[-.17,.86,.08,.2,GR2],[.18,.87,-.04,.2,GR2],[.02,.85,-.17,.18,GRN],[.03,.84,.17,.17,GRN]])sp(k,r,c,x,y,z,{a:12,b:9});
+  for(const[x,y,z]of[[-.27,.8,.2],[.3,.8,.1],[.12,.72,.27],[-.1,1.08,.22],[.24,1.04,-.12],[-.28,.96,-.06],[-.02,.74,-.3]])apple(k,x,y,z,RED,.055);
+  k.box(.012,.16,.012,OAK,.2,.24,.2).rb(.13,.08,.012,'#fff6e3',.2,.38,.2,.004);sp(k,.018,RED,.2,.42,.208,{sz:.3,a:8,b:6})};
+ // 石うす: 上の石を回して、そば粉をひく。かどに、そばの実のます
+ m[57]=k=>{k.rb(.88,.09,.88,WD2,0,0,0,.03).cyl(.38,.38,.012,'#efe6cf',0,.09,0,{seg:22}).cyl(.31,.33,.17,ST,0,.1,0,{seg:20}).cyl(.29,.29,.15,'#b5b0a4',0,.28,0,{seg:20});ring(k,.292,.012,'#8d887e',0,.28,0,{b:24});
+  k.cyl(.05,.05,.014,'#6e6a61',0,.43,0,{seg:10});rod(k,.02,.2,DD,.21,.53,0,{seg:6});sp(k,.032,DD,.21,.64,0,{a:8,b:6});
+  k.rb(.15,.09,.15,OAK,-.34,.09,.34,.008).box(.11,.012,.11,'#5d4029',-.34,.172,.34);sp(k,.05,'#efe6cf',.3,.105,.3,{sy:.35,a:8,b:6})};
+ // 米だわら: 3つ積んだ米だわらと、わらのしきもの
+ m[58]=k=>{k.box(.84,.02,.86,'#cbb27a',0,0,0);const bale=(y,z)=>{rod(k,.17,.62,'#dcbc72',0,y,z,{rz:PI/2,seg:14});for(const s of[-1,0,1]){k.add(new T.TorusGeometry(.172,.014,5,16),'#b98652',s*.2,y,z,{ry:PI/2});if(s)rod(k,.125,.02,'#efd9a0',s*.315,y,z,{rz:PI/2,seg:12})}};
+  bale(.19,-.18);bale(.19,.18);bale(.485,0);k.rb(.09,.12,.008,'#fff6e3',0,.43,.172,.003);sp(k,.022,RED,0,.5,.178,{sz:.3,a:8,b:6})};
+ // ぶどうだな: たなの下に、むらさきと緑のぶどうがさがる
+ m[59]=k=>{for(const i of[-1,1])for(const j of[-1,1])k.cyl(.03,.036,.96,WD2,i*.39,0,j*.39,{seg:6});for(const s of[-1,1])k.box(.88,.035,.04,WD,0,.95,s*.39).box(.04,.035,.88,WD,s*.39,.95,0);for(let i=-1;i<2;i++)k.box(.03,.025,.8,WD,i*.2,.962,0).box(.8,.025,.03,WD,0,.97,i*.2);
+  for(let i=0;i<9;i++){const t=i*2.4,r=.06+.034*i;sp(k,.12,i%2?GRN:GR2,Math.cos(t)*r,1.01,Math.sin(t)*r,{sy:.3,a:10,b:6})}
+  for(const[x,z,c]of[[-.2,-.17,'#7b4fa3'],[.18,-.2,'#9ccc65'],[.2,.18,'#7b4fa3'],[-.17,.2,'#6b3f93'],[0,0,'#8a5fb5']]){rod(k,.008,.08,'#6b8f3a',x,.91,z,{seg:4});
+   for(let n=0;n<4;n++){const q=n<3?3:1;for(let j=0;j<q;j++){const a=j*2.094+n*.7,r=q>1?.034-n*.006:0;sp(k,.038,c,x+Math.cos(a)*r,.85-n*.05,z+Math.sin(a)*r,{a:7,b:5})}}}
+  k.cyl(.022,.03,.96,'#7a5a3a',-.32,0,-.32,{seg:5})};
+ // 鉄道もけい: つくえの上の線路を、小さな電車がぐるぐる走る。うしろの山はトンネル
+ m[60]=k=>{k.rb(.92,.07,.92,OAK,0,.26,0,.03);for(const i of[-1,1])for(const j of[-1,1])k.rb(.07,.26,.07,WD2,i*.38,0,j*.38,.02);k.box(.84,.012,.84,'#a9d77a',0,.33,0);
+  k.add(new T.TorusGeometry(.3,.04,4,30),'#cdbf9f',0,.343,0,{rx:PI/2,sz:.12});ring(k,.275,.006,IRON,0,.349,0,{a:4,b:30});ring(k,.325,.006,IRON,0,.349,0,{a:4,b:30});
+  dome(k,.15,GR2,0,.342,-.3,{sy:.9});disc(k,.055,.31,INK,0,.372,-.3,{rx:0,rz:PI/2,seg:10});
+  k.rb(.17,.09,.12,'#fff6e3',0,.342,.02,.01).rb(.21,.035,.16,RED,0,.432,.02,.012).box(.04,.05,.006,'#8f6038',0,.342,.082);
+  for(const[x,z]of[[.13,.12],[-.14,-.08]]){k.cyl(.012,.012,.04,DK,x,.342,z,{seg:5});k.add(new T.ConeGeometry(.05,.13,7),GRN,x,.445,z)}};
+ p[60]={at:[0,.352,0],make:k=>{for(const[a,c]of[[0,'#2b8fa8'],[-.44,'#e8873a'],[-.88,'#2b8fa8']]){const x=Math.cos(a)*.3,z=Math.sin(a)*.3;k.rb(.062,.055,.115,c,x,0,z,.014,{ry:-a}).rb(.066,.018,.085,'#eaf6fb',x,.026,z,.004,{ry:-a})}},anim:(q,t)=>{q.rotation.y=-t*.8}};
+
  // ---- ラグ ----
  m[45]=k=>{k.cyl(.96,.96,.02,PNK,0,0,0,{seg:40}).cyl(.74,.74,.024,'#fff6e3',0,0,0,{seg:40}).cyl(.5,.5,.028,PNK,0,0,0,{seg:32}).cyl(.24,.24,.032,'#fff6e3',0,0,0,{seg:24})};
  m[46]=k=>{k.box(2.78,.02,1.84,'#fff6e3',0,0,0);for(let i=0;i<7;i++)k.box(.2,.024,1.84,i%2?YEL:'#7fb7e6',-1.2+i*.4,0,0);for(const s of[-1,1])for(let i=0;i<12;i++)k.box(.09,.014,.04,'#fff6e3',s*1.43,0,-.8+i*.1455)};
@@ -260,13 +292,14 @@ const SAY=['ざぶとん、ふかふか。','ちゃぶ台で、お茶にしよ�
  '町のようすを、見てたんだ。','あ〜、そこそこ。','ラジオから、いい曲。','おさかなに、名前をつけたんだ。','りんご、食べる？','まきストーブの火、あったかい。','ねがいがかなって、だるまに目を入れたよ。','週末は、スキーに行くんだ。','野沢菜が、いいぐあい。','てまりのもよう、きれいでしょ。',
  'カモシカ、かわいいでしょ。','ライチョウは、冬は白いんだよ。','雪だるま、とけないといいな。','いろりで、おもちを焼こう。','ひのきの、いいかおり。','今夜は、星がよく見えそう。','1曲、ひいてみようかな。','そばは、打ちたてがいちばん。','おやき、焼けたよ。','今年のりんごは、あまいよ。',
  'おまんじゅう、ふかしたて。','みそは、じっくりねかせたんだ。','今年のぶどうも、いいでき。','わさびは、水がいのち。','五平もち、こうばしいでしょ。','ラグをしいたら、あったかい。','しましまのラグ、気に入ってる。','たたみは、やっぱり落ちつく。','かべを、空の色にしたんだ。','かべを、さくら色にしたんだ。',
- '丸太のかべ、山小屋みたいでしょ。','はりのある家、あこがれだったんだ。','かべに、星をちりばめたんだ。','たたみのにおい、いいよね。','タイルのゆか、ひんやり。','じゅうたん、ふかふかだよ。'];
-// 自分の部屋で言うこと、ほかの人が見に来たときに言うこと。それぞれ1つめは、入ったときのあいさつ
-const HI=[['おかえり！','今日も、お店がんばろう。','部屋をもっと、にぎやかにしたいな。','次は、何を置こうかな。'],['いらっしゃい！','ゆっくりしていってね。','お店にも、来てね。','見に来てくれて、うれしいな。']];
+ '丸太のかべ、山小屋みたいでしょ。','はりのある家、あこがれだったんだ。','かべに、星をちりばめたんだ。','たたみのにおい、いいよね。','タイルのゆか、ひんやり。','じゅうたん、ふかふかだよ。',
+ 'りんごの木、大きくなあれ。','石うすで、そば粉をひこう。','今年のお米も、いいでき。','ぶどうが、たわわに実ったよ。','出発、進行！'];
+// 自分の部屋で言うこと、ほかの人が見に来たときに言うこと。それぞれ1つめは、入ったときのあいさつ。k は部屋の持ち主の仕事のなかま(0お店 1畑 2鉄道)
+const HI=(mine,k)=>mine?['おかえり！',`今日も、${['お店','畑','鉄道'][k]||'お店'}がんばろう。`,'部屋をもっと、にぎやかにしたいな。','次は、何を置こうかな。']:['いらっしゃい！','ゆっくりしていってね。',`${['お店','畑','駅'][k]||'お店'}にも、来てね。`,'見に来てくれて、うれしいな。'];
 
 // ---- 部屋の画面: 3Dの部屋と、説明欄に出す操作 ----
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v)),isInt=(v,a,b)=>typeof v=='number'&&Number.isInteger(v)&&v>=a&&v<=b,num=v=>typeof v=='number'&&isFinite(v)?Math.max(0,v):0;
-const CATS=['家具','家電','長野','お店の道具','ラグ','かべとゆか'],plain=id=>IT[id][0].replace(/\|/g,'');
+const CATS=['家具','家電','長野','仕事の道具','ラグ','かべとゆか'],plain=id=>IT[id][0].replace(/\|/g,'');
 // 向きを入れた大きさ(横、奥)
 const fp=(id,r)=>r&1?[IT[id][4],IT[id][3]]:[IT[id][3],IT[id][4]];
 // 届いた部屋の中身を確かめる(受付と同じ決まり)。おかしな物は捨てる。inv を渡すと、持っている数までにする
@@ -282,7 +315,7 @@ export function cleanRoom(q,n,inv){const out=[-1,-1,[]],NI=IT.length;if(!Array.i
 export function start(cx){
  const{api,tx,btn,head,say,nf,TY}=cx,{T,Kit,el}=api,M=models(T,Kit),mat=api.mat,NI=IT.length,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const YEL='#ffd93b',OKC='#49c96a',NGC='#ff5a4d';
- let on=false,who=0,mine=false,mode='look',n=4,rw=-1,rf=-1,objs=[],sel=null,grab=null,dirty=false,ask=false,cat=0,pk=-1,tip='',data=null,bad='',load=false,sig='';
+ let on=false,who=0,mine=false,ownK=0,mode='look',n=4,rw=-1,rf=-1,objs=[],sel=null,grab=null,dirty=false,ask=false,cat=0,pk=-1,tip='',data=null,bad='',load=false,sig='';
  let gy=0,got=-1,lopen=false,bub=null,bubH=0,bubW=0,bubL='',chat=0,S3=null,cam,sun,root,shG=null,mark,grid,walls=[],av=null,ray,ndc,selM,rugG=null,cz=.7,cp=1,zk=1,px=0,pz=0,tipE=null,padB=[],oct='';
  const geoC={},partC={},ST={S:null,cam:null};
  const geo=id=>geoC[id]||(geoC[id]=(k=>{M.m[id](k);return k.geo()})(new Kit())),part=id=>partC[id]||(partC[id]=(k=>{M.p[id].make(k);return k.geo()})(new Kit()));
@@ -337,7 +370,7 @@ export function start(cx){
  const hush=()=>{clearTimeout(bubH);if(bub)bub.hidden=true};
  const speak=t=>{if(!on||!av||!av.m.visible||mode=='edit')return;if(!bub){bub=el('div','bub rbub');bub.setAttribute('aria-hidden','true');api.$('map').append(bub)}
   bubL=t;bub.textContent=t;bub.hidden=false;bubW=bub.offsetWidth;clearTimeout(bubH);bubH=setTimeout(()=>{hush();api.wake()},3800);bubPut();api.wake()};
- const line=()=>{const L=[...[rw,rf].filter(i=>i>=0).map(i=>SAY[i]),...HI[mine?0:1].slice(1)].filter(t=>t!==bubL);return L[Math.random()*L.length|0]};
+ const line=()=>{const L=[...[rw,rf].filter(i=>i>=0).map(i=>SAY[i]),...HI(mine,ownK).slice(1)].filter(t=>t!==bubL);return L[Math.random()*L.length|0]};
  const thank=()=>{if(av&&av.m.visible){av.hop=1;av.path=av.path.slice(0,1);av.face=null;av.wait=3;av.ry=cz;speak('ありがとう！')}};
  // 頭が、説明欄や上の帯にかくれているときは出さない
  const bubV=new T.Vector3(),bubPut=()=>{if(!bub||bub.hidden)return;if(!av||!av.m.visible){hush();return}const f=api.frame(),top=f.vw>=800?0:58;cam.updateMatrixWorld();bubV.set(av.m.position.x,1.24,av.m.position.z).project(cam);
@@ -360,16 +393,20 @@ export function start(cx){
  const aim=(x,y)=>{const f=api.frame();ndc.set(x/f.vw*2-1,-y/f.vh*2+1);cam.updateMatrixWorld();ray.setFromCamera(ndc,cam);return ray.ray};
  const floorAt=(x,y)=>{const r=aim(x,y);if(r.direction.y>-1e-4)return null;const t=-r.origin.y/r.direction.y;return[r.origin.x+r.direction.x*t,r.origin.z+r.direction.z*t]};
  const hit=(x,y)=>{aim(x,y);const L=ray.intersectObjects(objs.map(o=>o.m),false);return L.length?L[0].object.userData.o:null};
+ // 形に当たらなかったとき(ぶどうだなの柱のあいだ、細いスタンドの横 など)は、家具をかこむ箱で当てる(いちばん手前の箱)。hit のすぐあとに呼ぶ
+ const bv=new T.Vector3(),hitBox=()=>{let best=null,bd=1e9;for(const o of objs){const g=o.m.geometry;if(!g.boundingBox)g.computeBoundingBox();if(ray.ray.intersectBox(g.boundingBox.clone().applyMatrix4(o.m.matrixWorld),bv)){const d=bv.distanceToSquared(ray.ray.origin);if(d<bd){bd=d;best=o}}}return best};
  const say2=t=>{cx.setMsg(t);cx.draw()};
- ST.down=(x,y)=>{grab=null;if(mode!='edit'||cx.busy())return;const o=hit(x,y);if(o)grab={o,x0:o.x,z0:o.z,p:floorAt(x,y),mv:false,ok:true}};
+ ST.down=(x,y)=>{grab=null;if(mode!='edit'||cx.busy())return;const o=hit(x,y)||hitBox();if(o)grab={o,x0:o.x,z0:o.z,p:floorAt(x,y),mv:false,ok:true}};
  ST.move=(dx,dy,x,y)=>{if(!grab){cz-=dx*.008;cp=cl(cp-dy*.006,.45,1.3);return}const o=grab.o,p=floorAt(x,y);if(!grab.mv){grab.mv=true;if(sel!==o){select(o);cx.draw()}o.hop=0}
   if(p&&grab.p){const[w,d]=fp(o.id,o.r);o.x=cl(grab.x0+Math.round(p[0]-grab.p[0]),0,n-w);o.z=cl(grab.z0+Math.round(p[1]-grab.p[1]),0,n-d);place(o)}
   o.g.position.y=o.y0+.14;grab.ok=fits(o.id,o.x,o.z,o.r,o);markAt(o,grab.ok?OKC:NGC)};
  const drop=keep=>{const g=grab;grab=null;if(!g||!g.mv)return false;const o=g.o;if(!keep||!g.ok){o.x=g.x0;o.z=g.z0}else if(o.x!=g.x0||o.z!=g.z0)dirty=true;place(o);markAt(sel,YEL);if(keep&&!g.ok)cx.setMsg('そこには置けません。');cx.draw();return true};
- ST.up=tap=>{if(drop(true)||!tap)return;const[x,y]=tap,o=hit(x,y);
-  if(mode=='edit'){if(cx.busy())return;select(o&&o!==sel?o:null);cx.setMsg('');cx.draw();return}
-  if(o){o.hop=1;tip=plain(o.id);if(tipE&&tipE.isConnected)tipE.textContent=`「${tip}」`;if(calm)speak(SAY[o.id]);else goTo(o,true)}
-  else if(av&&av.m.visible){aim(x,y);if(ray.intersectObject(av.m,false).length){av.hop=1;av.path=av.path.slice(0,1);av.face=null;av.wait=3;av.ry=cz;speak(line())}}};
+ // 押した所: 家具の形 → 住人 → 家具をかこむ箱 の順に当てる
+ ST.up=tap=>{if(drop(true)||!tap)return;const[x,y]=tap;let o=hit(x,y);
+  if(mode=='edit'){if(cx.busy())return;o=o||hitBox();select(o&&o!==sel?o:null);cx.setMsg('');cx.draw();return}
+  if(!o&&av&&av.m.visible&&ray.intersectObject(av.m,false).length){av.hop=1;av.path=av.path.slice(0,1);av.face=null;av.wait=3;av.ry=cz;speak(line());return}
+  o=o||hitBox();
+  if(o){o.hop=1;tip=plain(o.id);if(tipE&&tipE.isConnected)tipE.textContent=`「${tip}」`;if(calm)speak(SAY[o.id]);else goTo(o,true)}};
  ST.cancel=()=>{drop(false)};
  ST.pinch=(k,dx=0,dy=0)=>{zk=cl(zk/k,.42,1.25);const s=2*(ST.d||20)*Math.tan(cam.fov*PI/360)/api.frame().vh,fy=dy*s/Math.max(.3,Math.cos(cp));px-=Math.cos(cz)*dx*s+Math.sin(cz)*fy;pz+=Math.sin(cz)*dx*s-Math.cos(cz)*fy};
 
@@ -396,7 +433,8 @@ export function start(cx){
  const pic=(id,s=72)=>{const i=el('i','ip');i.style.cssText=`width:${s}px;height:${s}px;background-size:${s*8}px ${s*Math.ceil(NI/8)}px;background-position:${-(id%8)*s}px ${-(id/8|0)*s}px`;return i};
  const nw=t=>el('span','nw',t),title=()=>{const s=cx.shopOf(who);return s?cx.nm(s.na,s.nb)+'の|部屋':'部屋'};
  const stats=(d,lf)=>{const p=el('p','res');p.append(nw(`広さ ${d.n}×${d.n}マス`),'　',nw(`くらし ${nf(lf==null?d.life:lf)}`),'　',nw(`人気 ${nf(d.fame)}`));return p};
- const back=()=>cx.go(mine?'shop':'other');
+ // 人の部屋から出るときは、町のカメラも、その人の家へ飛ばす
+ const back=()=>{const s=mine?null:cx.shopOf(who);cx.go(mine?'shop':'other');if(s)api.flyHome(s.a,s.i)};
  const hopB=()=>btn('sb','ほかの部屋を|見に行く',()=>{const s=cx.hop(who);if(s){cx.setOther(s.id);open(s.id);cx.page()}},!cx.hop(who));
  const vLook=()=>{const q=[head(title(),back)],me=cx.me(),tk=cx.tok();
   if(load){q.push(el('p','','部屋を読みこんでいます。'));return q}
@@ -404,10 +442,10 @@ export function start(cx){
   q.push(stats(data));
   if(mine){const g=el('div','pair');g.append(btn('go','模様がえ',toEdit),btn('sb','家具を|買う',()=>{mode='buy';pk=-1;gy=0;cx.setMsg('');cx.page()}));q.push(g,say())}
   else if(tk&&me&&!me.out&&!me.gone){const did=me.liked.includes(who);q.push(btn('go',did?'今日はもう|「すてき」を|送りました':me.likes<1?'今日の「すてき」は、|使い切りました':`「すてき」を送る|(今日はあと${me.likes}回)`,async()=>{const r=await cx.act({a:'like',to:who},()=>'「すてき」を送りました。2コインもらいました。');if(r&&r.ok&&data){data.fame=num(r.fame);cx.draw();thank()}},did||me.likes<1),say())}
-  else if(!tk)q.push(el('p','res','お店をひらくと、気に入った部屋に「すてき」を送れます。'));
+  else if(!tk)q.push(el('p','res','仕事をはじめると、気に入った部屋に「すてき」を送れます。'));
   tipE=el('p','res',tip?`「${tip}」`:data.room[2].length?'家具を押すと、住人がそばへ行きます。部屋は、ひっぱると回ります。':mine?'まだ何も置いていません。「模様がえ」で、持ち物を置けます。':'まだ何も置いていない部屋です。');q.push(tipE);
-  if(mine){if(data.n<6)q.push(el('p','res',`お店の大きさが${data.n<5?3:6}になると、部屋が${data.n+1}×${data.n+1}マスに広がります。`))}
-  else q.push(btn('sb','この人の|お店を見る',back),hopB());
+  if(mine){if(data.n<6)q.push(el('p','res',`${cx.kw(me.type)}の大きさが${data.n<5?3:6}になると、部屋が${data.n+1}×${data.n+1}マスに広がります。`))}
+  else{const s=cx.shopOf(who);q.push(btn('sb',`この人の|${['お店','畑','駅'][s?TY[s.t][2]:0]}を見る`,back),hopB())}
   q.push(...cx.ranks(1));return q};
  const vEdit=()=>{const q=[],r=el('div','row'),bs=el('div','rb');r.append(tx(el('h2'),'模様がえ'));bs.append(btn('go mini','保存する',save,!dirty),btn('sb mini','やめる',()=>{if(dirty){ask=true;cx.draw()}else toLook()}));r.append(bs);q.push(r);
   if(ask){const g=el('div','pair');g.append(btn('sb','保存しないで|もどる',toLook),btn('sb','つづける',()=>{ask=false;cx.draw()}));q.push(el('p','','変えた所を保存しないで、もどりますか。'),g)}
@@ -422,7 +460,7 @@ export function start(cx){
   for(const[kind,t,t0]of[[2,'かべ','はじめのかべ'],[3,'ゆか','はじめのゆか']]){const own=[];for(let id=0;id<NI;id++)if(IT[id][2]==kind&&inv()[id]>0)own.push(id);if(!own.length)continue;const cur=kind==2?rw:rf,g=el('div','chips');
    for(const id of[-1,...own]){const b=btn('',null,()=>{if(kind==2)rw=id;else rf=id;dirty=true;shellUp();cx.draw();api.wake()});b.append(tx(el('span'),id<0?t0:IT[id][0]));b.setAttribute('aria-pressed',cur===id);g.append(b)}q.push(el('h3','',t),g)}
   return q};
- const why=(id,me,have)=>{const I=IT[id];return I[6]>me.lv?`お店の大きさが${I[6]}になると買えます。`:I[7]>=0&&I[7]!==me.type?`${TY[I[7]][0]}の道具です。`:(me.inv[id]||0)>=I[8]?I[8]>1?'これ以上は持てません。':'もう持っています。':have<I[5]?'コインが足りません。':''};
+ const why=(id,me,have)=>{const I=IT[id];return I[6]>me.lv?`${cx.kw(me.type)}の大きさが${I[6]}になると買えます。`:I[7]>=0&&I[7]!==me.type?`${TY[I[7]][0]}の道具です。`:(me.inv[id]||0)>=I[8]?I[8]>1?'これ以上は持てません。':'もう持っています。':have<I[5]?'コインが足りません。':''};
  const vBuy=()=>{const me=cx.me(),have=Math.floor(me.coins+cx.pend()),coin=()=>{const c=el('p','');c.append('つかえるコイン ',el('b','',nf(have)));return c};
   if(pk>=0){const I=IT[pk],own=me.inv[pk]||0,w=why(pk,me,have),q=[head('家具を買う',()=>{pk=-1;cx.setMsg('');cx.page(gy)}),coin()],d=el('div','det'),tt=el('div');
    tt.append(tx(el('b'),I[0]),el('span','',I[2]<2?`大きさ ${I[3]}×${I[4]}マス`:I[2]==2?'部屋のかべを変えます':'部屋のゆかを変えます'),el('span','',`くらし +${I[9]}`),el('span','',I[8]>1?`持っている数 ${own} / ${I[8]}`:own?'持っています':'まだ持っていません'));{const im=pic(pk,112);if(got===pk){got=-1;im.classList.add('pop')}d.append(im,tt)}
@@ -430,13 +468,14 @@ export function start(cx){
    if(own)q.push(btn('sb',I[2]<2?'部屋に置く':'部屋に使う',()=>{const id=pk;toEdit();if(I[2]<2){if(left(id)<1)cx.setMsg('もう、ぜんぶ部屋に置いてあります。');else if(!add(id))cx.setMsg('置く場所がありません。')}else{if(I[2]==2)rw=id;else rf=id;dirty=true;shellUp()}cx.draw();api.wake()}));
    q.push(say());return q}
   const q=[head('家具を買う',()=>{mode='look';cx.setMsg('');cx.page()}),coin()],tabs=el('div','tabs');CATS.forEach((t,i)=>{const b=btn('',t,()=>{cat=i;cx.setMsg('');cx.draw()});b.setAttribute('aria-pressed',cat===i);tabs.append(b)});q.push(tabs,say());
-  const g=el('div','its');for(let id=0;id<NI;id++){const I=IT[id];if(I[1]!==cat)continue;const own=me.inv[id]||0,lk=I[6]>me.lv||I[7]>=0&&I[7]!==me.type,b=btn(lk?'lk':'',null,()=>{gy=api.$('body').scrollTop;pk=id;cx.setMsg('');cx.page()});
+  const g=el('div','its'),ids=[];for(let id=0;id<NI;id++)if(IT[id][1]===cat)ids.push(id);if(cat==3)ids.sort((a,b)=>(IT[a][7]!==me.type)-(IT[b][7]!==me.type)||a-b); // 仕事の道具は、自分の仕事の分を先に
+  for(const id of ids){const I=IT[id],own=me.inv[id]||0,lk=I[6]>me.lv||I[7]>=0&&I[7]!==me.type,b=btn(lk?'lk':'',null,()=>{gy=api.$('body').scrollTop;pk=id;cx.setMsg('');cx.page()});
    b.append(pic(id),tx(el('span'),I[0]),el('small','',I[6]>me.lv?`大きさ${I[6]}から`:I[7]>=0&&I[7]!==me.type?TY[I[7]][0]:own>=I[8]?I[8]>1?`${own}個`:'持っています':`${nf(I[5])}コイン`));g.append(b)}
   q.push(g);return q};
 
  // ---- 出入り ----
  const leave=()=>{if(!on)return;on=false;select(null);grab=null;hush();chat=0;api.stage(null)};
- const open=id=>{init();hush();bubL='';chat=0;const tk=cx.tok(),me=cx.me(),s=cx.shopOf(id),hi=()=>{if(!on||who!==id||load||bad)return;chat=performance.now()+12000+Math.random()*8000;if(mode=='look')speak(HI[mine?0:1][0])};who=id;mine=!!(tk&&me&&tk.id===id&&!me.out&&!me.gone);mode='look';tip=bad='';ask=dirty=false;pk=-1;cz=.7;cp=1;zk=1;px=pz=0;avMake(s?api.look(s.a,s.i):null);
+ const open=id=>{init();hush();bubL='';chat=0;const tk=cx.tok(),me=cx.me(),s=cx.shopOf(id),hi=()=>{if(!on||who!==id||load||bad)return;chat=performance.now()+12000+Math.random()*8000;if(mode=='look')speak(HI(mine,ownK)[0])};who=id;mine=!!(tk&&me&&tk.id===id&&!me.out&&!me.gone);ownK=mine?TY[me.type][2]:s?TY[s.t][2]:0;mode='look';tip=bad='';ask=dirty=false;pk=-1;cz=.7;cp=1;zk=1;px=pz=0;avMake(s?api.look(s.a,s.i):null);
   if(mine){load=false;setRoom(mineData())}else{load=true;sig='';setRoom({n:4,lv:1,room:[-1,-1,[]],life:0,fame:0});
    cx.peek(id).then(r=>{if(!on||who!==id||mine)return;load=false;if(r&&r.ok===1&&isInt(r.n,4,6))setRoom({n:r.n,lv:isInt(r.lv,1,10)?r.lv:1,room:cleanRoom(r.room,r.n),life:num(r.life),fame:num(r.fame)});else bad=r&&r.e=='gone'?'この部屋は、もうありません。':cx.err(r&&r.e);cx.draw();api.wake();setTimeout(hi,700)})}
   if(!on){on=true;api.stage(ST)}else api.wake();if(mine)setTimeout(hi,900)};

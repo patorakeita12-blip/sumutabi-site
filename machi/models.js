@@ -142,7 +142,8 @@ export function onsen(plan,water='#6fd0d6'){const k=new Kit(),r=rng(17),W='#8a5a
  for(const[x,z]of[[-1.0,.75],[1.02,.6],[-.98,-.3]]){k.add(new T.CylinderGeometry(.02,.03,.2,6),'#80563a',x,.1,z);k.puff(.13,'#4c9f48',x,.27,z).puff(.09,'#ffffff',x,.37,z,{sy:.5})}
  k.puff(.09,'#ffffff',.98,.08,1.25).puff(.065,'#ffffff',.98,.21,1.25);k.add(new T.ConeGeometry(.014,.06,6),'#ff8a3c',.98,.21,1.33,{rx:Math.PI/2});for(const e of[-1,1])k.add(new T.SphereGeometry(.009,6,5),'#222222',.98+e*.022,.235,1.308);return k.geo()}
 // 電車1両(進む向きはz)
-export function train(c='#d8432e',head){const k=new Kit();k.rb(.36,.36,.9,'#fffaf0',0,.09,0,.07).rb(.366,.12,.88,c,0,.11,0,.05).rb(.3,.04,.8,'#c9ccd2',0,.43,0,.015);for(const s of[-1,1])for(let i=0;i<4;i++)k.rb(.02,.12,.15,'#7cc6ee',s*.176,.27,-.3+i*.2,.008);for(const z of[-.28,.28])for(const s of[-1,1])k.add(new T.CylinderGeometry(.055,.055,.04,12),'#444a55',s*.13,.055,z,{rz:Math.PI/2});
+// 電車の1両。inv を付けると、車体が色つきで帯が白(住人の電車。町の電車は、白い車体に色の帯)
+export function train(c='#d8432e',head,inv){const k=new Kit();k.rb(.36,.36,.9,inv?c:'#fffaf0',0,.09,0,.07).rb(.366,.12,.88,inv?'#fffaf0':c,0,.11,0,.05).rb(.3,.04,.8,'#c9ccd2',0,.43,0,.015);for(const s of[-1,1])for(let i=0;i<4;i++)k.rb(.02,.12,.15,'#7cc6ee',s*.176,.27,-.3+i*.2,.008);for(const z of[-.28,.28])for(const s of[-1,1])k.add(new T.CylinderGeometry(.055,.055,.04,12),'#444a55',s*.13,.055,z,{rz:Math.PI/2});
  if(head){k.rb(.27,.13,.02,'#33415c',0,.28,.45,.01);for(const s of[-1,1])k.add(new T.SphereGeometry(.028,10,8),'#fff2a8',s*.11,.17,.45,{sz:.5}).add(new T.SphereGeometry(.014,8,6),'#ffffff',s*.06,.35,.462);k.add(new T.TorusGeometry(.04,.007,5,12,Math.PI),'#ffffff',0,.33,.462,{rz:Math.PI})}return k.geo()}
 // 中町通り: なまこ壁(黒い瓦に白い格子)の蔵
 export function nakamachi(plan){const k=new Kit();k.rb(9.4,.02,.38,'#dccfb2',0,.004,.72,.01);
@@ -230,8 +231,38 @@ export function zenkoji(){const k=new Kit(),R='#74563c',W='#94643c',D='#553a25',
  shrineFolk(k,[[-.16,1.16,'#9b6bc4',-1],[.13,1.14,'#3fbf74',-1],[.0,.56,'#e74c3c',-1]]);return k.geo()}
 
 // ---- ゲーム: 県民がひらくお店の屋台。i=種類(0そば 1おやき 2りんご 3温泉まんじゅう 4みそ 5ワイン 6わさび 7五平もち)。前は +z ----
-export const SHOPC=['#2f5d9b','#e8873a','#d8362e','#e36f8a','#b8862b','#7b4fa3','#3f9a4a','#9a5a2c'];
-export function stall(i){const k=new Kit(),c=SHOPC[i],W='#fff6e6',sp=(r,col,x,y,z,o)=>k.add(new T.SphereGeometry(r,8,6),col,x,y,z,o),Y=.195;
+// 8〜11 は畑(りんご、そば、米、ぶどう)、12 は鉄道(踏切のある駅の小屋)。家の前の、屋台と同じ場所に置く
+export const SHOPC=['#2f5d9b','#e8873a','#d8362e','#e36f8a','#b8862b','#7b4fa3','#3f9a4a','#9a5a2c','#e2574c','#6f8fb8','#dba81c','#9166c2','#2b8fa8'];
+const NOBORI=(k,c)=>k.cyl(.008,.008,.66,'#efe9dc',-.29,0,.1,{seg:6}).box(.1,.36,.008,c,-.232,.26,.1).box(.1,.05,.009,'#fff6e6',-.232,.54,.1).box(.1,.012,.012,'#efe9dc',-.24,.615,.1);
+// 畑の土台: 土、うね2本、うしろのさく、のぼり
+const PLOT=(k,c)=>{k.rb(.46,.035,.3,'#8f6a42',0,0,0,.012);for(const z of[-.07,.045])k.rb(.42,.02,.075,'#a97e50',0,.032,z,.01);for(const x of[-.22,-.11,0,.11,.22])k.box(.014,.1,.014,'#c79a63',x,.02,-.146);k.box(.46,.012,.01,'#d9b07a',0,.085,-.146);NOBORI(k,c)};
+function farm(i){const k=new Kit(),c=SHOPC[i],sp=(r,col,x,y,z,o)=>k.add(new T.SphereGeometry(r,6,5),col,x,y,z,o),lf=(r,col,x,y,z,o)=>k.add(new T.IcosahedronGeometry(r,1),col,x,y,z,o),fl=(r,col,x,y,z)=>k.add(new T.IcosahedronGeometry(r,0),col,x,y,z);PLOT(k,c);
+ if(i==8){ // りんご: 実のなった木が2本と、りんごの木箱
+  for(const[x,z,s]of[[-.1,-.04,1],[.1,-.03,.9]]){k.cyl(.012,.02,.13*s,'#80563a',x,.04,z,{seg:6});lf(.085*s,'#5fb350',x,.04+.2*s,z);lf(.062*s,'#74c35a',x-.045*s,.04+.155*s,z+.035*s);lf(.058*s,'#74c35a',x+.05*s,.04+.165*s,z-.02*s);
+   for(let q=0;q<7;q++){const a=q*.9+x*9;sp(.02,'#e63f33',x+Math.cos(a)*.08*s,.04+(.13+(q%3)*.045)*s,z+Math.sin(a)*.075*s)}}
+  k.box(.13,.05,.09,'#c79a5b',.12,.035,.105).box(.134,.012,.094,'#a97f4a',.12,.05,.105);for(const[x,z]of[[.09,.09],[.15,.095],[.12,.125],[.12,.1]])sp(.024,'#e0483c',x,.1+(x==.12&&z==.1?.022:0),z)}
+ else if(i==9){ // そば: 白い花の畑と、石うす
+  for(const z of[-.07,.045])for(let j=0;j<8;j++){const x=-.175+j*.05+(z>0?.012:0);if(z>0&&x>.02)continue;k.add(new T.ConeGeometry(.016,.085,5),'#7cb556',x,.095,z);for(let q=0;q<3;q++)fl(.017,q%2?'#ffffff':'#fff0f4',x+Math.cos(q*2.1+j)*.014,.145+(q%2)*.012,z+Math.sin(q*2.1+j)*.014)}
+  k.cyl(.058,.062,.045,'#a9a399',.13,.035,.09,{seg:12}).cyl(.055,.058,.04,'#c2bcb0',.13,.082,.09,{seg:12}).cyl(.012,.012,.012,'#6e6a62',.13,.122,.09,{seg:8}).box(.012,.045,.012,'#8a5a38',.17,.1,.09).box(.05,.012,.012,'#8a5a38',.15,.118,.09)}
+ else if(i==10){ // 米: はざかけ(かりとった稲を干す)と、米俵
+  for(const x of[-.18,.18])k.cyl(.009,.009,.27,'#8a5a38',x,.03,-.04,{seg:6});k.box(.4,.014,.014,'#8a5a38',0,.27,-.04);
+  for(let j=0;j<9;j++){const x=-.16+j*.04,cc=j%2?'#e6bf42':'#d7a92e';k.box(.034,.12,.03,cc,x,.15,-.04,{rz:(j%3-1)*.05}).box(.038,.02,.034,'#b98a2c',x,.262,-.04)}
+  for(let j=0;j<6;j++)k.add(new T.ConeGeometry(.012,.03,4),'#cfa84a',-.17+j*.045,.066,.045);
+  for(const[x,y]of[[.1,.035],[.165,.035],[.132,.09]]){k.add(new T.CylinderGeometry(.034,.034,.1,10),'#dcb96e',x,y+.034,.1,{rx:Math.PI/2});for(const z of[.07,.13])k.add(new T.CylinderGeometry(.0355,.0355,.012,10),'#a9803a',x,y+.034,z,{rx:Math.PI/2})}}
+ else{ // ぶどう: ぶどう棚と、かご
+  for(const x of[-.19,.19])for(const z of[-.1,.06])k.cyl(.009,.009,.27,'#8a6a4a',x,.03,z,{seg:6});for(const z of[-.1,.06])k.box(.41,.012,.012,'#8a6a4a',0,.29,z);for(const x of[-.19,0,.19])k.box(.012,.012,.18,'#8a6a4a',x,.29,-.02);
+  for(const[x,z,r]of[[-.13,-.05,.06],[-.02,-.02,.066],[.1,-.06,.06],[.15,.02,.05],[-.1,.03,.05],[.03,.04,.045]])lf(r,x*z>0?'#5fa04a':'#73b658',x,.315,z,{sy:.5});
+  for(const[x,z]of[[-.14,-.04],[-.06,.01],[.02,-.06],[.09,.0],[.15,-.05]]){for(const[dx,dy,dz,r]of[[0,0,0,.022],[.016,-.004,.006,.02],[-.014,-.006,-.008,.02],[.004,-.03,.002,.019],[0,-.055,0,.015]])k.add(new T.SphereGeometry(r,6,4),'#7b4fa3',x+dx,.255+dy,z+dz);k.cyl(.003,.003,.03,'#6b4a2a',x,.27,z,{seg:5})}
+  k.cyl(.05,.04,.045,'#c9a56b',.125,.035,.105,{seg:10});for(const[x,y,z]of[[.11,.085,.1],[.14,.085,.11],[.125,.1,.095],[.125,.085,.125]])sp(.02,'#8a5fb5',x,y,z)}
+ return k.geo()}
+// 鉄道: ホーム、駅長の小屋、駅の名前の板、踏切の警報機(屋台の「のぼり」と同じ場所に立つ)
+function eki(c){const k=new Kit(),B='#2a2d33',Yl='#f2c230',W='#fff6e6';k.rb(.46,.045,.3,'#cfc8b8',0,0,0,.012).box(.44,.006,.022,Yl,0,.045,.115);
+ k.rb(.19,.2,.15,W,.11,.045,-.045,.015).rb(.12,.075,.006,'#7cc6ee',.11,.125,.031,.003).box(.05,.1,.006,'#8a5a38',.165,.045,.0315).rb(.24,.03,.2,c,.11,.245,-.045,.012).rb(.16,.018,.13,'#ffffff',.11,.275,-.045,.008);
+ for(const x of[-.16,-.02])k.cyl(.007,.007,.17,'#8d95a3',x,.045,-.09,{seg:6});k.box(.18,.075,.012,'#ffffff',-.09,.16,-.09).box(.18,.016,.014,c,-.09,.166,-.09);
+ k.rb(.1,.012,.05,'#a97f4a',-.09,.1,.02,.005);for(const x of[-.125,-.055])k.box(.01,.055,.04,'#8a5a38',x,.045,.02);
+ for(let j=0;j<6;j++)k.cyl(.012,.012,.062,j%2?B:Yl,-.29,j*.062,.1,{seg:8});k.box(.13,.034,.022,B,-.29,.372,.1);for(const s of[-1,1]){k.add(new T.SphereGeometry(.026,10,8),'#e5372b',-.29+s*.043,.389,.113,{sz:.6});k.box(.17,.024,.008,Yl,-.29,.47,.1,{rz:s*.62});for(const e of[-1,1])k.box(.036,.0245,.0085,B,-.29+e*.067*Math.cos(.62),.47+e*s*.067*Math.sin(.62),.1,{rz:s*.62})}
+ k.add(new T.SphereGeometry(.016,8,6),B,-.29,.53,.1);return k.geo()}
+export function stall(i){if(i==12)return eki(SHOPC[12]);if(i>7)return farm(i);const k=new Kit(),c=SHOPC[i],W='#fff6e6',sp=(r,col,x,y,z,o)=>k.add(new T.SphereGeometry(r,8,6),col,x,y,z,o),Y=.195;
  k.box(.4,.17,.2,'#b98a5a',0,0,0).box(.44,.025,.24,'#dcbb8f',0,.17,0).box(.36,.1,.008,c,0,.04,.101).box(.36,.02,.009,W,0,.1,.101);
  for(const sx of[-1,1])for(const sz of[-1,1])k.cyl(.011,.011,.43,'#8a5a38',sx*.195,0,sz*.095,{seg:6});
  for(let j=0;j<5;j++){const x=(j-2)*.092,cc=j%2?W:c;k.box(.092,.018,.3,cc,x,.425,0,{rx:.16}).box(.092,.05,.01,cc,x,.365,.148)}
@@ -247,4 +278,12 @@ export function stall(i){const k=new Kit(),c=SHOPC[i],W='#fff6e6',sp=(r,col,x,y,
  else{k.box(.3,.03,.1,'#6b4a2a',0,Y,0);for(const x of[-.1,0,.1]){k.cyl(.005,.005,.17,'#d9c08a',x,Y+.02,0,{seg:5});k.add(new T.SphereGeometry(.034,8,6),'#b5763a',x,Y+.14,0,{sy:1.5,sz:.45})}}
  return k.geo()}
 // 遠くの屋台(軽い形)
-export function stallLo(i){const k=new Kit(),c=SHOPC[i],W='#fff6e6';k.box(.4,.19,.2,'#b98a5a',0,0,0);for(let j=0;j<5;j++)k.box(.092,.018,.3,j%2?W:c,(j-2)*.092,.425,0,{rx:.16});k.box(.1,.36,.008,c,-.232,.26,.1);return k.geo()}
+export function stallLo(i){const k=new Kit(),c=SHOPC[i],W='#fff6e6';
+ if(i==12){k.box(.46,.045,.3,'#cfc8b8',0,0,0).box(.19,.2,.15,W,.11,.045,-.045).box(.24,.03,.2,c,.11,.245,-.045).box(.024,.38,.024,'#f2c230',-.29,0,.1).box(.13,.034,.022,'#2a2d33',-.29,.372,.1).box(.17,.024,.008,'#f2c230',-.29,.47,.1,{rz:.62}).box(.17,.024,.008,'#f2c230',-.29,.47,.1,{rz:-.62});return k.geo()}
+ if(i>7){k.box(.46,.045,.3,'#8f6a42',0,0,0).box(.1,.36,.008,c,-.232,.26,.1);
+  if(i==8){for(const[x,z,r]of[[-.1,-.04,.16],[.1,-.03,.14]])k.box(.03,.12,.03,'#80563a',x,.04,z).box(r,r,r,'#5fb350',x,.15,z).box(r*.5,r*.5,.012,'#e63f33',x,.19,z+r/2);k.box(.13,.06,.09,'#e0483c',.12,.045,.105)}
+  else if(i==9)k.box(.4,.07,.22,'#7cb556',0,.045,-.02).box(.4,.03,.22,'#ffffff',0,.115,-.02).box(.1,.09,.1,'#b5afa3',.13,.045,.09);
+  else if(i==10)k.box(.4,.014,.014,'#8a5a38',0,.27,-.04).box(.36,.13,.03,'#dcb235',0,.14,-.04).box(.12,.09,.1,'#dcb96e',.13,.045,.1);
+  else k.box(.4,.05,.2,'#5fa04a',0,.285,-.02).box(.3,.05,.12,'#7b4fa3',0,.235,-.02).box(.02,.25,.02,'#8a6a4a',-.19,.045,.06).box(.02,.25,.02,'#8a6a4a',.19,.045,.06).box(.09,.05,.08,'#8a5fb5',.125,.045,.105);
+  return k.geo()}
+ k.box(.4,.19,.2,'#b98a5a',0,0,0);for(let j=0;j<5;j++)k.box(.092,.018,.3,j%2?W:c,(j-2)*.092,.425,0,{rx:.16});k.box(.1,.36,.008,c,-.232,.26,.1);return k.geo()}

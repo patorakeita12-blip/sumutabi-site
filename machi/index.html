@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<!-- 読みこめる先を、このサイト、文字のフォント、アクセス計測、お店の遊びのデータ置き場だけにしぼる -->
+<!-- 読みこめる先を、このサイト、文字のフォント、アクセス計測、町の仕事の遊びのデータ置き場だけにしぼる -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.google.co.jp https://*.g.doubleclick.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.google.co.jp https://*.g.doubleclick.net https://pagead2.googlesyndication.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>みんなでつくる首都の町｜長野県首都計画</title>
@@ -93,7 +93,7 @@ details a{color:#1b56b8}
 .towns{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:8px}
 .towns button{min-height:44px;border-radius:12px;background:#efeadb;font-weight:700;font-size:14px;line-height:1.25;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .towns i{font-style:normal;font-weight:900;color:var(--red);font-size:13px}
-/* お店をひらく遊び */
+/* 町の仕事の遊び */
 .gm{background:#fff3c4;border-radius:14px;padding:10px 12px 8px;margin:0 0 12px}
 .gm h3{margin:0;font-size:15px}.body h2,.gm h3{text-wrap:balance}.body h2.dt{word-break:keep-all;overflow-wrap:anywhere}.gm p{margin:2px 0 0;font-size:13px}.gm .res{font-size:12px}
 .lv{font-size:12px;font-weight:700;color:var(--sub);flex:none}
@@ -130,7 +130,7 @@ details a{color:#1b56b8}
 .rm #pins,.rm #all,.rm .days{display:none}
 .tri{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.tri .go,.tri .sb{font-size:14px;line-height:1.3;padding:6px 4px}
 .rb{display:flex;gap:8px;flex:none}.go.mini,.sb.mini{width:auto;margin:0;min-height:44px;padding:6px 14px;white-space:nowrap}
-.ip{display:block;flex:none;background:url(items.webp?v=1) 0 0 no-repeat}
+.ip{display:block;flex:none;background:url(items.webp?v=2) 0 0 no-repeat}
 .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.pad .sb{margin:0;padding:0;font-size:21px;font-weight:900}.pad .sb:nth-child(n+5){grid-column:span 2;font-size:15px}
 .strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
 .strip button{flex:none;width:78px;border-radius:12px;background:#efeadb;font-weight:700;font-size:11px;line-height:1.3;padding:4px 2px 6px;display:flex;flex-direction:column;align-items:center;position:relative}
@@ -146,6 +146,16 @@ details a{color:#1b56b8}
 details.put{margin-top:12px;font-size:14px;color:var(--ink)}
 @keyframes pop{0%{transform:scale(.55)}55%{transform:scale(1.14)}100%{transform:scale(1)}}.ip.pop{animation:pop .5s ease-out}@media(prefers-reduced-motion:reduce){.ip.pop{animation:none}}
 .lnk{text-align:left;color:#1b56b8;min-height:32px}.li .lnk b{text-decoration:underline;text-underline-offset:3px}
+/* 仕事(お店、畑、鉄道)、町のしんぶん、村長ロボ */
+.body p.grp{margin:10px 0 0;font-size:12px;font-weight:900;color:var(--sub)}.body p.grp+.chips{margin-top:3px}
+.chips em,.nb em,.body em.tag{font-style:normal;font-size:11px;font-weight:900;line-height:16px;color:#fff;background:var(--red);border-radius:8px;padding:0 6px;white-space:nowrap;flex:none}
+.chips button{position:relative}.chips em{position:absolute;top:-7px;right:7px;box-shadow:0 0 0 2px var(--paper)}
+.nb{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin-top:6px;border-top:1px solid #ecd58a;font-size:13px;font-weight:900;color:#1b56b8;text-align:left}.nb span{text-decoration:underline;text-underline-offset:3px}
+.nb small{margin-left:auto;color:var(--sub);font-weight:500;font-size:12px;white-space:nowrap}
+.ec{margin-top:6px}.er{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:14px;font-weight:700;margin-top:9px}.er span{margin-left:auto;color:var(--sub);font-size:13px;font-weight:500}.er em{font-style:normal;color:#b3261e;font-size:12px;font-weight:900}.ec .bar{margin-top:3px}
+.body p.hot{font-weight:900;color:#b3261e;background:#fff3c4;border-radius:10px;padding:6px 10px}
+.body textarea{font:inherit;display:block;width:100%;min-height:118px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);margin-top:6px;resize:vertical}
+.body textarea:focus-visible{outline:3px solid #1b63d8;outline-offset:1px}.body p.cnt{text-align:right;margin-top:2px;font-variant-numeric:tabular-nums}
 </style>
 <script src="../ga.js"></script>
 </head>
@@ -159,6 +169,6 @@ details.put{margin-top:12px;font-size:14px;color:var(--ink)}
 <div class="days" role="group" aria-label="いつの町を見るか"><button type="button" id="nowb" aria-pressed="true">いまのようす</button><select id="past" aria-label="前の町を見る"></select></div>
 <div class="body" id="body"></div>
 </section>
-<script type="module" src="main.js?v=15"></script>
+<script type="module" src="main.js?v=16"></script>
 </body>
 </html>
