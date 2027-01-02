@@ -105,7 +105,7 @@ details a{color:#1b56b8}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bar{height:12px;border-radius:6px;background:#ece7d8;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:6px;background:var(--red)}
 .gm .bar{background:#f2dc8c}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:6px;margin-top:6px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:6px;margin-top:6px}.chips.sl{grid-template-columns:1fr}
 .chips button{min-height:44px;border-radius:12px;background:#efeadb;font-weight:700;font-size:14px;padding:4px 9px;display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;text-align:left}.chips button span{word-break:keep-all}
 .ka,.body .ka{word-break:keep-all;overflow-wrap:anywhere}.nw{white-space:nowrap}
 .give{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.give button{min-height:48px;border-radius:12px;background:#efeadb;font-weight:700;font-size:11px;line-height:1.35;padding:4px 2px}.give b{display:block;font-size:13px;font-weight:900;white-space:nowrap}
@@ -150,10 +150,11 @@ details.put{margin-top:12px;font-size:14px;color:var(--ink)}
 .body p.grp{margin:10px 0 0;font-size:12px;font-weight:900;color:var(--sub)}.body p.grp+.chips{margin-top:3px}
 .chips em,.nb em,.body em.tag{font-style:normal;font-size:11px;font-weight:900;line-height:16px;color:#fff;background:var(--red);border-radius:8px;padding:0 6px;white-space:nowrap;flex:none}
 .chips button{position:relative}.chips em{position:absolute;top:-7px;right:7px;box-shadow:0 0 0 2px var(--paper)}
-.nb{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;margin-top:6px;border-top:1px solid #ecd58a;font-size:13px;font-weight:900;color:#1b56b8;text-align:left}.nb span{text-decoration:underline;text-underline-offset:3px}
+.nb{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:0 6px;width:100%;min-height:44px;margin-top:6px;border-top:1px solid #ecd58a;font-size:13px;font-weight:900;color:#1b56b8;text-align:left}.nb span{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .nb small{margin-left:auto;color:var(--sub);font-weight:500;font-size:12px;white-space:nowrap}
 .ec{margin-top:6px}.er{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:14px;font-weight:700;margin-top:9px}.er span{margin-left:auto;color:var(--sub);font-size:13px;font-weight:500}.er em{font-style:normal;color:#b3261e;font-size:12px;font-weight:900}.ec .bar{margin-top:3px}
 .body p.hot{font-weight:900;color:#b3261e;background:#fff3c4;border-radius:10px;padding:6px 10px}
+.bz{background:#f5f0e2;border-radius:14px;padding:9px 11px 11px;margin-top:8px}.bz .row b{display:flex;align-items:center;gap:6px;font-size:15px;word-break:keep-all}.body .bz p{margin:5px 0 0;font-size:14px}.body .bz p.res{font-size:13px}.bz p b{font-weight:900}.bz .go{margin-top:9px}
 .body textarea{font:inherit;display:block;width:100%;min-height:118px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);margin-top:6px;resize:vertical}
 .body textarea:focus-visible{outline:3px solid #1b63d8;outline-offset:1px}.body p.cnt{text-align:right;margin-top:2px;font-variant-numeric:tabular-nums}
 </style>
@@ -169,6 +170,6 @@ details.put{margin-top:12px;font-size:14px;color:var(--ink)}
 <div class="days" role="group" aria-label="いつの町を見るか"><button type="button" id="nowb" aria-pressed="true">いまのようす</button><select id="past" aria-label="前の町を見る"></select></div>
 <div class="body" id="body"></div>
 </section>
-<script type="module" src="main.js?v=16"></script>
+<script type="module" src="main.js?v=17"></script>
 </body>
 </html>

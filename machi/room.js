@@ -444,7 +444,7 @@ export function start(cx){
   else if(tk&&me&&!me.out&&!me.gone){const did=me.liked.includes(who);q.push(btn('go',did?'今日はもう|「すてき」を|送りました':me.likes<1?'今日の「すてき」は、|使い切りました':`「すてき」を送る|(今日はあと${me.likes}回)`,async()=>{const r=await cx.act({a:'like',to:who},()=>'「すてき」を送りました。2コインもらいました。');if(r&&r.ok&&data){data.fame=num(r.fame);cx.draw();thank()}},did||me.likes<1),say())}
   else if(!tk)q.push(el('p','res','仕事をはじめると、気に入った部屋に「すてき」を送れます。'));
   tipE=el('p','res',tip?`「${tip}」`:data.room[2].length?'家具を押すと、住人がそばへ行きます。部屋は、ひっぱると回ります。':mine?'まだ何も置いていません。「模様がえ」で、持ち物を置けます。':'まだ何も置いていない部屋です。');q.push(tipE);
-  if(mine){if(data.n<6)q.push(el('p','res',`${cx.kw(me.type)}の大きさが${data.n<5?3:6}になると、部屋が${data.n+1}×${data.n+1}マスに広がります。`))}
+  if(mine){if(data.n<6)q.push(el('p','res',`${cx.mine()}の大きさが${data.n<5?3:6}になると、部屋が${data.n+1}×${data.n+1}マスに広がります。`))}
   else{const s=cx.shopOf(who);q.push(btn('sb',`この人の|${['お店','畑','駅'][s?TY[s.t][2]:0]}を見る`,back),hopB())}
   q.push(...cx.ranks(1));return q};
  const vEdit=()=>{const q=[],r=el('div','row'),bs=el('div','rb');r.append(tx(el('h2'),'模様がえ'));bs.append(btn('go mini','保存する',save,!dirty),btn('sb mini','やめる',()=>{if(dirty){ask=true;cx.draw()}else toLook()}));r.append(bs);q.push(r);
@@ -460,7 +460,9 @@ export function start(cx){
   for(const[kind,t,t0]of[[2,'かべ','はじめのかべ'],[3,'ゆか','はじめのゆか']]){const own=[];for(let id=0;id<NI;id++)if(IT[id][2]==kind&&inv()[id]>0)own.push(id);if(!own.length)continue;const cur=kind==2?rw:rf,g=el('div','chips');
    for(const id of[-1,...own]){const b=btn('',null,()=>{if(kind==2)rw=id;else rf=id;dirty=true;shellUp();cx.draw();api.wake()});b.append(tx(el('span'),id<0?t0:IT[id][0]));b.setAttribute('aria-pressed',cur===id);g.append(b)}q.push(el('h3','',t),g)}
   return q};
- const why=(id,me,have)=>{const I=IT[id];return I[6]>me.lv?`${cx.kw(me.type)}の大きさが${I[6]}になると買えます。`:I[7]>=0&&I[7]!==me.type?`${TY[I[7]][0]}の道具です。`:(me.inv[id]||0)>=I[8]?I[8]>1?'これ以上は持てません。':'もう持っています。':have<I[5]?'コインが足りません。':''};
+ // 仕事を2つ、3つ持っている人は、いちばん大きい仕事の大きさ(lvx)で買える物が決まり、持っている仕事の道具をどれも買える
+ const hasT=(me,t)=>me.biz.some(b=>b.type===t);
+ const why=(id,me,have)=>{const I=IT[id];return I[6]>me.lvx?`${cx.mine()}の大きさが${I[6]}になると買えます。`:I[7]>=0&&!hasT(me,I[7])?`${TY[I[7]][0]}の道具です。`:(me.inv[id]||0)>=I[8]?I[8]>1?'これ以上は持てません。':'もう持っています。':have<I[5]?'コインが足りません。':''};
  const vBuy=()=>{const me=cx.me(),have=Math.floor(me.coins+cx.pend()),coin=()=>{const c=el('p','');c.append('つかえるコイン ',el('b','',nf(have)));return c};
   if(pk>=0){const I=IT[pk],own=me.inv[pk]||0,w=why(pk,me,have),q=[head('家具を買う',()=>{pk=-1;cx.setMsg('');cx.page(gy)}),coin()],d=el('div','det'),tt=el('div');
    tt.append(tx(el('b'),I[0]),el('span','',I[2]<2?`大きさ ${I[3]}×${I[4]}マス`:I[2]==2?'部屋のかべを変えます':'部屋のゆかを変えます'),el('span','',`くらし +${I[9]}`),el('span','',I[8]>1?`持っている数 ${own} / ${I[8]}`:own?'持っています':'まだ持っていません'));{const im=pic(pk,112);if(got===pk){got=-1;im.classList.add('pop')}d.append(im,tt)}
@@ -468,9 +470,9 @@ export function start(cx){
    if(own)q.push(btn('sb',I[2]<2?'部屋に置く':'部屋に使う',()=>{const id=pk;toEdit();if(I[2]<2){if(left(id)<1)cx.setMsg('もう、ぜんぶ部屋に置いてあります。');else if(!add(id))cx.setMsg('置く場所がありません。')}else{if(I[2]==2)rw=id;else rf=id;dirty=true;shellUp()}cx.draw();api.wake()}));
    q.push(say());return q}
   const q=[head('家具を買う',()=>{mode='look';cx.setMsg('');cx.page()}),coin()],tabs=el('div','tabs');CATS.forEach((t,i)=>{const b=btn('',t,()=>{cat=i;cx.setMsg('');cx.draw()});b.setAttribute('aria-pressed',cat===i);tabs.append(b)});q.push(tabs,say());
-  const g=el('div','its'),ids=[];for(let id=0;id<NI;id++)if(IT[id][1]===cat)ids.push(id);if(cat==3)ids.sort((a,b)=>(IT[a][7]!==me.type)-(IT[b][7]!==me.type)||a-b); // 仕事の道具は、自分の仕事の分を先に
-  for(const id of ids){const I=IT[id],own=me.inv[id]||0,lk=I[6]>me.lv||I[7]>=0&&I[7]!==me.type,b=btn(lk?'lk':'',null,()=>{gy=api.$('body').scrollTop;pk=id;cx.setMsg('');cx.page()});
-   b.append(pic(id),tx(el('span'),I[0]),el('small','',I[6]>me.lv?`大きさ${I[6]}から`:I[7]>=0&&I[7]!==me.type?TY[I[7]][0]:own>=I[8]?I[8]>1?`${own}個`:'持っています':`${nf(I[5])}コイン`));g.append(b)}
+  const g=el('div','its'),ids=[];for(let id=0;id<NI;id++)if(IT[id][1]===cat)ids.push(id);if(cat==3)ids.sort((a,b)=>!hasT(me,IT[a][7])-!hasT(me,IT[b][7])||a-b); // 仕事の道具は、自分の仕事の分を先に
+  for(const id of ids){const I=IT[id],own=me.inv[id]||0,lk=I[6]>me.lvx||I[7]>=0&&!hasT(me,I[7]),b=btn(lk?'lk':'',null,()=>{gy=api.$('body').scrollTop;pk=id;cx.setMsg('');cx.page()});
+   b.append(pic(id),tx(el('span'),I[0]),el('small','',I[6]>me.lvx?`大きさ${I[6]}から`:I[7]>=0&&!hasT(me,I[7])?TY[I[7]][0]:own>=I[8]?I[8]>1?`${own}個`:'持っています':`${nf(I[5])}コイン`));g.append(b)}
   q.push(g);return q};
 
  // ---- 出入り ----

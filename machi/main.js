@@ -446,7 +446,7 @@ function tick(t){const dt=Math.min(60,t-last);last=t;
  const T0=calm?0:t/1000;for(const h of homes){const k=back(step(h,h.on,t,dt));if(k!==h.k||!h.init){h.init=1;mv=1;if(k>.01!=h.k>.01)lodP.x=1e9;h.k=k;place(h)}}
  lod(t);if(dirtyM){dirtyM=0;for(const q of[TIL,AVM,...LP.values(),...HP.values(),...YP.values()])q.instanceMatrix.needsUpdate=true}
  // 近くの家の前を歩く人と、えんとつの煙
- let si=0;for(const h of HI){const a=h.a,sh=h.shop&&day==LD,w=T0*h.sp+h.ph,g=Math.sin(w),d=Math.cos(w)>0?1:-1,wk=!sh&&Math.abs(Math.cos(w))>.35,[x,z]=sh?a.W(h.x+.2+g*.03,h.z+.5):a.W(h.x+g*.26,h.z+.62);h.pw=[x,h.wy+(.045+(wk?.018*Math.abs(Math.sin(w*9)):0))*K,z];M.compose(v0.set(...h.pw),q0.setFromAxisAngle(up,a.turn+(wk?d*1.35:0)),s0.setScalar(Math.max(h.k,.0001)*K));PP.get(h.pv).setMatrixAt(h.s3,M);
+ let si=0;for(const h of HI){const a=h.a,sh=h.shop&&day==LD,w=T0*h.sp+h.ph,g=Math.sin(w),d=Math.cos(w)>0?1:-1,wk=!sh&&Math.abs(Math.cos(w))>.35,[x,z]=sh?a.W(h.x+h.shop.mp[0]+g*.03,h.z+.5):a.W(h.x+g*.26,h.z+.62);h.pw=[x,h.wy+(.045+(wk?.018*Math.abs(Math.sin(w*9)):0))*K,z];M.compose(v0.set(...h.pw),q0.setFromAxisAngle(up,a.turn+(wk?d*1.35:0)),s0.setScalar(Math.max(h.k,.0001)*K));PP.get(h.pv).setMatrixAt(h.s3,M);
   const o=HM.SMOKE[h.ty];if(o&&si<CAP){for(let j=0;j<4;j++){const u=(T0*.16+h.ph+j/4)%1,s=h.k>.5?(.35+u*1.1)*Math.min(1,(1-u)*2.5):.0001,[sx,sz]=a.W(h.x+o[0]*h.sc+u*u*.22,h.z+o[2]*h.sc);M.compose(v0.set(sx,h.wy+(o[1]*h.sc+u*.42)*K,sz),q0.identity(),s0.setScalar(s*K));SM.setMatrixAt(si*4+j,M)}si++}}
  SM.count=si*4;SM.instanceMatrix.needsUpdate=true;for(const q of PP.values())q.instanceMatrix.needsUpdate=true;
  for(const{b,h,e,i}of STEAM){const on=h.visible;for(let j=0;j<e.n;j++){const u=(T0*e.v+j/e.n+.1)%1,a=j*2.4,q=e.gush?Math.pow(u,1.3)*e.w+.06:e.w*(.3+.7*((j*7)%5)/5),y=e.gush?e.h*(1-(1-Math.min(1,u*1.9))**2)-Math.max(0,u-.5)**2*e.h*2.6:u*e.h,s=on?e.s*(.5+u*.9)*Math.min(1,(1-u)*3,u*9+.2):.0001;M.compose(v0.set(e.x+Math.cos(a)*q,e.y+y,e.z+Math.sin(a)*q),q0.identity(),s0.setScalar(s)).premultiply(h.matrixWorld);SQ.setMatrixAt(i+j,M)}}SQ.instanceMatrix.needsUpdate=true;
@@ -481,15 +481,20 @@ function tick(t){const dt=Math.min(60,t-last);last=t;
  idle+=dt;if(document.hidden||calm&&idle>1200&&!fly&&!mv){run=false;return}requestAnimationFrame(tick)}
 document.addEventListener('visibilitychange',wake);
 new ResizeObserver(()=>{size();if(ST)ST.size();else if(!fly&&!mvd)to(area,true,spot);wake()}).observe($('c'));
-// ---- ゲーム: 県民がはじめた仕事。家の前に、お店なら屋台、農家なら畑、鉄道なら踏切のある駅の小屋を置く(種類 0〜12)。遊びの中身は game.js(読めなくても町は動く) ----
+// ---- ゲーム: 県民がはじめた仕事。家の前に、お店なら屋台、農家なら畑、鉄道なら踏切のある駅の小屋を置く(種類 0〜12)。1人が仕事を3つまで持てて、2つめ、3つめも同じ家の前にならぶ。遊びの中身は game.js(読めなくても町は動く) ----
 {const HB={};for(const h of homes)(HB[h.a.id]||(HB[h.a.id]=[]))[h.i]=h;
  const NT=13,SG=[...Array(NT)].map((_,i)=>[MD.stall(i),MD.stallLo(i)]),SI=[],SL=[];let SHOPS=[],cap=0,mine=null;
  const mk=new MD.Kit().add(new T.ConeGeometry(.085,.15,4),'#ffd93b',0,.075,0,{rx:Math.PI}).add(new T.SphereGeometry(.05,8,6),'#ffd93b',0,.2,0).geo(),mark=mesh(mk,S);mark.visible=mark.castShadow=mark.receiveShadow=false;
- const stAt=h=>h.a.W(h.x+.2,h.z+.66);
- // 鉄道の仕事(種類12)の人の電車: できている線路を、町の電車とかわりばんこに走る(入れかえは b6 の電車の所)。色は番号で決まり、車両は大きさ1〜3が2両、4〜6が3両、7からは4両
+ // 仕事の絵を置く場所 [家からの横, 前, 大きさ, 種類, 何番めの仕事か]。仕事が1つなら、家の右前に .9+.035×大きさ の大きさで置く(これまでどおり)。
+ // 2つ、3つ持つ人は、家の前の小道に横一列にならべて、区画の幅に収まる大きさにする(ぜんぶで .93 まで)。1つめの仕事を少し大きく、3つのときは1つめをまん中に。
+ // PL=絵の中心から左はしまで(鉄道は踏切のぶん広い)、PR=右はしまで、PG=絵と絵のすきま
+ const PR=.23,PG=.02,PL=t=>t===12?.366:.297,props=s=>{const B=[s,...(s.ex||[])],one=b=>.9+.035*b.lv;if(B.length<2)return[[.2,.66,one(s),s.t,0]];
+  const w=B.map((b,i)=>one(b)*(i?1:1.15)),ex=B.map(b=>PL(b.t)+PR),k=(.93-PG*(B.length-1))/w.reduce((a,v,i)=>a+v*ex[i],0),sc=w.map((v,i)=>Math.min(one(B[i]),k*v)),ord=B.length<3?[1,0]:[1,0,2];
+  let x=-(sc.reduce((a,v,i)=>a+v*ex[i],0)+PG*(B.length-1))/2;return ord.map(i=>{const q=[x+PL(B[i].t)*sc[i],.66,sc[i],B[i].t,i];x+=ex[i]*sc[i]+PG;return q})};
+ // 鉄道の仕事(種類12)の人の電車(rl=その人の鉄道の大きさ。2つめ、3つめの仕事が鉄道でもよい。鉄道を持っていなければ 0): できている線路を、町の電車とかわりばんこに走る(入れかえは b6 の電車の所)。色は番号で決まり、車両は大きさ1〜3が2両、4〜6が3両、7からは4両
  // 自分の電車があるときは、自分 → 町の電車 → 自分 → ほかの人 → 自分 … の順(ページを開いてすぐ、自分の電車が走っている)。動きをへらす設定の人には、止まった絵として自分の電車を見せる
- const TC=['#e8873a','#3a9c66','#8a5fb5','#e36f8a','#d6a419','#5b7fd6','#d8432e','#2aa39a'],TG={},tg=(c,h,v)=>TG[c+h+v]||(TG[c+h+v]=MD.train(c,h,v)),skin=(s,me)=>({id:s.id,me,n:s.lv<4?2:s.lv<7?3:4,g:[tg(TC[s.id%8],true,1),tg(TC[s.id%8],false,1)]}),mark2=mesh(mk,S);mark2.visible=mark2.castShadow=mark2.receiveShadow=false;
- const fleet=()=>{const R=day==LD?SHOPS.filter(s=>s.t===12).sort((a,b)=>b.lv-a.lv||a.id-b.id):[],me1=mine&&mine.t===12&&day==LD?skin(mine,1):null,oth=R.filter(s=>s!==mine).slice(0,6).map(s=>skin(s,0));
+ const TC=['#e8873a','#3a9c66','#8a5fb5','#e36f8a','#d6a419','#5b7fd6','#d8432e','#2aa39a'],TG={},tg=(c,h,v)=>TG[c+h+v]||(TG[c+h+v]=MD.train(c,h,v)),skin=(s,me)=>({id:s.id,me,n:s.rl<4?2:s.rl<7?3:4,g:[tg(TC[s.id%8],true,1),tg(TC[s.id%8],false,1)]}),mark2=mesh(mk,S);mark2.visible=mark2.castShadow=mark2.receiveShadow=false;
+ const fleet=()=>{const R=day==LD?SHOPS.filter(s=>s.rl).sort((a,b)=>b.rl-a.rl||a.id-b.id):[],me1=mine&&mine.rl&&day==LD?skin(mine,1):null,oth=R.filter(s=>s!==mine).slice(0,6).map(s=>skin(s,0));
   for(const l of live)if(l.rl){const tw=l.town||(l.town={id:0,n:3,g:[tg(l.col,true,0),tg(l.col,false,0)]}),F=me1?[me1,tw]:[tw];if(me1)for(const o of oth)F.push(me1,o);else F.push(...oth);l.fleet=calm&&me1?[me1]:F;l.mk=mark2}wake()};
  // 家の形: お店をひらいた人がえらんだ形に建てかえる(ht。-1 は建ったときの形のまま)。見せるのは「いまのようす」だけで、前の日は建ったときの形
  // 形ごとのまとまり(LP=軽い形、HP=細かい形)は数が決まっているので、足りなくなった形だけ作り直し、全部の家を置き直す
@@ -505,11 +510,11 @@ new ResizeObserver(()=>{size();if(ST)ST.size();else if(!fly&&!mvd)to(area,true,s
   for(const h of HI)h.hi=0;HI=[];for(const q of[...HP.values(),...YP.values(),...PP.values()])q.count=0;for(const h of homes)place(h);lodAt=-1e9;lodP.x=1e9;lod(performance.now());wake()};
  // 屋台を置く。細かい形は、家が細かい形で描かれているところだけ
  const lay=()=>{const on=day==LD;for(const q of SI)q.count=0;for(const q of SL)q.count=0;
-  for(const s of SHOPS){const h=s.h;if(!on||!h.on)continue;const q=(h.hi?SI:SL)[s.t],[x,z]=stAt(h);M.compose(v0.set(x,h.wy,z),q0.setFromAxisAngle(up,h.a.turn),s0.setScalar(K*(.9+.035*s.lv)));q.setMatrixAt(q.count++,M)}
+  for(const s of SHOPS){const h=s.h;if(!on||!h.on)continue;for(const[dx,dz,sc,t]of s.pp){const q=(h.hi?SI:SL)[t],[x,z]=h.a.W(h.x+dx,h.z+dz);M.compose(v0.set(x,h.wy,z),q0.setFromAxisAngle(up,h.a.turn),s0.setScalar(K*sc));q.setMatrixAt(q.count++,M)}}
   for(const q of SI)q.instanceMatrix.needsUpdate=true;for(const q of SL)q.instanceMatrix.needsUpdate=true;wake()};
- // list: [{id,a,i,t,lv,ht}]。町にない家の分は出さない。渡された物には書きこまず、写しを持つ
+ // list: [{id,a,i,t,lv,ht,ex:[{t,lv}…]}](ex は2つめ、3つめの仕事)。町にない家の分は出さない。渡された物には書きこまず、写しを持つ
  const setShops=(list,my)=>{const L=list.filter(s=>HB[s.a]&&HB[s.a][s.i]).map(s=>({...s}));if(L.length>cap){for(const q of[...SI,...SL]){S.remove(q);q.dispose()}SI.length=SL.length=0;cap=Math.max(64,L.length*2);for(let i=0;i<NT;i++)for(const[A,j]of[[SI,0],[SL,1]]){const q=inst(SG[i][j],cap,mat);q.count=0;A.push(q)}}
-  const was=new Set();for(const s of SHOPS){was.add(s.h);s.h.shop=null}SHOPS=L;mine=null;for(const s of L){s.h=HB[s.a][s.i];s.h.shop=s;if(s.id===my)mine=s;was.has(s.h)?was.delete(s.h):was.add(s.h)}
+  const was=new Set();for(const s of SHOPS){was.add(s.h);s.h.shop=null}SHOPS=L;mine=null;for(const s of L){s.h=HB[s.a][s.i];s.h.shop=s;s.pp=props(s);s.mp=s.pp.find(q=>!q[4]);s.rl=s.t===12?s.lv:((s.ex||[]).find(b=>b.t===12)||{lv:0}).lv;if(s.id===my)mine=s;was.has(s.h)?was.delete(s.h):was.add(s.h)}
   retype();for(const h of was)if(h.k>.01)place(h);lay();fleet()};
  // 家へ飛ぶ
  const flyHome=(a,i)=>{const h=HB[a]&&HB[a][i];if(!h)return false;area=h.a.id;spot=null;panel();label();labelP();$('all').hidden=false;mvd=false;want=null;vel=[0,0,0,0];
@@ -558,7 +563,7 @@ new ResizeObserver(()=>{size();if(ST)ST.size();else if(!fly&&!mvd)to(area,true,s
   const v={t:base.g.localToWorld(new T.Vector3(0,5,-.6)),d:dist(14*K,12*K),p:1.22,z:base.turn+.1,l:5*K},o=cam.position.clone().sub(O.target),d=o.length();let z=Math.atan2(o.x,o.z);z=v.z+Math.atan2(Math.sin(z-v.z),Math.cos(z-v.z));
   fw0=performance.now()+(calm?0:1500);if(calm){lift=v.l;put(v.t,v.d,v.p,v.z)}else fly={t0:performance.now(),T:1700,a:{t:O.target.clone(),d,p:Math.acos(cl(o.y/d,-1,1)),z,l:lift},b:v};wake()};
  GM.tick=(t,dt,D0)=>{fire(t,D0);const v=D0<1.6&&day==LD;for(const q of SI){q.visible=v;q.castShadow=D0<.15}for(const q of SL){q.visible=v;q.castShadow=D0<.15}
-  if(mine&&v&&mine.h.on&&sel!==mine.h){const h=mine.h,[x,z]=stAt(h),s=K*Math.max(1,D0/.09);mark.visible=true;mark.position.set(x,h.wy+(.62+.05*Math.sin(t/260))*K,z);mark.rotation.y=t/700;mark.scale.setScalar(s)}else mark.visible=false;
+  if(mine&&v&&mine.h.on&&sel!==mine.h){const h=mine.h,[x,z]=h.a.W(h.x+mine.mp[0],h.z+mine.mp[1]),s=K*Math.max(1,D0/.09);mark.visible=true;mark.position.set(x,h.wy+(.62+.05*Math.sin(t/260))*K,z);mark.rotation.y=t/700;mark.scale.setScalar(s)}else mark.visible=false;
   mark2.visible=false}; // 自分の電車の上の印は、このあと電車を動かす所(b6)が、走っているあいだだけ出す
  // 部屋(room.js): 町のかわりに、渡された舞台を同じ画面に描く。null で町にもどる。町の札とふきだしは、その間かくす
  const stage=st=>{ST=st||null;document.body.classList.toggle('rm',!!ST);size();if(ST)ST.size();else{R.shadowMap.needsUpdate=true;lodP.x=1e9}wake()};
@@ -566,7 +571,7 @@ new ResizeObserver(()=>{size();if(ST)ST.size();else if(!fly&&!mvd)to(area,true,s
  // 説明欄の高さが変わったら(スマホでは3Dの見える広さが変わる)、部屋を収め直す
  new ResizeObserver(()=>{if(ST){size();ST.size();wake()}}).observe(document.querySelector('.sheet'));
  const look=(a,i)=>{const h=HB[a]&&HB[a][i];return h?{v:h.pv,ca:'#'+h.pa.getHexString(),cb:'#'+h.pb.getHexString(),ra:'#'+h.ra.getHexString(),wa:'#'+h.wa.getHexString()}:null};
- const api={v:5,rail:()=>live.some(l=>l.rl&&l.o.visible),bot:flyBot,T,Kit:MD.Kit,person:HM.person,mat,stage,look,wake,frame:()=>({vw,vh,fr,off}),el,$,D,A,LD,pop:id=>pop(LD,id),has:(a,i)=>!!(HB[a]&&HB[a][i]),ty0:(a,i)=>HB[a]&&HB[a][i]?HB[a][i].ty0:-1,key:h=>[h.a.id,h.i,h.no.n],setShops,flyHome,setDone:l=>{DONE=new Set(l);fwHave=(FWV||DONE.has(0))&&hasC;wake()},fire:flyFire,base:base.id,go:(i,s)=>go(i,s),panel:()=>{panel();wake()},unsel:()=>{sel=null},area:()=>area,day:()=>day};
- import('./game.js?v=6').then(m=>m.start(api,GM)).catch(e=>console.warn('ゲームなし',e));if(fwHave)setTimeout(flyFire,1500)} // 見本は、開いたらそのまま花火を見る場所へ
+ const api={v:6,rail:()=>live.some(l=>l.rl&&l.o.visible),bot:flyBot,T,Kit:MD.Kit,person:HM.person,mat,stage,look,wake,frame:()=>({vw,vh,fr,off}),el,$,D,A,LD,pop:id=>pop(LD,id),has:(a,i)=>!!(HB[a]&&HB[a][i]),ty0:(a,i)=>HB[a]&&HB[a][i]?HB[a][i].ty0:-1,key:h=>[h.a.id,h.i,h.no.n],setShops,flyHome,setDone:l=>{DONE=new Set(l);fwHave=(FWV||DONE.has(0))&&hasC;wake()},fire:flyFire,base:base.id,go:(i,s)=>go(i,s),panel:()=>{panel();wake()},unsel:()=>{sel=null},area:()=>area,day:()=>day};
+ import('./game.js?v=7').then(m=>m.start(api,GM)).catch(e=>console.warn('ゲームなし',e));if(fwHave)setTimeout(flyFire,1500)} // 見本は、開いたらそのまま花火を見る場所へ
 S.updateMatrixWorld(true);size();to(null,true);$('msg').hidden=true;sync();window.__town={cam,O,A,S,K,homes,ROAD,RAIL,live,go:(i,s)=>go(i,s),cur,hit,look:(x,z,d,p,zz)=>{const c=cur();c.t.x=x;c.t.z=z;c.d=d;if(p!=null)c.p=p;if(zz!=null)c.z=zz;fly=null;set(c)},get dpr(){return dpr},get hi(){return HI.length},day:d=>{day=d;sync()},R,lots:()=>({v:1,lots:Object.fromEntries(D.areas.map(a=>[a.id,[...a.lots.map(l=>l.c+','+l.r),...a.tail.map(q=>q[0]+','+q[1])].join(' ')]))}),fresh:()=>Object.fromEntries(D.areas.map(a=>[a.id,a.fresh]))};
 }
